@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""NMRNet と本研究のモデル（EGNN、EGNN-eSEN、local5）を同じ表に並べる（2026-11-21）。数値はすべて結果ファイルから計算する。
+入力：results_nmrnet.json（collect_nmrnet.py）、~/qm9nmr/rmax/results_mol.json（本研究、r_max ルール）、~/qm9nmr/rmax/results_qm9stats_{13C,1H}.json（QM9 テスト）、
+      ~/organics_gas/eval/results_cut5.json（local5）、sets/*_large17.npz（最大原子間距離）。
+QM9 テスト：NMRNet は fold 4 から閾値で除いた分子で、本研究の共通テスト集合と同じ分子数（13C 26,156、1H 26,157）であることを確かめる。
+外部 5 集合：QM9 と同一の分子を除き、集合ごとに原子をまとめた MAE。40drugs と 12drugs は全分子版（Table 5 と同じ）も出す。
+17 分子：分子ごとの MAE と、2 本平均で比べた「NMRNet が小さかった分子の数」。
+    python make_nmrnet_tables.py  ->  ~/qm9nmr/rmax/results_nmrnet_1121/tables/nmrnet_*.csv
+"""
+import csv, json, os, statistics as st, sys
+import numpy as np
+H = os.path.expanduser("~"); W = os.path.dirname(os.path.abspath(__file__)); T = sys.argv[2] if len(sys.argv) > 2 else f"{H}/qm9nmr/rmax/results_nmrnet_1121/tables"; os.makedirs(T, exist_ok=True)
+NR = json.load(open(f"{W}/" + (sys.argv[1] if len(sys.argv) > 1 else "results_nmrnet.json"))); MOL = json.load(open(f"{H}/qm9nmr/rmax/results_mol.json"))   # 2026-11-23：入力と出力先を引数で変えられるようにした
+C5 = json.load(open(f"{H}/organics_gas/eval/results_cut5.json"))["large"]
+SEEDS = ("s42", "s43"); CATS = ["pyrimidinone", "40drugs", "GDB", "12drugs", "PAH"]
+def wcsv(n, h, rows):
+    with open(f"{T}/{n}", "w", newline="") as f: w = csv.writer(f); w.writerow(h); w.writerows(rows)
+def stats(p, t):
+    p, t = np.asarray(p, float), np.asarray(t, float); e = p - t
+    return {"mae": float(np.abs(e).mean()), "rmse": float(np.sqrt((e ** 2).mean())), "r2": float(1 - (e ** 2).sum() / ((t - t.mean()) ** 2).sum()), "max_ae": float(np.abs(e).max()), "n_atoms": int(len(t))}
+def ms(a): return (st.mean(a), st.stdev(a)) if len(a) == 2 else (a[0], float("nan"))
+def f6(x): return f"{x:.6f}"
+# ---------- QM9 テスト ----------
+rows = []
+for nuc in ("13C", "1H"):
+    Q = json.load(open(f"{H}/qm9nmr/rmax/results_qm9stats_{nuc}.json")); R = NR[nuc]["fold4"]
+    assert len(R) == Q["n_common_mol"], (nuc, len(R), Q["n_common_mol"])
+    t = np.concatenate([R[m]["true"] for m in R])
+    for name, get in (("NMRNet", lambda s: stats(np.concatenate([R[m]["pred"][s] for m in R]), t) if all(s in R[m]["pred"] for m in R) else None),
+                      ("EGNN", lambda s: Q["results"][f"baseline_{s}_rmax"]), ("EGNN-eSEN", lambda s: Q["results"][f"esen_{s}_rmax"])):
+        d = [get(s) for s in SEEDS]; d = [x for x in d if x]
+        if not d: continue
+        r = [nuc, name, len(d), d[0]["n_atoms"]]
+        for k in ("mae", "rmse", "r2", "max_ae"):
+            a = [x[k] for x in d]; mu, sd = ms(a); r += [f6(a[0]), f6(a[1]) if len(a) > 1 else "", f6(mu), f6(sd) if len(a) > 1 else ""]
+        rows.append(r)
+wcsv("nmrnet_qm9_test.csv", ["nucleus", "model", "n_seeds", "n_atoms"] + [f"{k}_{s}" for k in ("mae", "rmse", "r2", "max_ae") for s in ("s42", "s43", "mean", "sd")], rows)
+# ---------- 外部 5 集合 ----------
+rows = []
+for nuc in ("13C", "1H"):
+    E = MOL["external"][nuc]
+    for c in CATS + ["40drugs_all", "12drugs_all"]:
+        cc = c.replace("_all", ""); incl = c.endswith("_all")
+        if incl and nuc != "13C": continue
+        keys = [k for k, e in E.items() if e["set"] == cc and (incl or not e["in_qm9"])]
+        R = NR[nuc][f"ext_{cc}"]; assert all(k in R for k in keys)
+        t = np.concatenate([E[k]["true"] for k in keys]); t2 = np.concatenate([R[k]["true"] for k in keys]); assert np.allclose(t, t2, atol=1e-2)
+        line = [nuc, c, len(keys), len(t)]
+        for name, get in (("NMRNet", lambda s: np.concatenate([R[k]["pred"][s] for k in keys]) if all(s in R[k]["pred"] for k in keys) else None),
+                          ("EGNN", lambda s: np.concatenate([E[k]["pred"][f"baseline_{s}_rmax"] for k in keys])),
+                          ("EGNN-eSEN", lambda s: np.concatenate([E[k]["pred"][f"esen_{s}_rmax"] for k in keys]))):
+            a = [stats(get(s), t)["mae"] for s in SEEDS if get(s) is not None]
+            line += [f6(a[0]) if a else "", f6(a[1]) if len(a) > 1 else "", f6(st.mean(a)) if a else "", f6(st.stdev(a)) if len(a) > 1 else ""]
+        r2 = [stats(np.concatenate([R[k]["pred"][s] for k in keys]), t)["r2"] for s in SEEDS if all(s in R[k]["pred"] for k in keys)]   # 2026-11-23：NMRNet の R²（集合ごとに原子をまとめて計算、平均は 2 本の R² の平均）
+        line += [f6(r2[0]) if r2 else "", f6(r2[1]) if len(r2) > 1 else "", f6(st.mean(r2)) if r2 else ""]
+        rows.append(line)
+wcsv("nmrnet_external.csv", ["nucleus", "set", "n_mol", "n_atoms"] + [f"{m}_mae_{s}" for m in ("NMRNet", "EGNN", "EGNN-eSEN") for s in ("s42", "s43", "mean", "sd")] + ["NMRNet_r2_s42", "NMRNet_r2_s43", "NMRNet_r2_mean"], rows)
+# ---------- 17 分子 ----------
+rows = []; cnt = {}
+for nuc in ("13C", "1H"):
+    z = np.load(f"{W}/sets/{nuc}_large17.npz"); o = z["offsets"]; X = z["coords"]; names = [str(x) for x in z["names"]]
+    for i, N in enumerate(names):
+        P = X[o[i]:o[i + 1]]; dmax = float(np.linalg.norm(P[:, None] - P[None], axis=-1).max())
+        R = NR[nuc]["large17"][N]; L = MOL["large"][N]; assert np.allclose(R["true"], L[nuc]["true"], atol=1e-2)
+        nm = [stats(R["pred"][s], R["true"])["mae"] for s in SEEDS if s in R["pred"]]
+        es = [L[nuc]["mae"][f"esen_{s}_rmax"] for s in SEEDS]; bl = [L[nuc]["mae"][f"baseline_{s}_rmax"] for s in SEEDS]
+        lc = [C5[N][nuc][f"baseline_local5_{s}"] for s in SEEDS]
+        rows.append([nuc, N, L["n_heavy"], L["n_atoms"], f"{dmax:.4f}"] + [f6(x) for x in nm] + [""] * (2 - len(nm)) + [f6(st.mean(nm)) if nm else ""] +
+                    [f6(x) for x in es] + [f6(st.mean(es))] + [f6(x) for x in bl] + [f6(st.mean(bl))] + [f6(x) for x in lc] + [f6(st.mean(lc))])
+        if nm:
+            c = cnt.setdefault(nuc, {"n": 0, "lt_esen": 0, "lt_local5": 0, "lt_egnn": 0}); m = st.mean(nm)
+            c["n"] += 1; c["lt_esen"] += m < st.mean(es); c["lt_local5"] += m < st.mean(lc); c["lt_egnn"] += m < st.mean(bl)
+wcsv("nmrnet_large17_per_molecule.csv", ["nucleus", "molecule", "n_heavy", "n_atoms", "max_interatomic_distance_A", "NMRNet_s42", "NMRNet_s43", "NMRNet_mean",
+     "EGNN-eSEN_s42", "EGNN-eSEN_s43", "EGNN-eSEN_mean", "EGNN_s42", "EGNN_s43", "EGNN_mean", "local5_s42", "local5_s43", "local5_mean"], rows)
+wcsv("nmrnet_large17_counts.csv", ["nucleus", "n_molecules", "NMRNet_lt_EGNN-eSEN", "NMRNet_lt_local5", "NMRNet_lt_EGNN"],
+     [[n, c["n"], c["lt_esen"], c["lt_local5"], c["lt_egnn"]] for n, c in cnt.items()])
+print("wrote", T)
