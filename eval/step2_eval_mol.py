@@ -9,7 +9,7 @@ SOAP・ACSF は <分子>_local.npz（外部集合は case_studies_LOCAL_descript
 import importlib.util, json, os, sys
 import numpy as np, torch
 from torch_geometric.data import Data
-H = os.path.expanduser("~"); SC = f"{H}/EGNN-PFP-NMR/case_studies/scripts"; OUT = os.path.dirname(os.path.abspath(__file__))
+H = os.path.expanduser("~"); SC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "case_studies"); OUT = os.path.dirname(os.path.abspath(__file__))
 RM = json.load(open(f"{OUT}/rmax.json")); RMAX = {"13C": RM["rmax_13C"], "1H": RM["rmax_1H"]}
 # eSEN 系は分子の分割がほかと違うので、eSEN 自身の訓練データの r_max を使う（step1b_rmax_esen.py、2026-11-14）
 RMAX_ESEN = {"13C": RM["rmax_esen_13C"], "1H": RM["rmax_esen_1H"]}

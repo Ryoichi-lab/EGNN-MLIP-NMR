@@ -9,7 +9,7 @@ QM9 と同一の分子も含める（Shiota らと同じ集合）。グラフ・
 import json, os
 import numpy as np, torch
 from torch_geometric.data import Data
-H = os.path.expanduser("~"); SC = f"{H}/EGNN-PFP-NMR/case_studies/scripts"; W = os.path.dirname(os.path.abspath(__file__))
+H = os.path.expanduser("~"); SC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "case_studies"); W = os.path.dirname(os.path.abspath(__file__))
 ns = {"__file__": f"{SC}/16_ood_seeds.py"}; exec(compile(open(f"{SC}/16_ood_seeds.py").read().split("dev = torch.device")[0], "16", "exec"), ns)
 ood, swap, DESC, NUC, GRAPHS = (ns[k] for k in ("ood", "swap", "DESC", "NUC", "GRAPHS"))
 R100 = json.load(open(f"{W}/rmax_100k.json")); RM = json.load(open(f"{W}/rmax.json"))
