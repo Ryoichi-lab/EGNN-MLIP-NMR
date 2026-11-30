@@ -4,7 +4,7 @@
 
 ## Data and Code Availability
 
-EGNN-MLIP の学習と評価に用いたコードは、本リポジトリ（https://github.com/Ryoichi-lab/EGNN-MLIP-NMR）で公開します。eSEN、UMA、MACE-OFF の記述子については、公開されている学習済みモデルから記述子を抽出するスクリプトを含めます。PFP は Matlantis で提供されており、利用にはライセンスが必要なため、PFP 記述子の抽出スクリプトは含めません。QM9NMR と外部データセットは、原著論文の配布データから入手できます。NMRNet の学習には、著者らが公開しているコードを用いました。
+EGNN-MLIP の学習と評価に用いたコードは、本リポジトリ（https://github.com/Ryoichi-lab/EGNN-MLIP-NMR）で公開します。eSEN、UMA、MACE-OFF の記述子については、公開されている学習済みモデルから記述子を抽出するスクリプトを含めます。PFP は Matlantis で提供されており、利用にはライセンスが必要なため、PFP 記述子の抽出スクリプトは含めません。本研究で計算した 17 分子の最適化構造と等方遮蔽定数は、[`data/large17`](./data/large17) に収録しています。QM9NMR と外部データセットは、原著論文の配布データから入手できます。NMRNet の学習には、著者らが公開しているコードを用いました。
 
 - QM9NMR、40drugs、GDB、12drugs：Gupta et al., *Mach. Learn.: Sci. Technol.* **2**, 035010 (2021)
 - pyrimidinone：Das, S.; Ramakrishnan, R. *J. Chem. Phys.* **164**, 044106 (2026)

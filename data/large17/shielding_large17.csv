@@ -1,0 +1,2615 @@
+molecule,atom_index,element,sigma_iso_ppm
+Strychnine,1,O,260.6034
+Strychnine,2,O,-108.5530
+Strychnine,3,N,206.6713
+Strychnine,4,N,84.1326
+Strychnine,5,C,130.8324
+Strychnine,6,C,123.4871
+Strychnine,7,C,122.8442
+Strychnine,8,C,135.5721
+Strychnine,9,C,150.9640
+Strychnine,10,C,157.5750
+Strychnine,11,C,141.6935
+Strychnine,12,C,49.7032
+Strychnine,13,C,135.2430
+Strychnine,14,C,105.7023
+Strychnine,15,C,36.2579
+Strychnine,16,C,132.3362
+Strychnine,17,C,37.7574
+Strychnine,18,C,141.2313
+Strychnine,19,C,14.8782
+Strychnine,20,C,53.8510
+Strychnine,21,C,61.5076
+Strychnine,22,C,120.1295
+Strychnine,23,C,65.4233
+Strychnine,24,C,59.9076
+Strychnine,25,C,53.8810
+Strychnine,26,H,27.9274
+Strychnine,27,H,27.8202
+Strychnine,28,H,30.7920
+Strychnine,29,H,28.8037
+Strychnine,30,H,29.5641
+Strychnine,31,H,30.4854
+Strychnine,32,H,29.9918
+Strychnine,33,H,29.9553
+Strychnine,34,H,28.7745
+Strychnine,35,H,28.8137
+Strychnine,36,H,27.6346
+Strychnine,37,H,29.2670
+Strychnine,38,H,28.0235
+Strychnine,39,H,29.1816
+Strychnine,40,H,28.7800
+Strychnine,41,H,25.6740
+Strychnine,42,H,24.4459
+Strychnine,43,H,27.6711
+Strychnine,44,H,27.6533
+Strychnine,45,H,23.0980
+Strychnine,46,H,24.5079
+Strychnine,47,H,24.2595
+Nirmatrelvir,1,F,259.5342
+Nirmatrelvir,2,F,256.4052
+Nirmatrelvir,3,F,267.0800
+Nirmatrelvir,4,O,-40.3136
+Nirmatrelvir,5,O,-61.5417
+Nirmatrelvir,6,O,-52.9913
+Nirmatrelvir,7,O,-41.4219
+Nirmatrelvir,8,N,93.6281
+Nirmatrelvir,9,N,125.8885
+Nirmatrelvir,10,N,125.1433
+Nirmatrelvir,11,N,137.5351
+Nirmatrelvir,12,N,-28.2769
+Nirmatrelvir,13,C,152.6246
+Nirmatrelvir,14,C,161.8983
+Nirmatrelvir,15,C,154.3633
+Nirmatrelvir,16,C,121.7137
+Nirmatrelvir,17,C,136.8409
+Nirmatrelvir,18,C,160.4689
+Nirmatrelvir,19,C,172.8429
+Nirmatrelvir,20,C,10.5443
+Nirmatrelvir,21,C,12.5065
+Nirmatrelvir,22,C,128.7336
+Nirmatrelvir,23,C,148.9991
+Nirmatrelvir,24,C,147.3485
+Nirmatrelvir,25,C,163.7235
+Nirmatrelvir,26,C,157.5791
+Nirmatrelvir,27,C,159.5819
+Nirmatrelvir,28,C,146.5803
+Nirmatrelvir,29,C,148.2832
+Nirmatrelvir,30,C,22.6330
+Nirmatrelvir,31,C,63.0434
+Nirmatrelvir,32,C,156.1710
+Nirmatrelvir,33,C,8.0740
+Nirmatrelvir,34,C,64.7194
+Nirmatrelvir,35,C,145.7750
+Nirmatrelvir,36,H,30.5742
+Nirmatrelvir,37,H,30.3210
+Nirmatrelvir,38,H,27.9418
+Nirmatrelvir,39,H,27.8370
+Nirmatrelvir,40,H,27.3010
+Nirmatrelvir,41,H,30.4259
+Nirmatrelvir,42,H,31.5496
+Nirmatrelvir,43,H,30.3782
+Nirmatrelvir,44,H,30.9653
+Nirmatrelvir,45,H,30.6666
+Nirmatrelvir,46,H,30.8325
+Nirmatrelvir,47,H,27.5105
+Nirmatrelvir,48,H,26.7764
+Nirmatrelvir,49,H,26.6924
+Nirmatrelvir,50,H,25.2982
+Nirmatrelvir,51,H,31.0286
+Nirmatrelvir,52,H,31.2992
+Nirmatrelvir,53,H,29.8031
+Nirmatrelvir,54,H,30.9701
+Nirmatrelvir,55,H,30.5258
+Nirmatrelvir,56,H,31.0576
+Nirmatrelvir,57,H,30.8793
+Nirmatrelvir,58,H,31.0004
+Nirmatrelvir,59,H,30.5736
+Nirmatrelvir,60,H,30.3478
+Nirmatrelvir,61,H,29.3348
+Nirmatrelvir,62,H,29.0077
+Nirmatrelvir,63,H,29.1641
+Nirmatrelvir,64,H,30.2369
+Nirmatrelvir,65,H,28.7007
+Nirmatrelvir,66,H,28.5630
+Nirmatrelvir,67,H,27.5837
+Sotorasib,1,F,310.9915
+Sotorasib,2,F,286.7314
+Sotorasib,3,O,-54.5255
+Sotorasib,4,O,-63.6402
+Sotorasib,5,O,205.5996
+Sotorasib,6,N,141.3609
+Sotorasib,7,N,130.1627
+Sotorasib,8,N,87.2398
+Sotorasib,9,N,-12.0307
+Sotorasib,10,N,-58.8621
+Sotorasib,11,N,-77.5368
+Sotorasib,12,C,131.6150
+Sotorasib,13,C,139.2327
+Sotorasib,14,C,139.6577
+Sotorasib,15,C,139.2689
+Sotorasib,16,C,19.3994
+Sotorasib,17,C,174.8374
+Sotorasib,18,C,79.6089
+Sotorasib,19,C,19.0364
+Sotorasib,20,C,30.3030
+Sotorasib,21,C,51.5851
+Sotorasib,22,C,30.5874
+Sotorasib,23,C,62.5831
+Sotorasib,24,C,13.7090
+Sotorasib,25,C,151.8965
+Sotorasib,26,C,56.0921
+Sotorasib,27,C,29.6315
+Sotorasib,28,C,36.4774
+Sotorasib,29,C,35.9776
+Sotorasib,30,C,164.0907
+Sotorasib,31,C,165.0954
+Sotorasib,32,C,62.5397
+Sotorasib,33,C,71.2530
+Sotorasib,34,C,167.4995
+Sotorasib,35,C,32.2632
+Sotorasib,36,C,49.1514
+Sotorasib,37,C,25.8071
+Sotorasib,38,C,18.2497
+Sotorasib,39,C,74.4596
+Sotorasib,40,C,75.8849
+Sotorasib,41,C,51.1294
+Sotorasib,42,H,27.1531
+Sotorasib,43,H,28.8406
+Sotorasib,44,H,26.6793
+Sotorasib,45,H,27.8788
+Sotorasib,46,H,28.4961
+Sotorasib,47,H,27.7127
+Sotorasib,48,H,28.1160
+Sotorasib,49,H,30.4820
+Sotorasib,50,H,30.0500
+Sotorasib,51,H,30.7236
+Sotorasib,52,H,24.0575
+Sotorasib,53,H,29.2245
+Sotorasib,54,H,24.8550
+Sotorasib,55,H,31.1533
+Sotorasib,56,H,31.2755
+Sotorasib,57,H,30.4196
+Sotorasib,58,H,30.1313
+Sotorasib,59,H,31.0338
+Sotorasib,60,H,30.3068
+Sotorasib,61,H,24.6827
+Sotorasib,62,H,29.5658
+Sotorasib,63,H,29.9795
+Sotorasib,64,H,29.4130
+Sotorasib,65,H,23.0348
+Sotorasib,66,H,25.6853
+Sotorasib,67,H,24.6687
+Sotorasib,68,H,25.3591
+Sotorasib,69,H,24.9605
+Sotorasib,70,H,24.3690
+Sotorasib,71,H,27.9693
+Atorvastatin,1,F,291.8511
+Atorvastatin,2,O,271.2197
+Atorvastatin,3,O,272.0870
+Atorvastatin,4,O,-85.9875
+Atorvastatin,5,O,117.9934
+Atorvastatin,6,O,-81.4718
+Atorvastatin,7,N,68.8031
+Atorvastatin,8,N,94.8733
+Atorvastatin,9,C,37.8490
+Atorvastatin,10,C,141.7012
+Atorvastatin,11,C,54.0233
+Atorvastatin,12,C,155.0390
+Atorvastatin,13,C,150.8281
+Atorvastatin,14,C,65.6098
+Atorvastatin,15,C,57.9934
+Atorvastatin,16,C,115.9115
+Atorvastatin,17,C,139.7029
+Atorvastatin,18,C,52.6790
+Atorvastatin,19,C,168.7896
+Atorvastatin,20,C,164.9727
+Atorvastatin,21,C,44.9839
+Atorvastatin,22,C,120.3876
+Atorvastatin,23,C,19.9247
+Atorvastatin,24,C,145.0403
+Atorvastatin,25,C,45.4534
+Atorvastatin,26,C,49.2169
+Atorvastatin,27,C,48.7300
+Atorvastatin,28,C,52.0200
+Atorvastatin,29,C,66.3686
+Atorvastatin,30,C,66.3392
+Atorvastatin,31,C,53.1413
+Atorvastatin,32,C,54.9699
+Atorvastatin,33,C,16.6669
+Atorvastatin,34,C,41.9318
+Atorvastatin,35,C,5.1526
+Atorvastatin,36,C,55.9232
+Atorvastatin,37,C,63.9281
+Atorvastatin,38,C,66.1771
+Atorvastatin,39,C,53.6687
+Atorvastatin,40,C,55.7293
+Atorvastatin,41,C,61.3814
+Atorvastatin,42,H,28.0634
+Atorvastatin,43,H,27.3221
+Atorvastatin,44,H,28.6203
+Atorvastatin,45,H,30.5178
+Atorvastatin,46,H,30.5553
+Atorvastatin,47,H,28.2845
+Atorvastatin,48,H,30.6970
+Atorvastatin,49,H,30.7836
+Atorvastatin,50,H,30.9176
+Atorvastatin,51,H,30.7559
+Atorvastatin,52,H,29.0924
+Atorvastatin,53,H,30.6210
+Atorvastatin,54,H,30.6535
+Atorvastatin,55,H,28.7706
+Atorvastatin,56,H,28.4441
+Atorvastatin,57,H,29.4973
+Atorvastatin,58,H,29.5322
+Atorvastatin,59,H,23.8760
+Atorvastatin,60,H,24.2720
+Atorvastatin,61,H,32.0400
+Atorvastatin,62,H,24.2113
+Atorvastatin,63,H,23.8463
+Atorvastatin,64,H,25.3622
+Atorvastatin,65,H,24.1160
+Atorvastatin,66,H,24.5119
+Atorvastatin,67,H,28.7620
+Atorvastatin,68,H,24.2793
+Atorvastatin,69,H,24.0913
+Atorvastatin,70,H,24.2135
+Atorvastatin,71,H,22.5786
+Atorvastatin,72,H,26.4735
+Atorvastatin,73,H,25.8995
+Atorvastatin,74,H,24.2276
+Atorvastatin,75,H,24.5943
+Atorvastatin,76,H,24.6474
+Erythromycin,1,C,143.6845
+Erythromycin,2,C,113.2975
+Erythromycin,3,C,108.3057
+Erythromycin,4,C,110.3960
+Erythromycin,5,O,103.6773
+Erythromycin,6,C,141.1851
+Erythromycin,7,C,114.7553
+Erythromycin,8,C,141.0314
+Erythromycin,9,C,100.6852
+Erythromycin,10,C,110.8381
+Erythromycin,11,C,145.3763
+Erythromycin,12,C,138.3974
+Erythromycin,13,C,-45.1068
+Erythromycin,14,O,-258.2998
+Erythromycin,15,C,4.2780
+Erythromycin,16,O,-69.2206
+Erythromycin,17,O,247.5627
+Erythromycin,18,O,233.2421
+Erythromycin,19,C,175.1306
+Erythromycin,20,C,170.2029
+Erythromycin,21,C,167.0112
+Erythromycin,22,O,298.1042
+Erythromycin,23,O,256.5952
+Erythromycin,24,C,163.6929
+Erythromycin,25,C,174.3227
+Erythromycin,26,C,165.2478
+Erythromycin,27,O,247.2462
+Erythromycin,28,C,82.5507
+Erythromycin,29,C,113.6602
+Erythromycin,30,C,120.9269
+Erythromycin,31,C,158.7389
+Erythromycin,32,C,114.1785
+Erythromycin,33,O,218.4210
+Erythromycin,34,N,229.4105
+Erythromycin,35,C,165.5571
+Erythromycin,36,O,285.7627
+Erythromycin,37,C,151.9534
+Erythromycin,38,C,92.3925
+Erythromycin,39,C,143.6005
+Erythromycin,40,C,110.2757
+Erythromycin,41,C,112.1423
+Erythromycin,42,C,108.8363
+Erythromycin,43,O,248.1048
+Erythromycin,44,O,259.7189
+Erythromycin,45,O,268.7297
+Erythromycin,46,C,138.0995
+Erythromycin,47,C,143.0067
+Erythromycin,48,C,170.7084
+Erythromycin,49,C,175.2798
+Erythromycin,50,C,175.3592
+Erythromycin,51,C,162.4966
+Erythromycin,52,H,28.6168
+Erythromycin,53,H,28.2912
+Erythromycin,54,H,26.0999
+Erythromycin,55,H,29.4214
+Erythromycin,56,H,27.2467
+Erythromycin,57,H,30.0287
+Erythromycin,58,H,27.5839
+Erythromycin,59,H,30.8076
+Erythromycin,60,H,29.3072
+Erythromycin,61,H,28.4920
+Erythromycin,62,H,31.3062
+Erythromycin,63,H,30.1742
+Erythromycin,64,H,30.1937
+Erythromycin,65,H,30.6797
+Erythromycin,66,H,30.1142
+Erythromycin,67,H,30.7984
+Erythromycin,68,H,30.5796
+Erythromycin,69,H,30.8939
+Erythromycin,70,H,30.5985
+Erythromycin,71,H,28.2249
+Erythromycin,72,H,32.0272
+Erythromycin,73,H,30.5246
+Erythromycin,74,H,30.0884
+Erythromycin,75,H,31.0052
+Erythromycin,76,H,30.7940
+Erythromycin,77,H,30.1320
+Erythromycin,78,H,30.5785
+Erythromycin,79,H,30.2242
+Erythromycin,80,H,31.0623
+Erythromycin,81,H,27.8348
+Erythromycin,82,H,27.2367
+Erythromycin,83,H,28.3772
+Erythromycin,84,H,29.2009
+Erythromycin,85,H,30.6896
+Erythromycin,86,H,30.2347
+Erythromycin,87,H,27.7044
+Erythromycin,88,H,29.0738
+Erythromycin,89,H,31.0333
+Erythromycin,90,H,30.9762
+Erythromycin,91,H,30.6534
+Erythromycin,92,H,29.7357
+Erythromycin,93,H,29.2974
+Erythromycin,94,H,29.8643
+Erythromycin,95,H,26.4315
+Erythromycin,96,H,30.0888
+Erythromycin,97,H,30.2145
+Erythromycin,98,H,28.3333
+Erythromycin,99,H,27.1337
+Erythromycin,100,H,29.4918
+Erythromycin,101,H,28.7078
+Erythromycin,102,H,28.1667
+Erythromycin,103,H,28.5884
+Erythromycin,104,H,29.3510
+Erythromycin,105,H,29.3585
+Erythromycin,106,H,29.5539
+Erythromycin,107,H,29.9389
+Erythromycin,108,H,30.5462
+Erythromycin,109,H,31.1013
+Erythromycin,110,H,30.8697
+Erythromycin,111,H,31.1549
+Erythromycin,112,H,30.7753
+Erythromycin,113,H,30.9465
+Erythromycin,114,H,30.9416
+Erythromycin,115,H,30.6887
+Erythromycin,116,H,30.6753
+Erythromycin,117,H,30.4878
+Erythromycin,118,H,30.4693
+Paclitaxel,1,O,238.5513
+Paclitaxel,2,C,106.0917
+Paclitaxel,3,C,107.3317
+Paclitaxel,4,O,120.0133
+Paclitaxel,5,C,16.5095
+Paclitaxel,6,O,-60.4227
+Paclitaxel,7,C,52.2841
+Paclitaxel,8,C,50.4938
+Paclitaxel,9,C,54.1017
+Paclitaxel,10,C,48.5630
+Paclitaxel,11,C,53.0444
+Paclitaxel,12,C,49.5748
+Paclitaxel,13,C,133.5486
+Paclitaxel,14,C,103.4681
+Paclitaxel,15,O,87.0230
+Paclitaxel,16,C,11.1676
+Paclitaxel,17,O,-122.2479
+Paclitaxel,18,C,160.6600
+Paclitaxel,19,C,110.6178
+Paclitaxel,20,O,294.8574
+Paclitaxel,21,C,97.4004
+Paclitaxel,22,C,154.1149
+Paclitaxel,23,C,112.0317
+Paclitaxel,24,O,269.7866
+Paclitaxel,25,C,126.5234
+Paclitaxel,26,C,166.8846
+Paclitaxel,27,C,-25.9249
+Paclitaxel,28,O,-302.8222
+Paclitaxel,29,C,99.0518
+Paclitaxel,30,O,112.6763
+Paclitaxel,31,C,10.7793
+Paclitaxel,32,O,-109.4516
+Paclitaxel,33,C,164.5730
+Paclitaxel,34,C,44.5556
+Paclitaxel,35,C,44.5889
+Paclitaxel,36,C,106.5557
+Paclitaxel,37,O,98.5593
+Paclitaxel,38,C,1.7844
+Paclitaxel,39,O,-68.9016
+Paclitaxel,40,C,113.0810
+Paclitaxel,41,O,295.6298
+Paclitaxel,42,C,127.1343
+Paclitaxel,43,N,125.0213
+Paclitaxel,44,C,13.0146
+Paclitaxel,45,O,-51.5786
+Paclitaxel,46,C,46.8876
+Paclitaxel,47,C,51.2906
+Paclitaxel,48,C,52.6789
+Paclitaxel,49,C,48.9063
+Paclitaxel,50,C,53.7324
+Paclitaxel,51,C,55.5899
+Paclitaxel,52,C,41.9348
+Paclitaxel,53,C,51.3719
+Paclitaxel,54,C,53.5968
+Paclitaxel,55,C,54.4606
+Paclitaxel,56,C,54.7649
+Paclitaxel,57,C,55.1833
+Paclitaxel,58,C,146.8247
+Paclitaxel,59,C,168.9514
+Paclitaxel,60,C,139.6097
+Paclitaxel,61,C,162.0383
+Paclitaxel,62,C,164.4057
+Paclitaxel,63,H,31.2804
+Paclitaxel,64,H,25.8252
+Paclitaxel,65,H,23.1436
+Paclitaxel,66,H,23.9180
+Paclitaxel,67,H,23.6892
+Paclitaxel,68,H,23.4352
+Paclitaxel,69,H,22.1454
+Paclitaxel,70,H,29.7960
+Paclitaxel,71,H,30.0461
+Paclitaxel,72,H,27.0063
+Paclitaxel,73,H,30.0119
+Paclitaxel,74,H,26.4011
+Paclitaxel,75,H,27.3564
+Paclitaxel,76,H,26.4283
+Paclitaxel,77,H,29.7800
+Paclitaxel,78,H,29.5753
+Paclitaxel,79,H,27.6888
+Paclitaxel,80,H,26.8530
+Paclitaxel,81,H,29.1754
+Paclitaxel,82,H,29.7221
+Paclitaxel,83,H,30.2830
+Paclitaxel,84,H,25.9024
+Paclitaxel,85,H,29.9982
+Paclitaxel,86,H,29.6013
+Paclitaxel,87,H,29.5935
+Paclitaxel,88,H,25.1862
+Paclitaxel,89,H,26.5065
+Paclitaxel,90,H,28.1993
+Paclitaxel,91,H,25.6097
+Paclitaxel,92,H,24.9894
+Paclitaxel,93,H,23.2152
+Paclitaxel,94,H,24.2680
+Paclitaxel,95,H,24.0116
+Paclitaxel,96,H,24.0703
+Paclitaxel,97,H,23.7441
+Paclitaxel,98,H,23.1183
+Paclitaxel,99,H,24.0227
+Paclitaxel,100,H,24.1314
+Paclitaxel,101,H,24.1005
+Paclitaxel,102,H,23.6326
+Paclitaxel,103,H,28.8821
+Paclitaxel,104,H,30.7400
+Paclitaxel,105,H,30.2281
+Paclitaxel,106,H,29.7743
+Paclitaxel,107,H,30.5075
+Paclitaxel,108,H,31.0171
+Paclitaxel,109,H,31.2409
+Paclitaxel,110,H,31.1131
+Paclitaxel,111,H,31.0890
+Paclitaxel,112,H,30.1955
+Paclitaxel,113,H,29.5809
+4CzIPN,1,C,60.6686
+4CzIPN,2,C,56.0949
+4CzIPN,3,C,73.4674
+4CzIPN,4,C,41.6240
+4CzIPN,5,C,56.3136
+4CzIPN,6,C,61.2982
+4CzIPN,7,C,56.3136
+4CzIPN,8,C,61.2982
+4CzIPN,9,C,60.6685
+4CzIPN,10,C,56.0948
+4CzIPN,11,C,73.4676
+4CzIPN,12,C,41.6238
+4CzIPN,13,N,111.5409
+4CzIPN,14,C,35.4084
+4CzIPN,15,C,67.8343
+4CzIPN,16,C,35.0400
+4CzIPN,17,C,51.1210
+4CzIPN,18,C,35.0401
+4CzIPN,19,C,67.8345
+4CzIPN,20,C,68.1939
+4CzIPN,21,N,-70.4471
+4CzIPN,22,N,109.5209
+4CzIPN,23,C,42.5539
+4CzIPN,24,C,72.6492
+4CzIPN,25,C,56.4639
+4CzIPN,26,C,60.7059
+4CzIPN,27,C,61.7417
+4CzIPN,28,C,55.5211
+4CzIPN,29,C,57.1231
+4CzIPN,30,C,63.2709
+4CzIPN,31,C,61.0505
+4CzIPN,32,C,57.5558
+4CzIPN,33,C,70.7773
+4CzIPN,34,C,43.9596
+4CzIPN,35,N,115.5790
+4CzIPN,36,C,45.1996
+4CzIPN,37,C,73.3927
+4CzIPN,38,C,57.8664
+4CzIPN,39,C,62.4021
+4CzIPN,40,C,63.0995
+4CzIPN,41,C,57.2586
+4CzIPN,42,C,57.2581
+4CzIPN,43,C,63.1001
+4CzIPN,44,C,62.4014
+4CzIPN,45,C,57.8664
+4CzIPN,46,C,73.3938
+4CzIPN,47,C,45.1984
+4CzIPN,48,N,109.5215
+4CzIPN,49,C,43.9595
+4CzIPN,50,C,70.7771
+4CzIPN,51,C,57.5561
+4CzIPN,52,C,61.0507
+4CzIPN,53,C,63.2711
+4CzIPN,54,C,57.1233
+4CzIPN,55,C,55.5204
+4CzIPN,56,C,61.7415
+4CzIPN,57,C,60.7064
+4CzIPN,58,C,56.4641
+4CzIPN,59,C,72.6500
+4CzIPN,60,C,42.5530
+4CzIPN,61,C,68.1942
+4CzIPN,62,N,-70.4442
+4CzIPN,63,H,23.9007
+4CzIPN,64,H,23.6564
+4CzIPN,65,H,23.4849
+4CzIPN,66,H,23.1605
+4CzIPN,67,H,23.1605
+4CzIPN,68,H,23.9007
+4CzIPN,69,H,23.6564
+4CzIPN,70,H,23.4849
+4CzIPN,71,H,23.3398
+4CzIPN,72,H,23.6318
+4CzIPN,73,H,23.9955
+4CzIPN,74,H,23.6119
+4CzIPN,75,H,24.1620
+4CzIPN,76,H,24.9528
+4CzIPN,77,H,25.4335
+4CzIPN,78,H,24.9281
+4CzIPN,79,H,24.9556
+4CzIPN,80,H,25.0678
+4CzIPN,81,H,24.7801
+4CzIPN,82,H,24.3200
+4CzIPN,83,H,24.3199
+4CzIPN,84,H,24.7802
+4CzIPN,85,H,25.0677
+4CzIPN,86,H,24.9556
+4CzIPN,87,H,24.9283
+4CzIPN,88,H,25.4337
+4CzIPN,89,H,24.9529
+4CzIPN,90,H,24.1621
+4CzIPN,91,H,23.6120
+4CzIPN,92,H,23.9954
+4CzIPN,93,H,23.6318
+4CzIPN,94,H,23.3399
+Rapamycin,1,C,15.0598
+Rapamycin,2,O,90.6710
+Rapamycin,3,O,-89.0329
+Rapamycin,4,C,119.8488
+Rapamycin,5,C,153.7078
+Rapamycin,6,C,158.5864
+Rapamycin,7,C,158.5242
+Rapamycin,8,C,133.4479
+Rapamycin,9,N,109.8259
+Rapamycin,10,C,16.4013
+Rapamycin,11,O,-44.2558
+Rapamycin,12,C,-10.4978
+Rapamycin,13,O,-290.4978
+Rapamycin,14,C,86.0438
+Rapamycin,15,O,213.0808
+Rapamycin,16,O,232.9154
+Rapamycin,17,C,149.6337
+Rapamycin,18,C,156.9856
+Rapamycin,19,C,155.2530
+Rapamycin,20,C,116.0831
+Rapamycin,21,C,144.6981
+Rapamycin,22,C,101.8729
+Rapamycin,23,O,284.9679
+Rapamycin,24,C,36.3859
+Rapamycin,25,C,55.1512
+Rapamycin,26,C,53.4633
+Rapamycin,27,C,50.2310
+Rapamycin,28,C,50.3619
+Rapamycin,29,C,42.5410
+Rapamycin,30,C,147.6766
+Rapamycin,31,C,149.9501
+Rapamycin,32,C,144.3162
+Rapamycin,33,C,-45.8987
+Rapamycin,34,O,-262.1517
+Rapamycin,35,C,101.7868
+Rapamycin,36,O,293.0160
+Rapamycin,37,C,104.1575
+Rapamycin,38,O,275.4073
+Rapamycin,39,C,41.2588
+Rapamycin,40,C,56.0122
+Rapamycin,41,C,133.3910
+Rapamycin,42,C,-27.3140
+Rapamycin,43,O,-300.4775
+Rapamycin,44,C,142.7938
+Rapamycin,45,C,109.0711
+Rapamycin,46,C,148.2499
+Rapamycin,47,C,142.2337
+Rapamycin,48,C,150.6219
+Rapamycin,49,C,148.7620
+Rapamycin,50,C,102.7978
+Rapamycin,51,O,277.5216
+Rapamycin,52,C,107.5635
+Rapamycin,53,O,261.9070
+Rapamycin,54,C,149.6599
+Rapamycin,55,C,153.4900
+Rapamycin,56,C,169.9654
+Rapamycin,57,C,175.8043
+Rapamycin,58,C,163.9195
+Rapamycin,59,C,170.1959
+Rapamycin,60,C,173.6981
+Rapamycin,61,C,167.5054
+Rapamycin,62,C,166.9973
+Rapamycin,63,C,131.1815
+Rapamycin,64,C,124.8565
+Rapamycin,65,C,126.2776
+Rapamycin,66,H,28.1949
+Rapamycin,67,H,30.1737
+Rapamycin,68,H,29.3280
+Rapamycin,69,H,30.2460
+Rapamycin,70,H,29.7946
+Rapamycin,71,H,30.2736
+Rapamycin,72,H,29.2188
+Rapamycin,73,H,28.4569
+Rapamycin,74,H,27.6938
+Rapamycin,75,H,25.7682
+Rapamycin,76,H,29.9122
+Rapamycin,77,H,30.3160
+Rapamycin,78,H,30.2044
+Rapamycin,79,H,30.1131
+Rapamycin,80,H,30.4154
+Rapamycin,81,H,27.5451
+Rapamycin,82,H,30.0509
+Rapamycin,83,H,30.1959
+Rapamycin,84,H,27.8874
+Rapamycin,85,H,25.4758
+Rapamycin,86,H,25.0080
+Rapamycin,87,H,25.1519
+Rapamycin,88,H,25.2747
+Rapamycin,89,H,26.2374
+Rapamycin,90,H,29.6017
+Rapamycin,91,H,30.8010
+Rapamycin,92,H,30.0092
+Rapamycin,93,H,28.1767
+Rapamycin,94,H,28.3249
+Rapamycin,95,H,27.6794
+Rapamycin,96,H,27.8946
+Rapamycin,97,H,26.1511
+Rapamycin,98,H,28.3053
+Rapamycin,99,H,29.1668
+Rapamycin,100,H,29.0272
+Rapamycin,101,H,26.2638
+Rapamycin,102,H,30.3112
+Rapamycin,103,H,30.6569
+Rapamycin,104,H,30.1701
+Rapamycin,105,H,30.5348
+Rapamycin,106,H,30.3081
+Rapamycin,107,H,30.0088
+Rapamycin,108,H,28.8127
+Rapamycin,109,H,28.2953
+Rapamycin,110,H,31.8250
+Rapamycin,111,H,30.4460
+Rapamycin,112,H,30.5707
+Rapamycin,113,H,30.7431
+Rapamycin,114,H,30.4429
+Rapamycin,115,H,31.0451
+Rapamycin,116,H,30.9137
+Rapamycin,117,H,30.0122
+Rapamycin,118,H,29.8447
+Rapamycin,119,H,30.3444
+Rapamycin,120,H,29.9011
+Rapamycin,121,H,30.6956
+Rapamycin,122,H,30.9814
+Rapamycin,123,H,30.6133
+Rapamycin,124,H,30.7157
+Rapamycin,125,H,30.3096
+Rapamycin,126,H,31.4714
+Rapamycin,127,H,29.9195
+Rapamycin,128,H,30.4250
+Rapamycin,129,H,29.6941
+Rapamycin,130,H,30.5590
+Rapamycin,131,H,30.5062
+Rapamycin,132,H,30.5201
+Rapamycin,133,H,31.0205
+Rapamycin,134,H,31.3534
+Rapamycin,135,H,30.9606
+Rapamycin,136,H,28.5105
+Rapamycin,137,H,28.9354
+Rapamycin,138,H,28.6877
+Rapamycin,139,H,27.5760
+Rapamycin,140,H,28.8522
+Rapamycin,141,H,28.7738
+Rapamycin,142,H,28.2572
+Rapamycin,143,H,27.2389
+Rapamycin,144,H,28.5715
+β-Cyclodextrin,1,C,120.1790
+β-Cyclodextrin,2,C,110.6521
+β-Cyclodextrin,3,C,108.9623
+β-Cyclodextrin,4,C,111.7926
+β-Cyclodextrin,5,C,116.7902
+β-Cyclodextrin,6,C,89.4595
+β-Cyclodextrin,7,O,250.2711
+β-Cyclodextrin,8,O,241.5717
+β-Cyclodextrin,9,C,120.1053
+β-Cyclodextrin,10,C,109.9834
+β-Cyclodextrin,11,O,256.6252
+β-Cyclodextrin,12,C,85.6506
+β-Cyclodextrin,13,C,106.8652
+β-Cyclodextrin,14,C,103.6332
+β-Cyclodextrin,15,O,281.3829
+β-Cyclodextrin,16,O,306.2338
+β-Cyclodextrin,17,O,247.3314
+β-Cyclodextrin,18,C,110.8050
+β-Cyclodextrin,19,C,106.8142
+β-Cyclodextrin,20,O,271.7312
+β-Cyclodextrin,21,C,95.9604
+β-Cyclodextrin,22,C,107.8787
+β-Cyclodextrin,23,C,104.8226
+β-Cyclodextrin,24,O,284.5025
+β-Cyclodextrin,25,O,304.6142
+β-Cyclodextrin,26,O,250.1047
+β-Cyclodextrin,27,C,109.9050
+β-Cyclodextrin,28,C,105.3743
+β-Cyclodextrin,29,O,242.9017
+β-Cyclodextrin,30,C,81.9577
+β-Cyclodextrin,31,C,109.5782
+β-Cyclodextrin,32,C,117.9716
+β-Cyclodextrin,33,O,283.2685
+β-Cyclodextrin,34,O,284.5553
+β-Cyclodextrin,35,O,240.5211
+β-Cyclodextrin,36,C,114.1641
+β-Cyclodextrin,37,C,106.6718
+β-Cyclodextrin,38,O,236.1234
+β-Cyclodextrin,39,C,82.4868
+β-Cyclodextrin,40,C,108.1873
+β-Cyclodextrin,41,C,108.6197
+β-Cyclodextrin,42,O,273.0509
+β-Cyclodextrin,43,O,277.1226
+β-Cyclodextrin,44,O,234.9912
+β-Cyclodextrin,45,C,108.0183
+β-Cyclodextrin,46,C,102.7294
+β-Cyclodextrin,47,O,264.8754
+β-Cyclodextrin,48,C,89.0889
+β-Cyclodextrin,49,C,112.2845
+β-Cyclodextrin,50,C,111.1652
+β-Cyclodextrin,51,O,281.8476
+β-Cyclodextrin,52,O,280.4821
+β-Cyclodextrin,53,O,226.4851
+β-Cyclodextrin,54,C,100.2642
+β-Cyclodextrin,55,C,109.7160
+β-Cyclodextrin,56,O,248.1537
+β-Cyclodextrin,57,C,88.1722
+β-Cyclodextrin,58,O,223.6282
+β-Cyclodextrin,59,C,111.4301
+β-Cyclodextrin,60,C,106.9881
+β-Cyclodextrin,61,O,284.7257
+β-Cyclodextrin,62,O,284.5653
+β-Cyclodextrin,63,C,120.7878
+β-Cyclodextrin,64,O,300.5271
+β-Cyclodextrin,65,C,125.6812
+β-Cyclodextrin,66,O,299.1030
+β-Cyclodextrin,67,C,118.9593
+β-Cyclodextrin,68,O,305.9262
+β-Cyclodextrin,69,C,122.7715
+β-Cyclodextrin,70,O,313.1138
+β-Cyclodextrin,71,C,123.2516
+β-Cyclodextrin,72,O,301.4712
+β-Cyclodextrin,73,C,122.1136
+β-Cyclodextrin,74,O,296.1897
+β-Cyclodextrin,75,O,307.4678
+β-Cyclodextrin,76,O,271.0161
+β-Cyclodextrin,77,O,283.1859
+β-Cyclodextrin,78,H,27.3989
+β-Cyclodextrin,79,H,28.2496
+β-Cyclodextrin,80,H,27.5861
+β-Cyclodextrin,81,H,28.6971
+β-Cyclodextrin,82,H,27.6705
+β-Cyclodextrin,83,H,27.4692
+β-Cyclodextrin,84,H,26.1547
+β-Cyclodextrin,85,H,26.9339
+β-Cyclodextrin,86,H,28.3433
+β-Cyclodextrin,87,H,25.9599
+β-Cyclodextrin,88,H,27.8276
+β-Cyclodextrin,89,H,27.6632
+β-Cyclodextrin,90,H,30.6185
+β-Cyclodextrin,91,H,29.9066
+β-Cyclodextrin,92,H,27.9327
+β-Cyclodextrin,93,H,28.0315
+β-Cyclodextrin,94,H,26.3707
+β-Cyclodextrin,95,H,28.0312
+β-Cyclodextrin,96,H,27.6851
+β-Cyclodextrin,97,H,30.5030
+β-Cyclodextrin,98,H,29.4510
+β-Cyclodextrin,99,H,27.8409
+β-Cyclodextrin,100,H,27.5816
+β-Cyclodextrin,101,H,26.8838
+β-Cyclodextrin,102,H,28.1339
+β-Cyclodextrin,103,H,26.7934
+β-Cyclodextrin,104,H,30.1740
+β-Cyclodextrin,105,H,27.4275
+β-Cyclodextrin,106,H,27.4060
+β-Cyclodextrin,107,H,28.2655
+β-Cyclodextrin,108,H,26.1641
+β-Cyclodextrin,109,H,28.1058
+β-Cyclodextrin,110,H,27.8496
+β-Cyclodextrin,111,H,29.1339
+β-Cyclodextrin,112,H,23.5981
+β-Cyclodextrin,113,H,28.5263
+β-Cyclodextrin,114,H,27.3132
+β-Cyclodextrin,115,H,26.4850
+β-Cyclodextrin,116,H,28.3143
+β-Cyclodextrin,117,H,27.9148
+β-Cyclodextrin,118,H,31.7662
+β-Cyclodextrin,119,H,23.2560
+β-Cyclodextrin,120,H,27.6027
+β-Cyclodextrin,121,H,26.4003
+β-Cyclodextrin,122,H,26.9574
+β-Cyclodextrin,123,H,28.5598
+β-Cyclodextrin,124,H,27.8198
+β-Cyclodextrin,125,H,30.3488
+β-Cyclodextrin,126,H,30.5823
+β-Cyclodextrin,127,H,28.3025
+β-Cyclodextrin,128,H,27.9827
+β-Cyclodextrin,129,H,31.2386
+β-Cyclodextrin,130,H,28.6347
+β-Cyclodextrin,131,H,27.4223
+β-Cyclodextrin,132,H,28.1293
+β-Cyclodextrin,133,H,27.6084
+β-Cyclodextrin,134,H,27.6854
+β-Cyclodextrin,135,H,31.6557
+β-Cyclodextrin,136,H,28.4162
+β-Cyclodextrin,137,H,28.0212
+β-Cyclodextrin,138,H,30.4514
+β-Cyclodextrin,139,H,27.9027
+β-Cyclodextrin,140,H,27.6205
+β-Cyclodextrin,141,H,28.7284
+β-Cyclodextrin,142,H,28.0255
+β-Cyclodextrin,143,H,27.8213
+β-Cyclodextrin,144,H,26.7343
+β-Cyclodextrin,145,H,29.7091
+β-Cyclodextrin,146,H,32.0983
+β-Cyclodextrin,147,H,26.0867
+Cucurbit[7]uril,1,C,130.8654
+Cucurbit[7]uril,2,N,150.5042
+Cucurbit[7]uril,3,C,121.6614
+Cucurbit[7]uril,4,C,119.3493
+Cucurbit[7]uril,5,N,138.8216
+Cucurbit[7]uril,6,C,27.2267
+Cucurbit[7]uril,7,O,36.5960
+Cucurbit[7]uril,8,C,132.2179
+Cucurbit[7]uril,9,N,145.8695
+Cucurbit[7]uril,10,C,114.5116
+Cucurbit[7]uril,11,C,114.4236
+Cucurbit[7]uril,12,N,130.9445
+Cucurbit[7]uril,13,C,29.9062
+Cucurbit[7]uril,14,O,33.6867
+Cucurbit[7]uril,15,C,134.6949
+Cucurbit[7]uril,16,N,134.2104
+Cucurbit[7]uril,17,C,115.5110
+Cucurbit[7]uril,18,C,113.2331
+Cucurbit[7]uril,19,N,140.3451
+Cucurbit[7]uril,20,C,29.1458
+Cucurbit[7]uril,21,O,36.4394
+Cucurbit[7]uril,22,C,130.1601
+Cucurbit[7]uril,23,N,154.4280
+Cucurbit[7]uril,24,C,121.6528
+Cucurbit[7]uril,25,C,118.7688
+Cucurbit[7]uril,26,N,136.8005
+Cucurbit[7]uril,27,C,27.8565
+Cucurbit[7]uril,28,O,38.2725
+Cucurbit[7]uril,29,C,133.5579
+Cucurbit[7]uril,30,N,145.0331
+Cucurbit[7]uril,31,C,114.7861
+Cucurbit[7]uril,32,C,114.3600
+Cucurbit[7]uril,33,N,131.0938
+Cucurbit[7]uril,34,C,30.2764
+Cucurbit[7]uril,35,O,34.1618
+Cucurbit[7]uril,36,C,134.1126
+Cucurbit[7]uril,37,N,136.1321
+Cucurbit[7]uril,38,C,114.6581
+Cucurbit[7]uril,39,C,114.1742
+Cucurbit[7]uril,40,N,133.1042
+Cucurbit[7]uril,41,C,30.5572
+Cucurbit[7]uril,42,O,36.8023
+Cucurbit[7]uril,43,C,132.6707
+Cucurbit[7]uril,44,N,132.6144
+Cucurbit[7]uril,45,C,114.4570
+Cucurbit[7]uril,46,C,113.9750
+Cucurbit[7]uril,47,N,143.5197
+Cucurbit[7]uril,48,C,30.0041
+Cucurbit[7]uril,49,O,42.0028
+Cucurbit[7]uril,50,N,141.5044
+Cucurbit[7]uril,51,C,136.4549
+Cucurbit[7]uril,52,N,136.7725
+Cucurbit[7]uril,53,C,29.4533
+Cucurbit[7]uril,54,O,37.8517
+Cucurbit[7]uril,55,N,138.6444
+Cucurbit[7]uril,56,C,133.2605
+Cucurbit[7]uril,57,N,143.3836
+Cucurbit[7]uril,58,C,31.2411
+Cucurbit[7]uril,59,O,28.4298
+Cucurbit[7]uril,60,N,138.4454
+Cucurbit[7]uril,61,C,135.1262
+Cucurbit[7]uril,62,N,133.8504
+Cucurbit[7]uril,63,C,31.7096
+Cucurbit[7]uril,64,O,32.9853
+Cucurbit[7]uril,65,N,142.0436
+Cucurbit[7]uril,66,C,136.7271
+Cucurbit[7]uril,67,N,138.0770
+Cucurbit[7]uril,68,C,28.4474
+Cucurbit[7]uril,69,O,32.8013
+Cucurbit[7]uril,70,N,140.3997
+Cucurbit[7]uril,71,C,132.8017
+Cucurbit[7]uril,72,N,144.3023
+Cucurbit[7]uril,73,C,31.2385
+Cucurbit[7]uril,74,O,33.3622
+Cucurbit[7]uril,75,N,136.6442
+Cucurbit[7]uril,76,C,134.1940
+Cucurbit[7]uril,77,N,133.8946
+Cucurbit[7]uril,78,C,31.2427
+Cucurbit[7]uril,79,O,34.5483
+Cucurbit[7]uril,80,N,135.6858
+Cucurbit[7]uril,81,C,134.4805
+Cucurbit[7]uril,82,N,135.9553
+Cucurbit[7]uril,83,C,31.8751
+Cucurbit[7]uril,84,O,35.8380
+Cucurbit[7]uril,85,H,26.1964
+Cucurbit[7]uril,86,H,27.3737
+Cucurbit[7]uril,87,H,26.8135
+Cucurbit[7]uril,88,H,27.0427
+Cucurbit[7]uril,89,H,25.7892
+Cucurbit[7]uril,90,H,27.7691
+Cucurbit[7]uril,91,H,26.7735
+Cucurbit[7]uril,92,H,26.8599
+Cucurbit[7]uril,93,H,28.3024
+Cucurbit[7]uril,94,H,25.3686
+Cucurbit[7]uril,95,H,26.8434
+Cucurbit[7]uril,96,H,26.7832
+Cucurbit[7]uril,97,H,27.3031
+Cucurbit[7]uril,98,H,26.3112
+Cucurbit[7]uril,99,H,26.8393
+Cucurbit[7]uril,100,H,27.0218
+Cucurbit[7]uril,101,H,25.7301
+Cucurbit[7]uril,102,H,27.9318
+Cucurbit[7]uril,103,H,26.7058
+Cucurbit[7]uril,104,H,26.8525
+Cucurbit[7]uril,105,H,28.3392
+Cucurbit[7]uril,106,H,25.3182
+Cucurbit[7]uril,107,H,26.9680
+Cucurbit[7]uril,108,H,26.8911
+Cucurbit[7]uril,109,H,25.2002
+Cucurbit[7]uril,110,H,28.3352
+Cucurbit[7]uril,111,H,26.8353
+Cucurbit[7]uril,112,H,26.7481
+Cucurbit[7]uril,113,H,25.8224
+Cucurbit[7]uril,114,H,28.0663
+Cucurbit[7]uril,115,H,27.9245
+Cucurbit[7]uril,116,H,26.0085
+Cucurbit[7]uril,117,H,28.2465
+Cucurbit[7]uril,118,H,25.4418
+Cucurbit[7]uril,119,H,25.9055
+Cucurbit[7]uril,120,H,28.0458
+Cucurbit[7]uril,121,H,26.0875
+Cucurbit[7]uril,122,H,27.8080
+Cucurbit[7]uril,123,H,25.3306
+Cucurbit[7]uril,124,H,28.3257
+Cucurbit[7]uril,125,H,28.2254
+Cucurbit[7]uril,126,H,25.2489
+γ-Cyclodextrin,1,C,127.4919
+γ-Cyclodextrin,2,C,107.8347
+γ-Cyclodextrin,3,C,107.4734
+γ-Cyclodextrin,4,C,106.0883
+γ-Cyclodextrin,5,C,112.0324
+γ-Cyclodextrin,6,C,88.3012
+γ-Cyclodextrin,7,O,265.8463
+γ-Cyclodextrin,8,O,242.8634
+γ-Cyclodextrin,9,C,103.5782
+γ-Cyclodextrin,10,C,111.8523
+γ-Cyclodextrin,11,O,233.7012
+γ-Cyclodextrin,12,C,84.9779
+γ-Cyclodextrin,13,C,108.9906
+γ-Cyclodextrin,14,C,111.1656
+γ-Cyclodextrin,15,O,299.9186
+γ-Cyclodextrin,16,O,293.0206
+γ-Cyclodextrin,17,O,234.1882
+γ-Cyclodextrin,18,C,108.5430
+γ-Cyclodextrin,19,C,105.3483
+γ-Cyclodextrin,20,O,246.9410
+γ-Cyclodextrin,21,C,84.7977
+γ-Cyclodextrin,22,C,106.4476
+γ-Cyclodextrin,23,C,107.2551
+γ-Cyclodextrin,24,O,278.4643
+γ-Cyclodextrin,25,O,275.7619
+γ-Cyclodextrin,26,O,244.8261
+γ-Cyclodextrin,27,C,109.9919
+γ-Cyclodextrin,28,C,109.4863
+γ-Cyclodextrin,29,O,239.8228
+γ-Cyclodextrin,30,C,92.3563
+γ-Cyclodextrin,31,C,108.3799
+γ-Cyclodextrin,32,C,111.2673
+γ-Cyclodextrin,33,O,288.9165
+γ-Cyclodextrin,34,O,280.3371
+γ-Cyclodextrin,35,O,252.3553
+γ-Cyclodextrin,36,C,116.2222
+γ-Cyclodextrin,37,C,113.2365
+γ-Cyclodextrin,38,O,271.3236
+γ-Cyclodextrin,39,C,95.9017
+γ-Cyclodextrin,40,C,116.4500
+γ-Cyclodextrin,41,C,114.0441
+γ-Cyclodextrin,42,O,269.1079
+γ-Cyclodextrin,43,O,297.4391
+γ-Cyclodextrin,44,O,225.8982
+γ-Cyclodextrin,45,C,111.7904
+γ-Cyclodextrin,46,C,107.1543
+γ-Cyclodextrin,47,O,235.2503
+γ-Cyclodextrin,48,C,86.9771
+γ-Cyclodextrin,49,C,108.9282
+γ-Cyclodextrin,50,C,110.8222
+γ-Cyclodextrin,51,O,283.0577
+γ-Cyclodextrin,52,O,288.1185
+γ-Cyclodextrin,53,O,226.8428
+γ-Cyclodextrin,54,C,109.6194
+γ-Cyclodextrin,55,C,106.2643
+γ-Cyclodextrin,56,O,232.6233
+γ-Cyclodextrin,57,C,87.5002
+γ-Cyclodextrin,58,C,108.6788
+γ-Cyclodextrin,59,C,109.2627
+γ-Cyclodextrin,60,O,287.5316
+γ-Cyclodextrin,61,O,292.2206
+γ-Cyclodextrin,62,O,248.0190
+γ-Cyclodextrin,63,C,113.9065
+γ-Cyclodextrin,64,C,107.2981
+γ-Cyclodextrin,65,O,261.8725
+γ-Cyclodextrin,66,C,86.6138
+γ-Cyclodextrin,67,O,230.1722
+γ-Cyclodextrin,68,C,111.2089
+γ-Cyclodextrin,69,C,113.8207
+γ-Cyclodextrin,70,O,284.7872
+γ-Cyclodextrin,71,O,286.1371
+γ-Cyclodextrin,72,C,124.3686
+γ-Cyclodextrin,73,O,311.0509
+γ-Cyclodextrin,74,C,123.7389
+γ-Cyclodextrin,75,O,312.6154
+γ-Cyclodextrin,76,C,121.6700
+γ-Cyclodextrin,77,O,307.3324
+γ-Cyclodextrin,78,C,124.0313
+γ-Cyclodextrin,79,O,299.9346
+γ-Cyclodextrin,80,C,122.0087
+γ-Cyclodextrin,81,O,306.5035
+γ-Cyclodextrin,82,C,122.0996
+γ-Cyclodextrin,83,O,312.0238
+γ-Cyclodextrin,84,C,123.4265
+γ-Cyclodextrin,85,O,309.4017
+γ-Cyclodextrin,86,O,283.7428
+γ-Cyclodextrin,87,O,272.5785
+γ-Cyclodextrin,88,O,308.8923
+γ-Cyclodextrin,89,H,28.1578
+γ-Cyclodextrin,90,H,27.4672
+γ-Cyclodextrin,91,H,26.6602
+γ-Cyclodextrin,92,H,28.6130
+γ-Cyclodextrin,93,H,27.6193
+γ-Cyclodextrin,94,H,28.5794
+γ-Cyclodextrin,95,H,26.5107
+γ-Cyclodextrin,96,H,27.3771
+γ-Cyclodextrin,97,H,27.4107
+γ-Cyclodextrin,98,H,26.7840
+γ-Cyclodextrin,99,H,27.9843
+γ-Cyclodextrin,100,H,27.3562
+γ-Cyclodextrin,101,H,30.2608
+γ-Cyclodextrin,102,H,29.8695
+γ-Cyclodextrin,103,H,28.0868
+γ-Cyclodextrin,104,H,27.5035
+γ-Cyclodextrin,105,H,27.0326
+γ-Cyclodextrin,106,H,28.3299
+γ-Cyclodextrin,107,H,27.2587
+γ-Cyclodextrin,108,H,30.9475
+γ-Cyclodextrin,109,H,27.8135
+γ-Cyclodextrin,110,H,28.1647
+γ-Cyclodextrin,111,H,27.8344
+γ-Cyclodextrin,112,H,26.1584
+γ-Cyclodextrin,113,H,27.9679
+γ-Cyclodextrin,114,H,27.5865
+γ-Cyclodextrin,115,H,28.8378
+γ-Cyclodextrin,116,H,27.9332
+γ-Cyclodextrin,117,H,26.3963
+γ-Cyclodextrin,118,H,27.3388
+γ-Cyclodextrin,119,H,26.4795
+γ-Cyclodextrin,120,H,28.0335
+γ-Cyclodextrin,121,H,27.3594
+γ-Cyclodextrin,122,H,26.3030
+γ-Cyclodextrin,123,H,28.8332
+γ-Cyclodextrin,124,H,27.0933
+γ-Cyclodextrin,125,H,27.6222
+γ-Cyclodextrin,126,H,26.6408
+γ-Cyclodextrin,127,H,28.0182
+γ-Cyclodextrin,128,H,27.4906
+γ-Cyclodextrin,129,H,30.7791
+γ-Cyclodextrin,130,H,27.6086
+γ-Cyclodextrin,131,H,28.5809
+γ-Cyclodextrin,132,H,28.1141
+γ-Cyclodextrin,133,H,26.7762
+γ-Cyclodextrin,134,H,28.0996
+γ-Cyclodextrin,135,H,27.3658
+γ-Cyclodextrin,136,H,29.3769
+γ-Cyclodextrin,137,H,30.9830
+γ-Cyclodextrin,138,H,27.0602
+γ-Cyclodextrin,139,H,27.4953
+γ-Cyclodextrin,140,H,26.6559
+γ-Cyclodextrin,141,H,28.2045
+γ-Cyclodextrin,142,H,26.9784
+γ-Cyclodextrin,143,H,31.6405
+γ-Cyclodextrin,144,H,26.9391
+γ-Cyclodextrin,145,H,27.2178
+γ-Cyclodextrin,146,H,27.9518
+γ-Cyclodextrin,147,H,31.7144
+γ-Cyclodextrin,148,H,28.3053
+γ-Cyclodextrin,149,H,27.4858
+γ-Cyclodextrin,150,H,28.0259
+γ-Cyclodextrin,151,H,27.9668
+γ-Cyclodextrin,152,H,28.1073
+γ-Cyclodextrin,153,H,31.7680
+γ-Cyclodextrin,154,H,27.1495
+γ-Cyclodextrin,155,H,28.0718
+γ-Cyclodextrin,156,H,27.5699
+γ-Cyclodextrin,157,H,28.2039
+γ-Cyclodextrin,158,H,27.7423
+γ-Cyclodextrin,159,H,30.6759
+γ-Cyclodextrin,160,H,27.9635
+γ-Cyclodextrin,161,H,28.5793
+γ-Cyclodextrin,162,H,30.4728
+γ-Cyclodextrin,163,H,27.8883
+γ-Cyclodextrin,164,H,26.9990
+γ-Cyclodextrin,165,H,30.0675
+γ-Cyclodextrin,166,H,24.1340
+γ-Cyclodextrin,167,H,31.7110
+γ-Cyclodextrin,168,H,27.1218
+Valinomycin,1,C,165.3291
+Valinomycin,2,C,111.7217
+Valinomycin,3,C,9.9466
+Valinomycin,4,O,-37.2888
+Valinomycin,5,N,122.5162
+Valinomycin,6,C,122.9315
+Valinomycin,7,C,4.9053
+Valinomycin,8,O,-41.5381
+Valinomycin,9,O,77.0450
+Valinomycin,10,C,106.0546
+Valinomycin,11,C,16.9261
+Valinomycin,12,O,-38.0365
+Valinomycin,13,N,114.6068
+Valinomycin,14,C,129.6926
+Valinomycin,15,C,8.1301
+Valinomycin,16,O,-90.1550
+Valinomycin,17,O,110.5319
+Valinomycin,18,C,114.9636
+Valinomycin,19,C,13.1111
+Valinomycin,20,O,-52.9958
+Valinomycin,21,N,138.8625
+Valinomycin,22,C,129.0150
+Valinomycin,23,C,7.2430
+Valinomycin,24,O,-82.0522
+Valinomycin,25,O,106.1701
+Valinomycin,26,C,102.3392
+Valinomycin,27,C,15.5501
+Valinomycin,28,O,-64.5474
+Valinomycin,29,N,132.3551
+Valinomycin,30,C,128.2310
+Valinomycin,31,C,10.2812
+Valinomycin,32,O,-84.2131
+Valinomycin,33,O,104.8379
+Valinomycin,34,C,114.3251
+Valinomycin,35,C,7.3250
+Valinomycin,36,O,-52.9326
+Valinomycin,37,N,119.0304
+Valinomycin,38,C,124.1872
+Valinomycin,39,C,4.3473
+Valinomycin,40,O,-79.7778
+Valinomycin,41,O,87.7365
+Valinomycin,42,C,101.5309
+Valinomycin,43,C,15.7001
+Valinomycin,44,O,-56.5012
+Valinomycin,45,N,129.6554
+Valinomycin,46,C,131.5255
+Valinomycin,47,C,9.0535
+Valinomycin,48,O,-93.2626
+Valinomycin,49,O,107.0957
+Valinomycin,50,C,151.0375
+Valinomycin,51,C,167.1976
+Valinomycin,52,C,165.7850
+Valinomycin,53,C,151.5877
+Valinomycin,54,C,165.4710
+Valinomycin,55,C,167.8633
+Valinomycin,56,C,151.8247
+Valinomycin,57,C,167.4073
+Valinomycin,58,C,164.6138
+Valinomycin,59,C,168.7086
+Valinomycin,60,C,148.7311
+Valinomycin,61,C,165.8730
+Valinomycin,62,C,166.0978
+Valinomycin,63,C,151.4000
+Valinomycin,64,C,165.8413
+Valinomycin,65,C,167.8280
+Valinomycin,66,C,150.2043
+Valinomycin,67,C,170.7261
+Valinomycin,68,C,166.5614
+Valinomycin,69,C,168.8437
+Valinomycin,70,C,154.6307
+Valinomycin,71,C,164.9987
+Valinomycin,72,C,166.1979
+Valinomycin,73,C,149.2838
+Valinomycin,74,C,171.8169
+Valinomycin,75,C,166.9266
+Valinomycin,76,C,157.2492
+Valinomycin,77,C,167.3592
+Valinomycin,78,C,167.7491
+Valinomycin,79,H,30.5723
+Valinomycin,80,H,30.0236
+Valinomycin,81,H,30.6659
+Valinomycin,82,H,24.6163
+Valinomycin,83,H,23.7612
+Valinomycin,84,H,27.3698
+Valinomycin,85,H,26.4533
+Valinomycin,86,H,23.4760
+Valinomycin,87,H,27.1354
+Valinomycin,88,H,26.8433
+Valinomycin,89,H,26.1984
+Valinomycin,90,H,25.7308
+Valinomycin,91,H,27.3023
+Valinomycin,92,H,25.1392
+Valinomycin,93,H,27.3331
+Valinomycin,94,H,26.4756
+Valinomycin,95,H,23.9230
+Valinomycin,96,H,27.3186
+Valinomycin,97,H,27.3994
+Valinomycin,98,H,24.3413
+Valinomycin,99,H,26.6228
+Valinomycin,100,H,30.0929
+Valinomycin,101,H,30.4765
+Valinomycin,102,H,30.0935
+Valinomycin,103,H,30.8138
+Valinomycin,104,H,30.7949
+Valinomycin,105,H,30.8543
+Valinomycin,106,H,29.8122
+Valinomycin,107,H,29.8725
+Valinomycin,108,H,31.2294
+Valinomycin,109,H,30.1255
+Valinomycin,110,H,30.7512
+Valinomycin,111,H,30.8720
+Valinomycin,112,H,30.1434
+Valinomycin,113,H,31.0162
+Valinomycin,114,H,29.7025
+Valinomycin,115,H,31.2440
+Valinomycin,116,H,30.7918
+Valinomycin,117,H,29.8855
+Valinomycin,118,H,30.5304
+Valinomycin,119,H,30.8516
+Valinomycin,120,H,30.6284
+Valinomycin,121,H,31.1138
+Valinomycin,122,H,30.1963
+Valinomycin,123,H,30.8835
+Valinomycin,124,H,29.8729
+Valinomycin,125,H,30.6277
+Valinomycin,126,H,30.7343
+Valinomycin,127,H,31.2173
+Valinomycin,128,H,31.0013
+Valinomycin,129,H,29.5706
+Valinomycin,130,H,31.0539
+Valinomycin,131,H,29.5580
+Valinomycin,132,H,30.2523
+Valinomycin,133,H,30.8685
+Valinomycin,134,H,31.2303
+Valinomycin,135,H,30.8902
+Valinomycin,136,H,30.1563
+Valinomycin,137,H,31.0157
+Valinomycin,138,H,29.4109
+Valinomycin,139,H,31.0732
+Valinomycin,140,H,31.1990
+Valinomycin,141,H,31.0968
+Valinomycin,142,H,31.0575
+Valinomycin,143,H,30.6083
+Valinomycin,144,H,30.7141
+Valinomycin,145,H,30.6626
+Valinomycin,146,H,30.3310
+Valinomycin,147,H,30.5049
+Valinomycin,148,H,29.2642
+Valinomycin,149,H,30.7408
+Valinomycin,150,H,31.2519
+Valinomycin,151,H,29.7127
+Valinomycin,152,H,31.0243
+Valinomycin,153,H,31.2586
+Valinomycin,154,H,30.1613
+Valinomycin,155,H,29.9125
+Valinomycin,156,H,31.0927
+Valinomycin,157,H,30.4025
+Valinomycin,158,H,30.6352
+Valinomycin,159,H,30.8549
+Valinomycin,160,H,29.3914
+Valinomycin,161,H,30.6820
+Valinomycin,162,H,28.8448
+Valinomycin,163,H,30.9031
+Valinomycin,164,H,31.0149
+Valinomycin,165,H,30.9100
+Valinomycin,166,H,30.9746
+Valinomycin,167,H,30.1077
+Valinomycin,168,H,31.3097
+Cyclosporin A,1,N,125.9789
+Cyclosporin A,2,C,140.1429
+Cyclosporin A,3,C,168.4687
+Cyclosporin A,4,C,9.9016
+Cyclosporin A,5,O,-38.4133
+Cyclosporin A,6,N,128.4319
+Cyclosporin A,7,C,156.8257
+Cyclosporin A,8,C,134.4745
+Cyclosporin A,9,C,148.9839
+Cyclosporin A,10,C,158.6180
+Cyclosporin A,11,C,162.4229
+Cyclosporin A,12,C,165.4741
+Cyclosporin A,13,C,11.1971
+Cyclosporin A,14,O,-62.5038
+Cyclosporin A,15,N,120.4991
+Cyclosporin A,16,C,152.6688
+Cyclosporin A,17,C,134.1607
+Cyclosporin A,18,C,147.0586
+Cyclosporin A,19,C,158.6139
+Cyclosporin A,20,C,160.3309
+Cyclosporin A,21,C,165.2423
+Cyclosporin A,22,C,8.4609
+Cyclosporin A,23,O,-58.2900
+Cyclosporin A,24,N,129.8788
+Cyclosporin A,25,C,156.1739
+Cyclosporin A,26,C,125.7549
+Cyclosporin A,27,C,156.1131
+Cyclosporin A,28,C,165.8325
+Cyclosporin A,29,C,168.2611
+Cyclosporin A,30,C,7.3340
+Cyclosporin A,31,O,-65.4621
+Cyclosporin A,32,N,119.3002
+Cyclosporin A,33,C,149.9791
+Cyclosporin A,34,C,134.2724
+Cyclosporin A,35,C,9.0496
+Cyclosporin A,36,O,-42.6936
+Cyclosporin A,37,C,111.7330
+Cyclosporin A,38,O,274.8789
+Cyclosporin A,39,C,149.3982
+Cyclosporin A,40,C,171.2929
+Cyclosporin A,41,C,149.7345
+Cyclosporin A,42,C,58.8455
+Cyclosporin A,43,C,44.2238
+Cyclosporin A,44,C,165.8431
+Cyclosporin A,45,N,114.4017
+Cyclosporin A,46,C,132.5421
+Cyclosporin A,47,C,10.5747
+Cyclosporin A,48,O,-39.9527
+Cyclosporin A,49,C,161.1030
+Cyclosporin A,50,C,175.0601
+Cyclosporin A,51,N,133.9671
+Cyclosporin A,52,C,138.1458
+Cyclosporin A,53,C,11.9845
+Cyclosporin A,54,O,-60.9473
+Cyclosporin A,55,C,149.8953
+Cyclosporin A,56,N,113.2549
+Cyclosporin A,57,C,154.4125
+Cyclosporin A,58,C,133.3794
+Cyclosporin A,59,C,152.1867
+Cyclosporin A,60,C,156.3164
+Cyclosporin A,61,C,166.3927
+Cyclosporin A,62,C,165.1124
+Cyclosporin A,63,C,14.5586
+Cyclosporin A,64,O,-69.2965
+Cyclosporin A,65,N,119.9247
+Cyclosporin A,66,C,128.4970
+Cyclosporin A,67,C,10.2878
+Cyclosporin A,68,O,-34.6616
+Cyclosporin A,69,C,151.9560
+Cyclosporin A,70,C,167.4647
+Cyclosporin A,71,C,164.7270
+Cyclosporin A,72,N,127.1397
+Cyclosporin A,73,C,150.3743
+Cyclosporin A,74,C,131.5959
+Cyclosporin A,75,C,144.9508
+Cyclosporin A,76,C,158.9996
+Cyclosporin A,77,C,162.8219
+Cyclosporin A,78,C,162.6001
+Cyclosporin A,79,C,6.2453
+Cyclosporin A,80,O,-72.1570
+Cyclosporin A,81,N,123.6486
+Cyclosporin A,82,C,133.5707
+Cyclosporin A,83,C,9.4864
+Cyclosporin A,84,O,-37.5453
+Cyclosporin A,85,C,168.3274
+Cyclosporin A,86,H,25.3251
+Cyclosporin A,87,H,26.6138
+Cyclosporin A,88,H,30.8030
+Cyclosporin A,89,H,30.6301
+Cyclosporin A,90,H,30.6367
+Cyclosporin A,91,H,28.7108
+Cyclosporin A,92,H,29.3949
+Cyclosporin A,93,H,28.8584
+Cyclosporin A,94,H,25.9432
+Cyclosporin A,95,H,29.5447
+Cyclosporin A,96,H,30.8316
+Cyclosporin A,97,H,30.5643
+Cyclosporin A,98,H,31.0111
+Cyclosporin A,99,H,30.7121
+Cyclosporin A,100,H,30.7841
+Cyclosporin A,101,H,31.4138
+Cyclosporin A,102,H,29.8578
+Cyclosporin A,103,H,30.9742
+Cyclosporin A,104,H,28.4678
+Cyclosporin A,105,H,27.7904
+Cyclosporin A,106,H,29.5316
+Cyclosporin A,107,H,25.9154
+Cyclosporin A,108,H,29.7001
+Cyclosporin A,109,H,30.7706
+Cyclosporin A,110,H,30.7776
+Cyclosporin A,111,H,30.9520
+Cyclosporin A,112,H,30.6994
+Cyclosporin A,113,H,30.4364
+Cyclosporin A,114,H,30.2480
+Cyclosporin A,115,H,30.9190
+Cyclosporin A,116,H,31.3235
+Cyclosporin A,117,H,28.8043
+Cyclosporin A,118,H,28.8784
+Cyclosporin A,119,H,29.2431
+Cyclosporin A,120,H,26.6252
+Cyclosporin A,121,H,29.4937
+Cyclosporin A,122,H,30.8112
+Cyclosporin A,123,H,30.3069
+Cyclosporin A,124,H,31.3332
+Cyclosporin A,125,H,31.0565
+Cyclosporin A,126,H,31.1237
+Cyclosporin A,127,H,30.9197
+Cyclosporin A,128,H,28.3838
+Cyclosporin A,129,H,28.6217
+Cyclosporin A,130,H,28.9149
+Cyclosporin A,131,H,26.9084
+Cyclosporin A,132,H,28.1678
+Cyclosporin A,133,H,26.3751
+Cyclosporin A,134,H,30.1707
+Cyclosporin A,135,H,31.1811
+Cyclosporin A,136,H,31.0732
+Cyclosporin A,137,H,30.9827
+Cyclosporin A,138,H,30.0021
+Cyclosporin A,139,H,28.7340
+Cyclosporin A,140,H,26.1196
+Cyclosporin A,141,H,24.3730
+Cyclosporin A,142,H,29.9650
+Cyclosporin A,143,H,30.1434
+Cyclosporin A,144,H,29.8481
+Cyclosporin A,145,H,25.3463
+Cyclosporin A,146,H,27.7948
+Cyclosporin A,147,H,29.9479
+Cyclosporin A,148,H,30.3367
+Cyclosporin A,149,H,31.1406
+Cyclosporin A,150,H,30.7984
+Cyclosporin A,151,H,30.6313
+Cyclosporin A,152,H,28.8736
+Cyclosporin A,153,H,26.4190
+Cyclosporin A,154,H,28.9384
+Cyclosporin A,155,H,28.1016
+Cyclosporin A,156,H,28.4012
+Cyclosporin A,157,H,29.4379
+Cyclosporin A,158,H,29.2318
+Cyclosporin A,159,H,27.8632
+Cyclosporin A,160,H,26.8970
+Cyclosporin A,161,H,30.7832
+Cyclosporin A,162,H,28.9279
+Cyclosporin A,163,H,29.9308
+Cyclosporin A,164,H,31.1315
+Cyclosporin A,165,H,31.1101
+Cyclosporin A,166,H,30.6666
+Cyclosporin A,167,H,30.7460
+Cyclosporin A,168,H,31.1376
+Cyclosporin A,169,H,30.8441
+Cyclosporin A,170,H,24.6172
+Cyclosporin A,171,H,27.6832
+Cyclosporin A,172,H,29.9018
+Cyclosporin A,173,H,31.0380
+Cyclosporin A,174,H,30.3400
+Cyclosporin A,175,H,31.2137
+Cyclosporin A,176,H,30.8977
+Cyclosporin A,177,H,31.2020
+Cyclosporin A,178,H,30.2434
+Cyclosporin A,179,H,28.6813
+Cyclosporin A,180,H,29.0579
+Cyclosporin A,181,H,26.8849
+Cyclosporin A,182,H,26.0223
+Cyclosporin A,183,H,29.7134
+Cyclosporin A,184,H,30.6664
+Cyclosporin A,185,H,29.4568
+Cyclosporin A,186,H,30.9310
+Cyclosporin A,187,H,31.1869
+Cyclosporin A,188,H,30.6672
+Cyclosporin A,189,H,30.2774
+Cyclosporin A,190,H,30.8674
+Cyclosporin A,191,H,31.6079
+Cyclosporin A,192,H,26.9825
+Cyclosporin A,193,H,27.7858
+Cyclosporin A,194,H,30.4362
+Cyclosporin A,195,H,30.4858
+Cyclosporin A,196,H,30.6913
+Gramicidin A,1,C,6.0179
+Gramicidin A,2,N,109.8329
+Gramicidin A,3,O,-38.0964
+Gramicidin A,4,C,126.4567
+Gramicidin A,5,C,151.9078
+Gramicidin A,6,C,167.0530
+Gramicidin A,7,C,167.5304
+Gramicidin A,8,H,24.4368
+Gramicidin A,9,H,26.9870
+Gramicidin A,10,H,29.3760
+Gramicidin A,11,H,30.7769
+Gramicidin A,12,H,30.7138
+Gramicidin A,13,H,31.1510
+Gramicidin A,14,O,-29.1926
+Gramicidin A,15,H,30.8330
+Gramicidin A,16,C,16.5386
+Gramicidin A,17,H,30.9414
+Gramicidin A,18,H,30.3513
+Gramicidin A,19,H,23.2923
+Gramicidin A,20,N,120.6301
+Gramicidin A,21,C,140.0330
+Gramicidin A,22,C,8.6817
+Gramicidin A,23,O,-34.9994
+Gramicidin A,24,H,22.4030
+Gramicidin A,25,H,28.2812
+Gramicidin A,26,H,26.7221
+Gramicidin A,27,N,118.3188
+Gramicidin A,28,C,135.9547
+Gramicidin A,29,C,9.0510
+Gramicidin A,30,O,-15.2097
+Gramicidin A,31,C,162.9227
+Gramicidin A,32,H,23.7126
+Gramicidin A,33,H,25.0795
+Gramicidin A,34,H,30.4126
+Gramicidin A,35,H,30.0527
+Gramicidin A,36,H,30.0306
+Gramicidin A,37,N,117.5570
+Gramicidin A,38,C,136.0419
+Gramicidin A,39,C,145.2926
+Gramicidin A,40,C,156.8661
+Gramicidin A,41,C,165.7653
+Gramicidin A,42,C,163.7660
+Gramicidin A,43,C,11.4913
+Gramicidin A,44,O,-13.5882
+Gramicidin A,45,H,23.1820
+Gramicidin A,46,H,27.3112
+Gramicidin A,47,H,29.6666
+Gramicidin A,48,H,30.5744
+Gramicidin A,49,H,30.1036
+Gramicidin A,50,H,30.7411
+Gramicidin A,51,H,30.6955
+Gramicidin A,52,H,30.8146
+Gramicidin A,53,H,30.8182
+Gramicidin A,54,H,30.9641
+Gramicidin A,55,H,30.8627
+Gramicidin A,56,N,114.1554
+Gramicidin A,57,C,137.0341
+Gramicidin A,58,C,9.6459
+Gramicidin A,59,O,-19.0966
+Gramicidin A,60,C,166.8244
+Gramicidin A,61,H,25.1864
+Gramicidin A,62,H,25.8873
+Gramicidin A,63,H,30.4364
+Gramicidin A,64,H,30.2489
+Gramicidin A,65,H,30.1905
+Gramicidin A,66,N,118.2274
+Gramicidin A,67,C,127.2577
+Gramicidin A,68,C,152.4387
+Gramicidin A,69,C,167.9448
+Gramicidin A,70,C,166.1134
+Gramicidin A,71,C,9.4898
+Gramicidin A,72,O,2.6577
+Gramicidin A,73,H,23.2622
+Gramicidin A,74,H,25.9355
+Gramicidin A,75,H,28.9038
+Gramicidin A,76,H,30.7493
+Gramicidin A,77,H,31.0250
+Gramicidin A,78,H,30.5587
+Gramicidin A,79,H,30.1409
+Gramicidin A,80,H,30.6018
+Gramicidin A,81,H,30.7029
+Gramicidin A,82,N,108.6462
+Gramicidin A,83,C,127.0047
+Gramicidin A,84,C,9.3325
+Gramicidin A,85,O,-5.9316
+Gramicidin A,86,C,149.9825
+Gramicidin A,87,C,165.2391
+Gramicidin A,88,C,165.1049
+Gramicidin A,89,H,22.3740
+Gramicidin A,90,H,25.8310
+Gramicidin A,91,H,29.7161
+Gramicidin A,92,H,30.4298
+Gramicidin A,93,H,30.8898
+Gramicidin A,94,H,30.3343
+Gramicidin A,95,H,30.6832
+Gramicidin A,96,H,30.0307
+Gramicidin A,97,H,30.9148
+Gramicidin A,98,N,114.3335
+Gramicidin A,99,C,125.9034
+Gramicidin A,100,C,151.3473
+Gramicidin A,101,C,165.7867
+Gramicidin A,102,C,166.1762
+Gramicidin A,103,C,12.2919
+Gramicidin A,104,O,3.4509
+Gramicidin A,105,H,23.1090
+Gramicidin A,106,H,27.5206
+Gramicidin A,107,H,29.2461
+Gramicidin A,108,H,31.0225
+Gramicidin A,109,H,30.7433
+Gramicidin A,110,H,30.3213
+Gramicidin A,111,H,30.1991
+Gramicidin A,112,H,30.5196
+Gramicidin A,113,H,29.4528
+Gramicidin A,114,N,107.8792
+Gramicidin A,115,C,132.0274
+Gramicidin A,116,C,12.0668
+Gramicidin A,117,O,2.9521
+Gramicidin A,118,C,157.1107
+Gramicidin A,119,C,69.7067
+Gramicidin A,120,C,56.5221
+Gramicidin A,121,C,52.9494
+Gramicidin A,122,N,112.8165
+Gramicidin A,123,C,44.5269
+Gramicidin A,124,C,60.6647
+Gramicidin A,125,C,71.3305
+Gramicidin A,126,C,64.8288
+Gramicidin A,127,C,61.3837
+Gramicidin A,128,H,22.5754
+Gramicidin A,129,H,25.6208
+Gramicidin A,130,H,28.5558
+Gramicidin A,131,H,27.9640
+Gramicidin A,132,H,24.3815
+Gramicidin A,133,H,23.1061
+Gramicidin A,134,H,23.7784
+Gramicidin A,135,H,24.4236
+Gramicidin A,136,H,24.5800
+Gramicidin A,137,H,24.5348
+Gramicidin A,138,N,108.6130
+Gramicidin A,139,C,134.7282
+Gramicidin A,140,C,146.1266
+Gramicidin A,141,C,161.0349
+Gramicidin A,142,C,163.9528
+Gramicidin A,143,C,166.7097
+Gramicidin A,144,C,9.5728
+Gramicidin A,145,O,-13.0877
+Gramicidin A,146,H,24.0421
+Gramicidin A,147,H,27.4689
+Gramicidin A,148,H,31.4138
+Gramicidin A,149,H,33.9802
+Gramicidin A,150,H,33.4267
+Gramicidin A,151,H,31.4619
+Gramicidin A,152,H,31.6062
+Gramicidin A,153,H,31.8530
+Gramicidin A,154,H,32.8966
+Gramicidin A,155,H,31.2962
+Gramicidin A,156,H,33.7018
+Gramicidin A,157,N,117.0418
+Gramicidin A,158,C,132.4006
+Gramicidin A,159,C,10.7367
+Gramicidin A,160,O,-8.6191
+Gramicidin A,161,C,156.9454
+Gramicidin A,162,C,69.6833
+Gramicidin A,163,C,60.4679
+Gramicidin A,164,C,52.3249
+Gramicidin A,165,N,118.4452
+Gramicidin A,166,C,47.7381
+Gramicidin A,167,C,62.9334
+Gramicidin A,168,C,73.1647
+Gramicidin A,169,C,62.0625
+Gramicidin A,170,C,61.0012
+Gramicidin A,171,H,23.6263
+Gramicidin A,172,H,26.9430
+Gramicidin A,173,H,28.5815
+Gramicidin A,174,H,29.1149
+Gramicidin A,175,H,24.8059
+Gramicidin A,176,H,24.4662
+Gramicidin A,177,H,24.0377
+Gramicidin A,178,H,24.4384
+Gramicidin A,179,H,24.4938
+Gramicidin A,180,H,24.3847
+Gramicidin A,181,N,118.6456
+Gramicidin A,182,C,133.7775
+Gramicidin A,183,C,144.6436
+Gramicidin A,184,C,158.2169
+Gramicidin A,185,C,164.3389
+Gramicidin A,186,C,162.7523
+Gramicidin A,187,C,10.6647
+Gramicidin A,188,O,-19.0836
+Gramicidin A,189,H,25.9298
+Gramicidin A,190,H,26.8089
+Gramicidin A,191,H,32.5951
+Gramicidin A,192,H,31.2434
+Gramicidin A,193,H,30.6832
+Gramicidin A,194,H,31.1249
+Gramicidin A,195,H,31.1308
+Gramicidin A,196,H,30.0267
+Gramicidin A,197,H,31.4610
+Gramicidin A,198,H,31.0876
+Gramicidin A,199,H,31.5486
+Gramicidin A,200,N,119.6891
+Gramicidin A,201,C,125.7810
+Gramicidin A,202,C,11.6723
+Gramicidin A,203,O,-7.8574
+Gramicidin A,204,C,156.2862
+Gramicidin A,205,C,66.7284
+Gramicidin A,206,C,62.3265
+Gramicidin A,207,C,52.6647
+Gramicidin A,208,N,120.0153
+Gramicidin A,209,C,46.8349
+Gramicidin A,210,C,60.2618
+Gramicidin A,211,C,74.0241
+Gramicidin A,212,C,61.4865
+Gramicidin A,213,C,60.5227
+Gramicidin A,214,H,22.1082
+Gramicidin A,215,H,27.8955
+Gramicidin A,216,H,28.2422
+Gramicidin A,217,H,29.0931
+Gramicidin A,218,H,24.6771
+Gramicidin A,219,H,24.3330
+Gramicidin A,220,H,23.0673
+Gramicidin A,221,H,24.3824
+Gramicidin A,222,H,24.2369
+Gramicidin A,223,H,24.2653
+Gramicidin A,224,N,116.0632
+Gramicidin A,225,C,134.4411
+Gramicidin A,226,C,145.9718
+Gramicidin A,227,C,158.8533
+Gramicidin A,228,C,163.2556
+Gramicidin A,229,C,162.9995
+Gramicidin A,230,C,10.5064
+Gramicidin A,231,O,-22.4853
+Gramicidin A,232,H,26.1236
+Gramicidin A,233,H,26.6299
+Gramicidin A,234,H,33.7662
+Gramicidin A,235,H,31.2737
+Gramicidin A,236,H,30.6459
+Gramicidin A,237,H,31.3835
+Gramicidin A,238,H,31.2400
+Gramicidin A,239,H,30.0711
+Gramicidin A,240,H,31.3116
+Gramicidin A,241,H,31.0512
+Gramicidin A,242,H,31.3137
+Gramicidin A,243,N,124.8801
+Gramicidin A,244,C,129.4539
+Gramicidin A,245,C,8.7587
+Gramicidin A,246,O,-37.0721
+Gramicidin A,247,C,152.9710
+Gramicidin A,248,C,69.9147
+Gramicidin A,249,C,61.0242
+Gramicidin A,250,C,51.9543
+Gramicidin A,251,N,118.3004
+Gramicidin A,252,C,46.4734
+Gramicidin A,253,C,62.5083
+Gramicidin A,254,C,72.7290
+Gramicidin A,255,C,61.2182
+Gramicidin A,256,C,60.0753
+Gramicidin A,257,H,22.5028
+Gramicidin A,258,H,26.8610
+Gramicidin A,259,H,28.2207
+Gramicidin A,260,H,28.8361
+Gramicidin A,261,H,24.5865
+Gramicidin A,262,H,24.3055
+Gramicidin A,263,H,23.5889
+Gramicidin A,264,H,24.2502
+Gramicidin A,265,H,24.1606
+Gramicidin A,266,H,24.2525
+Gramicidin A,267,C,142.3029
+Gramicidin A,268,N,135.2305
+Gramicidin A,269,C,124.1740
+Gramicidin A,270,O,289.2295
+Gramicidin A,271,H,26.0634
+Gramicidin A,272,H,29.1819
+Gramicidin A,273,H,26.3246
+Gramicidin A,274,H,27.5417
+Gramicidin A,275,H,27.9341
+Gramicidin A,276,H,31.4444
+Zervamicin IIB,1,C,8.8131
+Zervamicin IIB,2,O,-58.7676
+Zervamicin IIB,3,C,163.2417
+Zervamicin IIB,4,H,29.9323
+Zervamicin IIB,5,H,29.3775
+Zervamicin IIB,6,H,29.4838
+Zervamicin IIB,7,N,109.9970
+Zervamicin IIB,8,C,124.3302
+Zervamicin IIB,9,C,10.9049
+Zervamicin IIB,10,O,-79.6715
+Zervamicin IIB,11,C,155.7250
+Zervamicin IIB,12,C,76.1297
+Zervamicin IIB,13,C,59.9163
+Zervamicin IIB,14,C,54.5726
+Zervamicin IIB,15,N,114.8240
+Zervamicin IIB,16,C,46.1308
+Zervamicin IIB,17,C,65.9529
+Zervamicin IIB,18,C,70.9499
+Zervamicin IIB,19,C,62.1022
+Zervamicin IIB,20,C,57.6363
+Zervamicin IIB,21,H,26.0534
+Zervamicin IIB,22,H,27.5350
+Zervamicin IIB,23,H,28.4828
+Zervamicin IIB,24,H,28.5980
+Zervamicin IIB,25,H,24.4676
+Zervamicin IIB,26,H,24.0110
+Zervamicin IIB,27,H,24.0965
+Zervamicin IIB,28,H,24.1699
+Zervamicin IIB,29,H,24.3125
+Zervamicin IIB,30,H,24.1341
+Zervamicin IIB,31,N,136.0064
+Zervamicin IIB,32,C,122.1789
+Zervamicin IIB,33,C,7.2802
+Zervamicin IIB,34,O,-34.1693
+Zervamicin IIB,35,C,148.9591
+Zervamicin IIB,36,C,160.3131
+Zervamicin IIB,37,C,167.5873
+Zervamicin IIB,38,C,174.2451
+Zervamicin IIB,39,H,25.5958
+Zervamicin IIB,40,H,27.7307
+Zervamicin IIB,41,H,29.8123
+Zervamicin IIB,42,H,31.0030
+Zervamicin IIB,43,H,30.0877
+Zervamicin IIB,44,H,30.8715
+Zervamicin IIB,45,H,29.9417
+Zervamicin IIB,46,H,30.3831
+Zervamicin IIB,47,H,30.6635
+Zervamicin IIB,48,H,30.5065
+Zervamicin IIB,49,H,31.0224
+Zervamicin IIB,50,N,112.2406
+Zervamicin IIB,51,C,129.6405
+Zervamicin IIB,52,C,7.9061
+Zervamicin IIB,53,O,-64.5399
+Zervamicin IIB,54,C,156.5759
+Zervamicin IIB,55,C,152.8663
+Zervamicin IIB,56,C,11.1131
+Zervamicin IIB,57,O,-82.1979
+Zervamicin IIB,58,N,136.4972
+Zervamicin IIB,59,H,25.0540
+Zervamicin IIB,60,H,27.7170
+Zervamicin IIB,61,H,29.6308
+Zervamicin IIB,62,H,29.4250
+Zervamicin IIB,63,H,29.6412
+Zervamicin IIB,64,H,29.7507
+Zervamicin IIB,65,H,25.5955
+Zervamicin IIB,66,H,27.1972
+Zervamicin IIB,67,N,110.5154
+Zervamicin IIB,68,C,123.8853
+Zervamicin IIB,69,C,159.6196
+Zervamicin IIB,70,C,179.0261
+Zervamicin IIB,71,C,166.0885
+Zervamicin IIB,72,C,5.9432
+Zervamicin IIB,73,O,-59.7307
+Zervamicin IIB,74,H,24.0332
+Zervamicin IIB,75,H,30.2265
+Zervamicin IIB,76,H,28.8979
+Zervamicin IIB,77,H,31.0936
+Zervamicin IIB,78,H,30.8182
+Zervamicin IIB,79,H,31.2386
+Zervamicin IIB,80,H,29.5364
+Zervamicin IIB,81,H,30.9162
+Zervamicin IIB,82,H,30.5939
+Zervamicin IIB,83,N,120.3223
+Zervamicin IIB,84,C,121.1684
+Zervamicin IIB,85,C,9.3510
+Zervamicin IIB,86,O,-57.9509
+Zervamicin IIB,87,C,147.3049
+Zervamicin IIB,88,C,158.8155
+Zervamicin IIB,89,C,171.3303
+Zervamicin IIB,90,C,175.5606
+Zervamicin IIB,91,H,24.6523
+Zervamicin IIB,92,H,28.4418
+Zervamicin IIB,93,H,30.3064
+Zervamicin IIB,94,H,31.5533
+Zervamicin IIB,95,H,30.6846
+Zervamicin IIB,96,H,31.5077
+Zervamicin IIB,97,H,30.7683
+Zervamicin IIB,98,H,30.9864
+Zervamicin IIB,99,H,31.7183
+Zervamicin IIB,100,H,32.9843
+Zervamicin IIB,101,H,32.8784
+Zervamicin IIB,102,N,120.5505
+Zervamicin IIB,103,C,117.7189
+Zervamicin IIB,104,C,11.8367
+Zervamicin IIB,105,O,-59.4937
+Zervamicin IIB,106,C,118.1441
+Zervamicin IIB,107,O,272.0538
+Zervamicin IIB,108,C,168.4539
+Zervamicin IIB,109,H,24.4027
+Zervamicin IIB,110,H,28.1889
+Zervamicin IIB,111,H,27.3880
+Zervamicin IIB,112,H,28.3707
+Zervamicin IIB,113,H,30.5156
+Zervamicin IIB,114,H,30.5853
+Zervamicin IIB,115,H,30.9556
+Zervamicin IIB,116,N,114.8336
+Zervamicin IIB,117,C,126.3130
+Zervamicin IIB,118,C,5.4195
+Zervamicin IIB,119,O,-50.0304
+Zervamicin IIB,120,C,157.3863
+Zervamicin IIB,121,C,162.7631
+Zervamicin IIB,122,H,24.2364
+Zervamicin IIB,123,H,29.6243
+Zervamicin IIB,124,H,30.7658
+Zervamicin IIB,125,H,30.5905
+Zervamicin IIB,126,H,31.3681
+Zervamicin IIB,127,H,30.3028
+Zervamicin IIB,128,H,28.7064
+Zervamicin IIB,129,N,119.6418
+Zervamicin IIB,130,C,128.4523
+Zervamicin IIB,131,C,7.5249
+Zervamicin IIB,132,O,-44.2807
+Zervamicin IIB,133,C,144.4856
+Zervamicin IIB,134,C,157.6235
+Zervamicin IIB,135,C,162.5223
+Zervamicin IIB,136,C,165.2938
+Zervamicin IIB,137,H,23.9196
+Zervamicin IIB,138,H,27.5445
+Zervamicin IIB,139,H,30.1427
+Zervamicin IIB,140,H,30.5985
+Zervamicin IIB,141,H,30.0847
+Zervamicin IIB,142,H,31.2802
+Zervamicin IIB,143,H,31.0068
+Zervamicin IIB,144,H,31.1298
+Zervamicin IIB,145,H,29.9565
+Zervamicin IIB,146,H,30.9912
+Zervamicin IIB,147,H,31.3538
+Zervamicin IIB,148,N,107.9606
+Zervamicin IIB,149,C,126.5838
+Zervamicin IIB,150,C,8.4285
+Zervamicin IIB,151,O,-62.4875
+Zervamicin IIB,152,C,164.2774
+Zervamicin IIB,153,C,161.1532
+Zervamicin IIB,154,H,22.3111
+Zervamicin IIB,155,H,29.8297
+Zervamicin IIB,156,H,30.8504
+Zervamicin IIB,157,H,30.6126
+Zervamicin IIB,158,H,31.4429
+Zervamicin IIB,159,H,30.2536
+Zervamicin IIB,160,H,29.3369
+Zervamicin IIB,161,N,111.2937
+Zervamicin IIB,162,C,121.2810
+Zervamicin IIB,163,C,8.5621
+Zervamicin IIB,164,O,-36.1170
+Zervamicin IIB,165,C,147.5835
+Zervamicin IIB,166,C,116.1959
+Zervamicin IIB,167,C,129.9084
+Zervamicin IIB,168,O,282.6533
+Zervamicin IIB,169,H,26.7896
+Zervamicin IIB,170,H,29.4697
+Zervamicin IIB,171,H,29.7756
+Zervamicin IIB,172,H,27.0989
+Zervamicin IIB,173,H,27.3044
+Zervamicin IIB,174,H,28.7822
+Zervamicin IIB,175,H,27.6792
+Zervamicin IIB,176,N,118.1867
+Zervamicin IIB,177,C,127.1439
+Zervamicin IIB,178,C,8.6842
+Zervamicin IIB,179,O,-78.5642
+Zervamicin IIB,180,C,160.7227
+Zervamicin IIB,181,C,152.6204
+Zervamicin IIB,182,C,8.4240
+Zervamicin IIB,183,O,-84.8128
+Zervamicin IIB,184,N,143.5907
+Zervamicin IIB,185,H,24.0821
+Zervamicin IIB,186,H,27.8093
+Zervamicin IIB,187,H,29.2377
+Zervamicin IIB,188,H,29.6207
+Zervamicin IIB,189,H,29.6911
+Zervamicin IIB,190,H,28.5847
+Zervamicin IIB,191,H,25.8349
+Zervamicin IIB,192,H,27.7196
+Zervamicin IIB,193,N,117.7929
+Zervamicin IIB,194,C,126.8937
+Zervamicin IIB,195,C,8.6293
+Zervamicin IIB,196,O,-98.9096
+Zervamicin IIB,197,C,163.5819
+Zervamicin IIB,198,C,161.0420
+Zervamicin IIB,199,H,24.8916
+Zervamicin IIB,200,H,29.3332
+Zervamicin IIB,201,H,30.7282
+Zervamicin IIB,202,H,30.5473
+Zervamicin IIB,203,H,31.3581
+Zervamicin IIB,204,H,30.3024
+Zervamicin IIB,205,H,28.5971
+Zervamicin IIB,206,N,120.5304
+Zervamicin IIB,207,C,122.3793
+Zervamicin IIB,208,C,10.2558
+Zervamicin IIB,209,O,-37.9063
+Zervamicin IIB,210,C,146.2506
+Zervamicin IIB,211,C,113.9195
+Zervamicin IIB,212,C,128.6756
+Zervamicin IIB,213,O,272.8535
+Zervamicin IIB,214,H,26.9610
+Zervamicin IIB,215,H,29.5188
+Zervamicin IIB,216,H,30.3169
+Zervamicin IIB,217,H,26.5014
+Zervamicin IIB,218,H,26.2403
+Zervamicin IIB,219,H,29.2257
+Zervamicin IIB,220,H,32.4394
+Zervamicin IIB,221,N,107.3396
+Zervamicin IIB,222,C,126.2636
+Zervamicin IIB,223,C,10.1954
+Zervamicin IIB,224,O,-55.7892
+Zervamicin IIB,225,C,164.6719
+Zervamicin IIB,226,C,161.1767
+Zervamicin IIB,227,H,25.0824
+Zervamicin IIB,228,H,29.4270
+Zervamicin IIB,229,H,30.9818
+Zervamicin IIB,230,H,30.1222
+Zervamicin IIB,231,H,31.1682
+Zervamicin IIB,232,H,30.0782
+Zervamicin IIB,233,H,29.5802
+Zervamicin IIB,234,N,105.2570
+Zervamicin IIB,235,C,118.4408
+Zervamicin IIB,236,C,14.8513
+Zervamicin IIB,237,O,-22.1159
+Zervamicin IIB,238,C,156.1171
+Zervamicin IIB,239,C,158.8879
+Zervamicin IIB,240,C,135.7815
+Zervamicin IIB,241,H,27.4595
+Zervamicin IIB,242,H,29.9679
+Zervamicin IIB,243,H,30.3169
+Zervamicin IIB,244,H,30.1679
+Zervamicin IIB,245,H,30.3539
+Zervamicin IIB,246,H,27.3788
+Zervamicin IIB,247,H,28.1190
+Zervamicin IIB,248,N,126.5429
+Zervamicin IIB,249,C,132.5909
+Zervamicin IIB,250,C,117.9859
+Zervamicin IIB,251,O,297.7010
+Zervamicin IIB,252,C,149.2063
+Zervamicin IIB,253,C,40.2004
+Zervamicin IIB,254,C,48.6394
+Zervamicin IIB,255,C,54.5700
+Zervamicin IIB,256,C,53.4514
+Zervamicin IIB,257,C,55.6445
+Zervamicin IIB,258,C,58.3781
+Zervamicin IIB,259,H,24.7213
+Zervamicin IIB,260,H,27.5455
+Zervamicin IIB,261,H,28.0052
+Zervamicin IIB,262,H,28.2555
+Zervamicin IIB,263,H,29.0294
+Zervamicin IIB,264,H,28.9028
+Zervamicin IIB,265,H,29.3076
+Zervamicin IIB,266,H,23.6627
+Zervamicin IIB,267,H,24.1880
+Zervamicin IIB,268,H,23.6321
+Zervamicin IIB,269,H,24.3469
+Zervamicin IIB,270,H,24.4510
+Trichotoxin A50E,1,C,9.7583
+Trichotoxin A50E,2,O,-73.3334
+Trichotoxin A50E,3,C,162.9635
+Trichotoxin A50E,4,H,30.0273
+Trichotoxin A50E,5,H,29.6605
+Trichotoxin A50E,6,H,29.4879
+Trichotoxin A50E,7,N,101.5574
+Trichotoxin A50E,8,C,125.5098
+Trichotoxin A50E,9,C,8.0227
+Trichotoxin A50E,10,O,-55.3369
+Trichotoxin A50E,11,C,159.2727
+Trichotoxin A50E,12,C,162.7732
+Trichotoxin A50E,13,H,26.3406
+Trichotoxin A50E,14,H,30.5306
+Trichotoxin A50E,15,H,30.2379
+Trichotoxin A50E,16,H,30.5399
+Trichotoxin A50E,17,H,29.6318
+Trichotoxin A50E,18,H,29.9485
+Trichotoxin A50E,19,H,31.0443
+Trichotoxin A50E,20,N,143.6349
+Trichotoxin A50E,21,C,139.0507
+Trichotoxin A50E,22,C,13.4013
+Trichotoxin A50E,23,O,-73.0314
+Trichotoxin A50E,24,H,25.7346
+Trichotoxin A50E,25,H,27.8398
+Trichotoxin A50E,26,H,28.2847
+Trichotoxin A50E,27,N,107.5363
+Trichotoxin A50E,28,C,125.5148
+Trichotoxin A50E,29,C,6.2516
+Trichotoxin A50E,30,O,-58.2592
+Trichotoxin A50E,31,C,159.9968
+Trichotoxin A50E,32,C,162.9274
+Trichotoxin A50E,33,H,25.4700
+Trichotoxin A50E,34,H,30.6804
+Trichotoxin A50E,35,H,30.4310
+Trichotoxin A50E,36,H,29.6353
+Trichotoxin A50E,37,H,31.0143
+Trichotoxin A50E,38,H,28.6719
+Trichotoxin A50E,39,H,30.2033
+Trichotoxin A50E,40,N,118.4807
+Trichotoxin A50E,41,C,126.3961
+Trichotoxin A50E,42,C,6.5442
+Trichotoxin A50E,43,O,-66.9362
+Trichotoxin A50E,44,C,142.6041
+Trichotoxin A50E,45,C,154.7852
+Trichotoxin A50E,46,C,160.5245
+Trichotoxin A50E,47,C,165.8089
+Trichotoxin A50E,48,H,24.8283
+Trichotoxin A50E,49,H,27.7957
+Trichotoxin A50E,50,H,30.3242
+Trichotoxin A50E,51,H,29.7731
+Trichotoxin A50E,52,H,29.9532
+Trichotoxin A50E,53,H,30.8955
+Trichotoxin A50E,54,H,31.0681
+Trichotoxin A50E,55,H,30.6646
+Trichotoxin A50E,56,H,29.7552
+Trichotoxin A50E,57,H,30.9189
+Trichotoxin A50E,58,H,31.3850
+Trichotoxin A50E,59,N,108.2504
+Trichotoxin A50E,60,C,127.1072
+Trichotoxin A50E,61,C,7.6013
+Trichotoxin A50E,62,O,-47.9868
+Trichotoxin A50E,63,C,160.1993
+Trichotoxin A50E,64,C,163.8956
+Trichotoxin A50E,65,H,23.4948
+Trichotoxin A50E,66,H,30.4919
+Trichotoxin A50E,67,H,30.5930
+Trichotoxin A50E,68,H,29.4808
+Trichotoxin A50E,69,H,31.2195
+Trichotoxin A50E,70,H,29.5467
+Trichotoxin A50E,71,H,30.2230
+Trichotoxin A50E,72,N,120.1620
+Trichotoxin A50E,73,C,127.0132
+Trichotoxin A50E,74,C,8.7463
+Trichotoxin A50E,75,O,-59.1304
+Trichotoxin A50E,76,C,158.1950
+Trichotoxin A50E,77,C,154.5311
+Trichotoxin A50E,78,C,12.1039
+Trichotoxin A50E,79,O,-73.4804
+Trichotoxin A50E,80,N,152.7298
+Trichotoxin A50E,81,H,23.9705
+Trichotoxin A50E,82,H,28.0192
+Trichotoxin A50E,83,H,29.7639
+Trichotoxin A50E,84,H,29.3091
+Trichotoxin A50E,85,H,29.4676
+Trichotoxin A50E,86,H,29.5755
+Trichotoxin A50E,87,H,27.1385
+Trichotoxin A50E,88,H,27.3748
+Trichotoxin A50E,89,N,107.8616
+Trichotoxin A50E,90,C,126.9998
+Trichotoxin A50E,91,C,7.1049
+Trichotoxin A50E,92,O,-54.7458
+Trichotoxin A50E,93,C,160.2232
+Trichotoxin A50E,94,C,164.0107
+Trichotoxin A50E,95,H,23.4137
+Trichotoxin A50E,96,H,29.3857
+Trichotoxin A50E,97,H,30.4751
+Trichotoxin A50E,98,H,30.7017
+Trichotoxin A50E,99,H,31.3022
+Trichotoxin A50E,100,H,29.2437
+Trichotoxin A50E,101,H,30.3001
+Trichotoxin A50E,102,N,112.3728
+Trichotoxin A50E,103,C,127.2116
+Trichotoxin A50E,104,C,7.3587
+Trichotoxin A50E,105,O,-47.0076
+Trichotoxin A50E,106,C,158.7654
+Trichotoxin A50E,107,C,164.1325
+Trichotoxin A50E,108,H,23.4046
+Trichotoxin A50E,109,H,30.6909
+Trichotoxin A50E,110,H,30.6450
+Trichotoxin A50E,111,H,29.4387
+Trichotoxin A50E,112,H,31.3280
+Trichotoxin A50E,113,H,29.1944
+Trichotoxin A50E,114,H,30.2663
+Trichotoxin A50E,115,N,109.8815
+Trichotoxin A50E,116,C,127.2773
+Trichotoxin A50E,117,C,7.6565
+Trichotoxin A50E,118,O,-56.8747
+Trichotoxin A50E,119,C,159.8246
+Trichotoxin A50E,120,C,164.3589
+Trichotoxin A50E,121,H,23.5817
+Trichotoxin A50E,122,H,30.4181
+Trichotoxin A50E,123,H,30.7649
+Trichotoxin A50E,124,H,29.3934
+Trichotoxin A50E,125,H,29.4634
+Trichotoxin A50E,126,H,30.2398
+Trichotoxin A50E,127,H,31.3404
+Trichotoxin A50E,128,N,122.4687
+Trichotoxin A50E,129,C,131.2523
+Trichotoxin A50E,130,C,8.4153
+Trichotoxin A50E,131,O,-63.0200
+Trichotoxin A50E,132,C,168.7225
+Trichotoxin A50E,133,H,23.5865
+Trichotoxin A50E,134,H,27.7122
+Trichotoxin A50E,135,H,30.5953
+Trichotoxin A50E,136,H,29.9612
+Trichotoxin A50E,137,H,30.3241
+Trichotoxin A50E,138,N,124.8997
+Trichotoxin A50E,139,C,132.9494
+Trichotoxin A50E,140,C,6.1821
+Trichotoxin A50E,141,O,-24.2811
+Trichotoxin A50E,142,C,168.9560
+Trichotoxin A50E,143,H,23.7194
+Trichotoxin A50E,144,H,27.3700
+Trichotoxin A50E,145,H,30.2209
+Trichotoxin A50E,146,H,30.2644
+Trichotoxin A50E,147,H,30.5074
+Trichotoxin A50E,148,N,108.4538
+Trichotoxin A50E,149,C,126.9262
+Trichotoxin A50E,150,C,9.2388
+Trichotoxin A50E,151,O,-45.9904
+Trichotoxin A50E,152,C,162.3046
+Trichotoxin A50E,153,C,160.0976
+Trichotoxin A50E,154,H,23.2759
+Trichotoxin A50E,155,H,30.2584
+Trichotoxin A50E,156,H,30.7198
+Trichotoxin A50E,157,H,29.6595
+Trichotoxin A50E,158,H,31.0743
+Trichotoxin A50E,159,H,29.6634
+Trichotoxin A50E,160,H,30.1884
+Trichotoxin A50E,161,N,104.1766
+Trichotoxin A50E,162,C,120.5044
+Trichotoxin A50E,163,C,7.3689
+Trichotoxin A50E,164,O,-57.3779
+Trichotoxin A50E,165,C,154.8543
+Trichotoxin A50E,166,C,157.5666
+Trichotoxin A50E,167,C,133.8537
+Trichotoxin A50E,168,H,27.4725
+Trichotoxin A50E,169,H,29.9149
+Trichotoxin A50E,170,H,29.6342
+Trichotoxin A50E,171,H,29.8151
+Trichotoxin A50E,172,H,30.1300
+Trichotoxin A50E,173,H,27.7973
+Trichotoxin A50E,174,H,27.0302
+Trichotoxin A50E,175,N,122.8997
+Trichotoxin A50E,176,C,130.5380
+Trichotoxin A50E,177,C,5.2405
+Trichotoxin A50E,178,O,-86.4282
+Trichotoxin A50E,179,C,146.4545
+Trichotoxin A50E,180,C,158.0997
+Trichotoxin A50E,181,C,165.8117
+Trichotoxin A50E,182,C,162.0910
+Trichotoxin A50E,183,H,24.9718
+Trichotoxin A50E,184,H,26.0950
+Trichotoxin A50E,185,H,30.5052
+Trichotoxin A50E,186,H,29.5481
+Trichotoxin A50E,187,H,30.2471
+Trichotoxin A50E,188,H,31.2283
+Trichotoxin A50E,189,H,31.1450
+Trichotoxin A50E,190,H,29.9066
+Trichotoxin A50E,191,H,30.8790
+Trichotoxin A50E,192,H,30.8379
+Trichotoxin A50E,193,H,31.0739
+Trichotoxin A50E,194,N,113.8168
+Trichotoxin A50E,195,C,127.3596
+Trichotoxin A50E,196,C,5.5722
+Trichotoxin A50E,197,O,-58.8651
+Trichotoxin A50E,198,C,158.8723
+Trichotoxin A50E,199,C,163.3490
+Trichotoxin A50E,200,H,24.3176
+Trichotoxin A50E,201,H,30.8734
+Trichotoxin A50E,202,H,30.8234
+Trichotoxin A50E,203,H,29.3953
+Trichotoxin A50E,204,H,31.5501
+Trichotoxin A50E,205,H,29.0446
+Trichotoxin A50E,206,H,30.3761
+Trichotoxin A50E,207,N,112.9919
+Trichotoxin A50E,208,C,126.1560
+Trichotoxin A50E,209,C,7.1022
+Trichotoxin A50E,210,O,-40.5603
+Trichotoxin A50E,211,C,160.7428
+Trichotoxin A50E,212,C,164.3852
+Trichotoxin A50E,213,H,24.0291
+Trichotoxin A50E,214,H,29.0082
+Trichotoxin A50E,215,H,30.6503
+Trichotoxin A50E,216,H,30.7863
+Trichotoxin A50E,217,H,29.2614
+Trichotoxin A50E,218,H,30.0093
+Trichotoxin A50E,219,H,31.5165
+Trichotoxin A50E,220,N,122.4217
+Trichotoxin A50E,221,C,126.2672
+Trichotoxin A50E,222,C,13.7936
+Trichotoxin A50E,223,O,-22.2156
+Trichotoxin A50E,224,C,154.4219
+Trichotoxin A50E,225,C,150.0979
+Trichotoxin A50E,226,C,6.2933
+Trichotoxin A50E,227,O,-74.5378
+Trichotoxin A50E,228,N,151.0496
+Trichotoxin A50E,229,H,24.1545
+Trichotoxin A50E,230,H,28.0582
+Trichotoxin A50E,231,H,28.5385
+Trichotoxin A50E,232,H,29.7426
+Trichotoxin A50E,233,H,30.0222
+Trichotoxin A50E,234,H,28.2823
+Trichotoxin A50E,235,H,27.1678
+Trichotoxin A50E,236,H,27.7831
+Trichotoxin A50E,237,N,124.5612
+Trichotoxin A50E,238,C,127.4223
+Trichotoxin A50E,239,C,154.4799
+Trichotoxin A50E,240,C,166.2662
+Trichotoxin A50E,241,C,165.7206
+Trichotoxin A50E,242,C,120.1719
+Trichotoxin A50E,243,O,301.4855
+Trichotoxin A50E,244,H,25.0682
+Trichotoxin A50E,245,H,27.9847
+Trichotoxin A50E,246,H,29.7311
+Trichotoxin A50E,247,H,30.9902
+Trichotoxin A50E,248,H,31.1402
+Trichotoxin A50E,249,H,30.6822
+Trichotoxin A50E,250,H,31.3946
+Trichotoxin A50E,251,H,29.8354
+Trichotoxin A50E,252,H,31.2310
+Trichotoxin A50E,253,H,28.1055
+Trichotoxin A50E,254,H,28.0280
+Trichotoxin A50E,255,H,28.8368
+Chrysospermin C,1,C,10.0539
+Chrysospermin C,2,O,-78.0220
+Chrysospermin C,3,C,164.0418
+Chrysospermin C,4,H,29.4632
+Chrysospermin C,5,H,29.2001
+Chrysospermin C,6,H,30.0200
+Chrysospermin C,7,N,114.5544
+Chrysospermin C,8,C,124.8841
+Chrysospermin C,9,C,13.2369
+Chrysospermin C,10,O,-78.1434
+Chrysospermin C,11,C,146.6957
+Chrysospermin C,12,C,47.6750
+Chrysospermin C,13,C,53.9009
+Chrysospermin C,14,C,53.3219
+Chrysospermin C,15,C,51.2893
+Chrysospermin C,16,C,52.7236
+Chrysospermin C,17,C,53.1276
+Chrysospermin C,18,H,26.0541
+Chrysospermin C,19,H,27.6956
+Chrysospermin C,20,H,28.4729
+Chrysospermin C,21,H,29.2225
+Chrysospermin C,22,H,24.2415
+Chrysospermin C,23,H,24.3171
+Chrysospermin C,24,H,24.0546
+Chrysospermin C,25,H,24.1010
+Chrysospermin C,26,H,23.9501
+Chrysospermin C,27,N,116.4933
+Chrysospermin C,28,C,127.1638
+Chrysospermin C,29,C,9.5588
+Chrysospermin C,30,O,-55.6284
+Chrysospermin C,31,C,159.9146
+Chrysospermin C,32,C,163.3023
+Chrysospermin C,33,H,26.0072
+Chrysospermin C,34,H,30.5577
+Chrysospermin C,35,H,30.4966
+Chrysospermin C,36,H,30.2555
+Chrysospermin C,37,H,31.1283
+Chrysospermin C,38,H,29.7521
+Chrysospermin C,39,H,30.2295
+Chrysospermin C,40,N,125.5111
+Chrysospermin C,41,C,124.8670
+Chrysospermin C,42,C,12.8995
+Chrysospermin C,43,O,-58.9039
+Chrysospermin C,44,C,122.8851
+Chrysospermin C,45,O,305.7715
+Chrysospermin C,46,H,25.5775
+Chrysospermin C,47,H,27.8109
+Chrysospermin C,48,H,27.4187
+Chrysospermin C,49,H,26.8825
+Chrysospermin C,50,H,32.0084
+Chrysospermin C,51,N,107.8334
+Chrysospermin C,52,C,127.4601
+Chrysospermin C,53,C,7.5815
+Chrysospermin C,54,O,-43.5303
+Chrysospermin C,55,C,159.5172
+Chrysospermin C,56,C,163.1439
+Chrysospermin C,57,H,23.7803
+Chrysospermin C,58,H,30.6953
+Chrysospermin C,59,H,29.9232
+Chrysospermin C,60,H,30.7913
+Chrysospermin C,61,H,30.4191
+Chrysospermin C,62,H,31.4068
+Chrysospermin C,63,H,29.9782
+Chrysospermin C,64,N,117.5949
+Chrysospermin C,65,C,124.9207
+Chrysospermin C,66,C,160.7019
+Chrysospermin C,67,C,176.7236
+Chrysospermin C,68,C,163.3940
+Chrysospermin C,69,C,5.8031
+Chrysospermin C,70,O,-44.7290
+Chrysospermin C,71,H,24.1452
+Chrysospermin C,72,H,29.1603
+Chrysospermin C,73,H,30.2090
+Chrysospermin C,74,H,31.2075
+Chrysospermin C,75,H,30.9012
+Chrysospermin C,76,H,31.4632
+Chrysospermin C,77,H,31.1634
+Chrysospermin C,78,H,31.2177
+Chrysospermin C,79,H,30.2869
+Chrysospermin C,80,N,115.2565
+Chrysospermin C,81,C,127.3387
+Chrysospermin C,82,C,5.8993
+Chrysospermin C,83,O,-41.1742
+Chrysospermin C,84,C,146.7923
+Chrysospermin C,85,C,152.9978
+Chrysospermin C,86,C,167.1176
+Chrysospermin C,87,C,162.9455
+Chrysospermin C,88,H,24.1841
+Chrysospermin C,89,H,27.9203
+Chrysospermin C,90,H,30.0015
+Chrysospermin C,91,H,30.0512
+Chrysospermin C,92,H,30.0250
+Chrysospermin C,93,H,30.2950
+Chrysospermin C,94,H,31.0421
+Chrysospermin C,95,H,30.7725
+Chrysospermin C,96,H,30.7589
+Chrysospermin C,97,H,30.7960
+Chrysospermin C,98,H,31.3619
+Chrysospermin C,99,N,119.6404
+Chrysospermin C,100,C,127.5086
+Chrysospermin C,101,C,7.4442
+Chrysospermin C,102,O,-60.8772
+Chrysospermin C,103,C,156.2600
+Chrysospermin C,104,C,150.6499
+Chrysospermin C,105,C,10.1195
+Chrysospermin C,106,O,-72.2968
+Chrysospermin C,107,N,148.8338
+Chrysospermin C,108,H,22.5363
+Chrysospermin C,109,H,27.8115
+Chrysospermin C,110,H,29.4540
+Chrysospermin C,111,H,30.0734
+Chrysospermin C,112,H,29.8910
+Chrysospermin C,113,H,29.0020
+Chrysospermin C,114,H,27.0714
+Chrysospermin C,115,H,27.4269
+Chrysospermin C,116,N,128.7618
+Chrysospermin C,117,C,138.8386
+Chrysospermin C,118,C,10.9003
+Chrysospermin C,119,O,-56.2407
+Chrysospermin C,120,H,22.9256
+Chrysospermin C,121,H,28.0702
+Chrysospermin C,122,H,28.2878
+Chrysospermin C,123,N,105.8815
+Chrysospermin C,124,C,126.6828
+Chrysospermin C,125,C,7.9801
+Chrysospermin C,126,O,-49.5767
+Chrysospermin C,127,C,160.0794
+Chrysospermin C,128,C,163.6618
+Chrysospermin C,129,H,23.1288
+Chrysospermin C,130,H,30.4848
+Chrysospermin C,131,H,30.7749
+Chrysospermin C,132,H,29.3870
+Chrysospermin C,133,H,30.2174
+Chrysospermin C,134,H,31.2273
+Chrysospermin C,135,H,29.2544
+Chrysospermin C,136,N,111.0673
+Chrysospermin C,137,C,127.1909
+Chrysospermin C,138,C,9.2670
+Chrysospermin C,139,O,-57.0483
+Chrysospermin C,140,C,160.6477
+Chrysospermin C,141,C,165.2577
+Chrysospermin C,142,H,23.5047
+Chrysospermin C,143,H,30.3790
+Chrysospermin C,144,H,30.7712
+Chrysospermin C,145,H,29.4619
+Chrysospermin C,146,H,31.3893
+Chrysospermin C,147,H,29.6389
+Chrysospermin C,148,H,30.0227
+Chrysospermin C,149,N,124.6646
+Chrysospermin C,150,C,132.4836
+Chrysospermin C,151,C,5.9116
+Chrysospermin C,152,O,-53.0595
+Chrysospermin C,153,C,168.2552
+Chrysospermin C,154,H,24.5339
+Chrysospermin C,155,H,27.4356
+Chrysospermin C,156,H,30.5281
+Chrysospermin C,157,H,30.0972
+Chrysospermin C,158,H,30.4944
+Chrysospermin C,159,N,119.4483
+Chrysospermin C,160,C,131.1522
+Chrysospermin C,161,C,7.4044
+Chrysospermin C,162,O,-46.0570
+Chrysospermin C,163,C,169.1273
+Chrysospermin C,164,H,22.7829
+Chrysospermin C,165,H,27.7403
+Chrysospermin C,166,H,30.5188
+Chrysospermin C,167,H,30.2961
+Chrysospermin C,168,H,30.3802
+Chrysospermin C,169,N,114.5094
+Chrysospermin C,170,C,127.1588
+Chrysospermin C,171,C,10.5376
+Chrysospermin C,172,O,-79.1999
+Chrysospermin C,173,C,163.5281
+Chrysospermin C,174,C,161.6732
+Chrysospermin C,175,H,23.0313
+Chrysospermin C,176,H,29.6600
+Chrysospermin C,177,H,30.5417
+Chrysospermin C,178,H,30.8942
+Chrysospermin C,179,H,30.4467
+Chrysospermin C,180,H,31.4830
+Chrysospermin C,181,H,29.0041
+Chrysospermin C,182,N,104.5320
+Chrysospermin C,183,C,119.1603
+Chrysospermin C,184,C,9.2791
+Chrysospermin C,185,O,-67.8909
+Chrysospermin C,186,C,157.0046
+Chrysospermin C,187,C,158.1420
+Chrysospermin C,188,C,133.3477
+Chrysospermin C,189,H,27.5836
+Chrysospermin C,190,H,30.1547
+Chrysospermin C,191,H,30.0774
+Chrysospermin C,192,H,29.0723
+Chrysospermin C,193,H,29.6082
+Chrysospermin C,194,H,27.9490
+Chrysospermin C,195,H,28.5897
+Chrysospermin C,196,N,111.1000
+Chrysospermin C,197,C,127.0441
+Chrysospermin C,198,C,5.8292
+Chrysospermin C,199,O,-53.6992
+Chrysospermin C,200,C,161.0738
+Chrysospermin C,201,C,165.2587
+Chrysospermin C,202,H,25.2441
+Chrysospermin C,203,H,31.3230
+Chrysospermin C,204,H,30.1307
+Chrysospermin C,205,H,30.7087
+Chrysospermin C,206,H,32.1871
+Chrysospermin C,207,H,30.5320
+Chrysospermin C,208,H,32.6843
+Chrysospermin C,209,N,112.9251
+Chrysospermin C,210,C,127.4220
+Chrysospermin C,211,C,6.5797
+Chrysospermin C,212,O,-52.4908
+Chrysospermin C,213,C,159.4461
+Chrysospermin C,214,C,162.4818
+Chrysospermin C,215,H,23.3632
+Chrysospermin C,216,H,29.4152
+Chrysospermin C,217,H,30.6334
+Chrysospermin C,218,H,30.8775
+Chrysospermin C,219,H,30.3144
+Chrysospermin C,220,H,31.6513
+Chrysospermin C,221,H,29.5418
+Chrysospermin C,222,N,119.0527
+Chrysospermin C,223,C,124.9071
+Chrysospermin C,224,C,6.7166
+Chrysospermin C,225,O,-8.9102
+Chrysospermin C,226,C,159.4518
+Chrysospermin C,227,C,163.2025
+Chrysospermin C,228,H,25.1982
+Chrysospermin C,229,H,30.2959
+Chrysospermin C,230,H,29.4568
+Chrysospermin C,231,H,30.8996
+Chrysospermin C,232,H,29.9618
+Chrysospermin C,233,H,31.3745
+Chrysospermin C,234,H,28.9451
+Chrysospermin C,235,N,123.3998
+Chrysospermin C,236,C,132.2558
+Chrysospermin C,237,C,5.6759
+Chrysospermin C,238,O,-13.3925
+Chrysospermin C,239,C,155.1792
+Chrysospermin C,240,C,151.3913
+Chrysospermin C,241,C,9.6520
+Chrysospermin C,242,O,-67.8376
+Chrysospermin C,243,N,138.7239
+Chrysospermin C,244,H,24.4829
+Chrysospermin C,245,H,26.7652
+Chrysospermin C,246,H,30.1038
+Chrysospermin C,247,H,29.4618
+Chrysospermin C,248,H,29.2455
+Chrysospermin C,249,H,30.2200
+Chrysospermin C,250,H,24.6381
+Chrysospermin C,251,H,27.5523
+Chrysospermin C,252,N,110.7975
+Chrysospermin C,253,C,135.1304
+Chrysospermin C,254,C,158.0668
+Chrysospermin C,255,C,67.0691
+Chrysospermin C,256,C,60.5032
+Chrysospermin C,257,C,52.6025
+Chrysospermin C,258,C,57.6668
+Chrysospermin C,259,C,47.3910
+Chrysospermin C,260,N,122.0140
+Chrysospermin C,261,C,62.8720
+Chrysospermin C,262,C,75.3737
+Chrysospermin C,263,C,61.7941
+Chrysospermin C,264,C,113.9778
+Chrysospermin C,265,O,299.0730
+Chrysospermin C,266,H,24.2224
+Chrysospermin C,267,H,26.2877
+Chrysospermin C,268,H,28.8256
+Chrysospermin C,269,H,28.2502
+Chrysospermin C,270,H,24.9899
+Chrysospermin C,271,H,23.2352
+Chrysospermin C,272,H,24.5419
+Chrysospermin C,273,H,24.3396
+Chrysospermin C,274,H,24.5841
+Chrysospermin C,275,H,24.4420
+Chrysospermin C,276,H,27.9239
+Chrysospermin C,277,H,27.9055
+Chrysospermin C,278,H,28.5370
