@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""QM9NMR 全分子（~/qm9nmr/split/dsgdb9_*.xyz）について、UMA uma-s-1p2p1（omol タスク、全電荷 0、スピン多重度 1）の
-backbone 出力 node_embedding（最終の RMS ノルムの後）の l=0 成分 128 次元を取り出す（2026-11-09）。
-eSEN-md の記述子（extract_esen_all_L.py）と同じ位置のテンソルで、エネルギーの読み出しに入るもの。
-出力: 分割ごとの npz（キー 'dsgdb9_XXXXXX.xyz'、値 (n_atoms, 128) float32、原子の並びは split の xyz と同じ）
+"""For all QM9NMR molecules (~/qm9nmr/split/dsgdb9_*.xyz), extract the 128-dim l=0 component of the UMA uma-s-1p2p1 (omol task, total charge 0, spin multiplicity 1)
+backbone output node_embedding (after the final RMS norm) (2026-11-09).
+Same tensor position as the eSEN-md descriptor (extract_esen_all_L.py), i.e. the input to the energy readout.
+Output: one npz per split (key 'dsgdb9_XXXXXX.xyz', value (n_atoms, 128) float32, atom order same as the split xyz)
     python extract_uma_qm9nmr.py --start 0 --end 130831 --out part0.npz
 """
 import argparse, glob, os, time
@@ -16,7 +16,7 @@ def read_xyz(p):
 ap = argparse.ArgumentParser(); ap.add_argument("--start", type=int, default=0); ap.add_argument("--end", type=int, default=None)
 ap.add_argument("--out", required=True); ap.add_argument("--device", default="cuda"); a = ap.parse_args()
 files = sorted(glob.glob(os.path.expanduser("~/qm9nmr/split/dsgdb9_*.xyz")))[a.start:a.end]
-calc = FAIRChemCalculator.from_model_checkpoint(CKPT, task_name="omol", device=a.device, inference_settings="traineval")   # FP32・MoLE 非結合（学習・評価と同じ設定）。nitro はフックが使えない
+calc = FAIRChemCalculator.from_model_checkpoint(CKPT, task_name="omol", device=a.device, inference_settings="traineval")   # FP32, MoLE not merged (same setting as training/evaluation). Hooks do not work with nitro
 bb = calc.predictor.model.module.backbone
 feat = {}
 bb.register_forward_hook(lambda m, i, o: feat.__setitem__("x", o["node_embedding"].detach()))
@@ -30,4 +30,4 @@ for k, p in enumerate(files):
     except Exception as e:
         fail.append(os.path.basename(p)); print("FAIL", os.path.basename(p), e, flush=True)
     if k % 2000 == 0: print(f"{k}/{len(files)} {time.time()-t0:.0f}s", flush=True)
-np.savez_compressed(a.out, **out); print(f"保存 {a.out}: {len(out)} 分子、失敗 {len(fail)}", flush=True)
+np.savez_compressed(a.out, **out); print(f"Saved {a.out}: {len(out)} molecules, {len(fail)} failed", flush=True)

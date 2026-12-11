@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""NMRNet 用のデータを、本研究と同じ分子・同じ分割・同じ除外で取り出す（2026-11-21）。fairchem_env（torch_geometric がある）で実行する。
-QM9NMR：graphs/{13C,1H}_baseline の fold_0〜4（KFold 5 分割、乱数シード 42。本研究の学習と同じファイル）。load_split と同じ除外
-（13C は対象原子に −50 ppm 未満、1H は 0 ppm 未満を含む分子を除く）。構造はグラフの pos（QM9 の B3LYP/6-31G(2df,p)）、元素は one-hot 5 列（H C N O F）。
-外部 5 集合：graphs/case_studies/<集合>_graphs.pt（step2_eval_mol.py と同じ除外）。元素は split_xyz の xyz から取り、座標がグラフと一致することを確かめる。
-17 分子：<分子>_opt_final.xyz（DFT 構造）と <分子>_nmr.log の遮蔽定数（step2_eval_mol.py と同じ）。
-出力：sets/<名前>.npz（atoms・coords・target・mask を原子方向に連結し、分子の境界 offsets と分子名 names を持つ）。
+"""Extract data for NMRNet with the same molecules, splits and exclusions as this work (2026-11-21). Run in fairchem_env (has torch_geometric).
+QM9NMR: fold_0-4 of graphs/{13C,1H}_baseline (5-fold KFold, random seed 42; same files as our training). Same exclusions as load_split
+(drop molecules whose target atoms include values below −50 ppm for 13C or below 0 ppm for 1H). Geometry from graph pos (QM9 B3LYP/6-31G(2df,p)), elements from 5 one-hot columns (H C N O F).
+5 external sets: graphs/case_studies/<set>_graphs.pt (same exclusions as step2_eval_mol.py). Elements are taken from the split_xyz xyz files, checking that coordinates match the graphs.
+17 molecules: <molecule>_opt_final.xyz (DFT geometry) and shielding constants from <molecule>_nmr.log (same as step2_eval_mol.py).
+Output: sets/<name>.npz (atoms, coords, target, mask concatenated along atoms, with molecule boundaries offsets and molecule names names).
     python extract_sets.py
 """
 import os, sys
@@ -16,7 +16,7 @@ def save(name, recs):
     tgt = np.concatenate([r[2] for r in recs]).astype(np.float64); mask = np.concatenate([r[3] for r in recs]).astype(np.int64)
     off = np.cumsum([0] + [len(r[0]) for r in recs]); names = np.array([r[4] for r in recs])
     np.savez(f"{OUT}/{name}.npz", atoms=atoms, coords=coords, target=tgt, mask=mask, offsets=off, names=names)
-    print(name, len(recs), "分子", int(mask.sum()), "対象原子", flush=True)
+    print(name, len(recs), "molecules", int(mask.sum()), "target atoms", flush=True)
 for nuc, (mattr, thr, el) in NUC.items():
     for f in range(5):
         recs = []; removed = 0
@@ -25,7 +25,7 @@ for nuc, (mattr, thr, el) in NUC.items():
             if m.sum() == 0 or (g.y[m] < thr).any(): removed += 1; continue
             sym = EL[g.x[:, :5].argmax(1).numpy()]; assert np.all(sym[m.numpy()] == el)
             recs.append((sym, g.pos.numpy(), np.where(m.numpy(), g.y.numpy(), 0.0), m.numpy().astype(int), g.mol_id))
-        print(nuc, "fold", f, "除外", removed); save(f"{nuc}_fold{f}", recs)
+        print(nuc, "fold", f, "excluded", removed); save(f"{nuc}_fold{f}", recs)
     for c in ["pyrimidinone", "40drugs", "GDB", "12drugs", "PAH"]:
         recs = []
         for g in torch.load(f"{G}/case_studies/{c}_graphs.pt", weights_only=False):

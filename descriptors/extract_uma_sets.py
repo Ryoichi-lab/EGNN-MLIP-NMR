@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""UMA uma-s-1p2p1（omol、スピン多重度 1）の l=0 128 次元記述子を、評価用の構造集合ごとに計算する（2026-11-10）。
-extract_uma_qm9nmr.py と同じテンソル（backbone 出力 node_embedding の l=0、traineval 設定）。全電荷は xyz の 2 行目の charge=<q>（なければ 0）。
-集合:
-  ood      : ~/qm9nmr/case_studies/split_xyz/<集合>/*.xyz        キー "<集合>/<ファイル名>"（16_ood_seeds.py の DESC と同じ）
-  large17  : ~/organics_gas|peptides_gas/<分子>/<分子>_opt_final.xyz   キー "<分子>_opt_final.xyz"
-  exp      : ~/qm9nmr/exp_ivkovic/pfp_nmr_exp_xyz_1028/*.xyz       キー ファイル名（train_00000.xyz など）
-  explarge : ~/qm9nmr/exp_large/pfp_nmr_explarge_xyz_1030/*.xyz    キー ファイル名（large_00000.xyz）
-    python extract_uma_sets.py <集合> [--part i --nparts n]  ->  ~/qm9nmr/uma12/uma12_<集合>[_part<i>].npz
+"""Compute the UMA uma-s-1p2p1 (omol, spin multiplicity 1) l=0 128-dim descriptor for each evaluation structure set (2026-11-10).
+Same tensor as extract_uma_qm9nmr.py (l=0 of backbone output node_embedding, traineval setting). Total charge from charge=<q> on line 2 of the xyz (0 if absent).
+Sets:
+  ood      : ~/qm9nmr/case_studies/split_xyz/<set>/*.xyz        key "<set>/<filename>" (same as DESC in 16_ood_seeds.py)
+  large17  : ~/organics_gas|peptides_gas/<molecule>/<molecule>_opt_final.xyz   key "<molecule>_opt_final.xyz"
+  exp      : ~/qm9nmr/exp_ivkovic/pfp_nmr_exp_xyz_1028/*.xyz       key: filename (e.g. train_00000.xyz)
+  explarge : ~/qm9nmr/exp_large/pfp_nmr_explarge_xyz_1030/*.xyz    key: filename (large_00000.xyz)
+    python extract_uma_sets.py <set> [--part i --nparts n]  ->  ~/qm9nmr/uma12/uma12_<set>[_part<i>].npz
 """
 import argparse, glob, os, time
 import numpy as np
@@ -40,4 +40,4 @@ for k, (key, p) in enumerate(its):
         fail.append(key); print("FAIL", key, str(e)[:200], flush=True)
     if k % 1000 == 0: print(f"{k}/{len(its)} {time.time()-t0:.0f}s", flush=True)
 fn = f"{H}/qm9nmr/uma12/uma12_{a.set}" + (f"_part{a.part}" if a.nparts > 1 else "") + ".npz"
-np.savez_compressed(fn, **out); print(f"保存 {fn}: {len(out)} 分子、失敗 {len(fail)} {fail[:10]}", flush=True)
+np.savez_compressed(fn, **out); print(f"Saved {fn}: {len(out)} molecules, {len(fail)} failed {fail[:10]}", flush=True)

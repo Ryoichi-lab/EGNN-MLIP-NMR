@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""タスク 2（2026-11-14）：外部 5 集合と大きな 17 分子を、全 9 変種 × seed 42・43 × ¹³C・¹H で、「完全グラフ」と「r_max」の 2 つのルールで評価する（推論のみ）。
-r_max ルール：そのモデルの訓練データ（QM9NMR の fold 0〜2）の分子内最大原子間距離 r_max（核種ごと、rmax.json）以下の原子対だけをエッジにする。
-グラフと記述子は既存の評価と同じ：外部集合は case_studies のグラフ（x の 256〜264 列が one-hot 5 + 幾何 4）に記述子を差し替える（16_ood_seeds.py の swap）。
-17 分子は 12_impg2_external.py の build_graph。記述子：eSEN・MACE-OFF は <分子>_desc.npz、UMA は uma12_large17.npz、PFP は run_eval_s43.sh と同じ分子ごとの npz、
-SOAP・ACSF は <分子>_local.npz（外部集合は case_studies_LOCAL_descriptor.npz）。
-出力: results_mol.json（集合ごと・分子ごとの MAE と、外部集合の原子ごとの予測値）
+"""Task 2 (2026-11-14): evaluate the 5 external sets and the 17 large molecules for all 9 variants x seeds 42/43 x ¹³C/¹H under two rules, "complete graph" and "r_max" (inference only).
+r_max rule: only atom pairs within r_max, the max intramolecular interatomic distance of the model's training data (QM9NMR folds 0-2; per nucleus, rmax.json), become edges.
+Graphs and descriptors as in the existing evaluation: for external sets, descriptors are swapped into the case_studies graphs (x columns 256-264 are one-hot 5 + geometry 4) (swap in 16_ood_seeds.py).
+The 17 molecules use build_graph from 12_impg2_external.py. Descriptors: eSEN/MACE-OFF from <molecule>_desc.npz, UMA from uma12_large17.npz, PFP from per-molecule npz as in run_eval_s43.sh,
+SOAP/ACSF from <molecule>_local.npz (external sets: case_studies_LOCAL_descriptor.npz).
+Output: results_mol.json (per-set and per-molecule MAE, and per-atom predictions for external sets)
 """
 import importlib.util, json, os, sys
 import numpy as np, torch
 from torch_geometric.data import Data
 H = os.path.expanduser("~"); SC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "case_studies"); OUT = os.path.dirname(os.path.abspath(__file__))
 RM = json.load(open(f"{OUT}/rmax.json")); RMAX = {"13C": RM["rmax_13C"], "1H": RM["rmax_1H"]}
-# eSEN 系は分子の分割がほかと違うので、eSEN 自身の訓練データの r_max を使う（step1b_rmax_esen.py、2026-11-14）
+# eSEN variants have a different molecule split, so use r_max from eSEN's own training data (step1b_rmax_esen.py, 2026-11-14)
 RMAX_ESEN = {"13C": RM["rmax_esen_13C"], "1H": RM["rmax_esen_1H"]}
-def rmax_of(v, nuc): return RMAX[nuc]   # 2026-11-17：eSEN も v2（分割がほかと同じ）なので全モデル共通の r_max
-VDIR = {"esen": "esen_v2", "esen_nogeo": "esen_nogeo_v2"}   # eSEN 系は分割をそろえた v2 のモデルを使う
+def rmax_of(v, nuc): return RMAX[nuc]   # 2026-11-17: eSEN is also v2 (same split as others), so r_max is shared by all models
+VDIR = {"esen": "esen_v2", "esen_nogeo": "esen_nogeo_v2"}   # eSEN variants use v2 models with aligned splits
 ns = {"__file__": f"{SC}/16_ood_seeds.py"}; exec(compile(open(f"{SC}/16_ood_seeds.py").read().split("dev = torch.device")[0], "16", "exec"), ns)
 ood, swap, DESC, NUC, CATS, GRAPHS, OVL = (ns[k] for k in ("ood", "swap", "DESC", "NUC", "CATS", "GRAPHS", "OVL"))
 s = importlib.util.spec_from_file_location("impg2", f"{SC}/12_impg2_external.py"); imp = importlib.util.module_from_spec(s); s.loader.exec_module(imp)
@@ -25,7 +25,7 @@ LO = np.load(f"{H}/qm9nmr/case_studies/case_studies_LOCAL_descriptor.npz")
 DESC["soap"] = {k[5:]: LO[k] for k in LO.files if k.startswith("soap/")}; DESC["acsf"] = {k[5:]: LO[k] for k in LO.files if k.startswith("acsf/")}
 DIM = {"esen": 128, "maceoff": 192, "uma12": 128, "pfpv8": 256, "soap": 256, "acsf": 165}
 VARS = ["baseline", "baseline_v2", "esen", "esen_nogeo", "uma12", "maceoff", "pfpv8", "soap", "acsf"]
-DKEY = {"esen_nogeo": "esen"}   # 記述子の出どころ
+DKEY = {"esen_nogeo": "esen"}   # descriptor source
 def cfg(v, base_off):
     if v == "baseline": return (9, 1, slice(base_off, base_off + 9), slice(0, 1))
     if v == "baseline_v2": return (5, 1, slice(base_off, base_off + 5), slice(0, 1))
@@ -45,7 +45,7 @@ def pred(nuc, v, suf, g, base_off):
     with torch.no_grad(): return ood.predict_one(mod, g, v, dev).ravel()
 SEEDS = (("", "s42"), ("_s43", "s43")); RULES = ("full", "rmax")
 res = {"rmax": RMAX, "rmax_esen": RMAX_ESEN, "external": {}, "large": {}}
-# 外部 5 集合：分子ごとに、QM9 との重複かどうかと r_max 超えかどうかを記録し、原子ごとの予測を残す（Table 4・5 はここから集計する）
+# 5 external sets: per molecule, record QM9 overlap and r_max exceedance, and keep per-atom predictions (Tables 4 and 5 are aggregated from here)
 G = {c: torch.load(f"{GRAPHS}/{c}_graphs.pt", weights_only=False) for c in CATS}
 for nuc, (mattr, thr) in NUC.items():
     E = res["external"][nuc] = {}
@@ -63,7 +63,7 @@ for nuc, (mattr, thr) in NUC.items():
                     for suf, sk in SEEDS:
                         rec["pred"][f"{v}_{sk}_{rule}"] = pred(nuc, v, suf, gg, 256)[mn].tolist()
         print("external", nuc, c, "done", flush=True)
-# 大きな 17 分子
+# 17 large molecules
 MOLS = ["strychnine", "nirmatrelvir", "sotorasib", "atorvastatin", "erythromycin", "paclitaxel", "4CzIPN", "rapamycin", "betaCD", "CB7",
         "gammaCD", "valinomycin", "cyclosporinA", "gramicidinA", "zervamicinIIB", "trichotoxinA50E", "chrysosperminC"]
 PN = {**{m: "nmr_pfp_request_v1" for m in ["strychnine", "nirmatrelvir", "sotorasib", "atorvastatin", "paclitaxel", "rapamycin", "cyclosporinA"]},
@@ -86,7 +86,7 @@ for N in MOLS:
     for nuc, el in (("13C", "C"), ("1H", "H")):
         m = np.array([q == el for q in sym]); R[nuc] = {"true": ref[m].tolist(), "pred": {}, "mae": {}}
         for v in VARS:
-            if v in ("baseline", "baseline_v2"): g0, off = GB["maceoff"], 192   # 既存の評価と同じく MACE-OFF のグラフの 192 列目からを使う
+            if v in ("baseline", "baseline_v2"): g0, off = GB["maceoff"], 192   # as in the existing evaluation, use columns from 192 of the MACE-OFF graphs
             else: g0, off = GB[DKEY.get(v, v)], 0
             for rule in RULES:
                 gg = g0 if rule == "full" else cut(g0, rmax_of(v, nuc))

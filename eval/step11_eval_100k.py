@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""10 万原子版（13C、baseline と eSEN v2、seed 42・43）を 40drugs と 12drugs の全分子で評価する（2026-11-18、4.2 節と Table 5）。
-QM9 と同一の分子も含める（Shiota らと同じ集合）。グラフ・記述子は 17_shiota_drugs.py と同じ。ルールは完全グラフと r_max
-（r_max は seed ごとの 10 万原子の訓練集合の値、rmax_100k.json）。確認のため、全データ版の eSEN v2 も同じ手順で評価する。
+"""Evaluate the 100k-atom models (13C, baseline and eSEN v2, seeds 42/43) on all molecules of 40drugs and 12drugs (2026-11-18, Section 4.2 and Table 5).
+Molecules identical to QM9 are included (same sets as Shiota et al.). Graphs and descriptors as in 17_shiota_drugs.py. Rules: complete graph and r_max
+(r_max from each seed's 100k-atom training set, rmax_100k.json). As a check, the full-data eSEN v2 is evaluated the same way.
     python step11_eval_100k.py  ->  results_100k.json
 """
 import json, os

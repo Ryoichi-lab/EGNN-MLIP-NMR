@@ -1,16 +1,16 @@
 #!/bin/bash
-# NMRNet を本研究と同じ分割で fine-tune する（2026-11-21）。設定は NMRNet の script/finetune_5cv.sh の既定値（lr 1e-4、batch 16、warmup 0.06、
-# loss atom_regloss_mse、arch unimol_large、gaussian kernel、fp16）に合わせ、次だけ変えた：
-#   分割を predefine（train=fold0〜2、valid=fold3）に、選ぶ原子を C または H に、事前学習の重みを Uni-Mol の mol_pre_all_h_220816.pt
-#   （論文の液体 NMR と同じ）に、最良モデルの基準を valid_mae に、エポック数を引数に、seed を引数に。max-atoms は既定の 512 のまま（17 分子の最大 278 原子より大きい）。
-# 使い方: finetune.sh <13C|1H> <seed> <epochs> <gpu> [extra unicore args]
+# Fine-tune NMRNet on the same splits as this work (2026-11-21). Settings follow the defaults of NMRNet's script/finetune_5cv.sh (lr 1e-4, batch 16, warmup 0.06,
+# loss atom_regloss_mse, arch unimol_large, gaussian kernel, fp16), with only these changes:
+#   split set to predefine (train=fold0-2, valid=fold3), selected atoms set to C or H, pretrained weights set to Uni-Mol's mol_pre_all_h_220816.pt
+#   (same as the paper's liquid NMR), best-model criterion set to valid_mae, epochs and seed given as arguments. max-atoms stays at the default 512 (larger than the max of 278 atoms among the 17 molecules).
+# Usage: finetune.sh <13C|1H> <seed> <epochs> <gpu> [extra unicore args]
 NUC=$1; SEED=$2; EPOCH=$3; GPU=$4; shift 4
-# 2026-11-22：著者の液体 NMR の学習済みモデル（Zenodo の weights.zip のフォルダ名とチェックポイントの args）に合わせられるよう、学習率と損失を環境変数で変えられるようにした
+# 2026-11-22: learning rate and loss can be changed via environment variables to match the authors' trained liquid NMR model (folder names in Zenodo weights.zip and checkpoint args)
 LR=${LR:-1e-4}; LOSS=${LOSS:-atom_regloss_mse}; TAG=${TAG:-}
 EL=$([ "$NUC" = "13C" ] && echo C || echo H)
-R=~/qm9nmr/external/NMRNet; D=${NMRNET_DATA:-./nmrnet_data}/$NUC;   # LMDB は実際の大きさに詰め直した data_c を、ローカルディスクに写して使う（ホームは NFS で、data のままだと検証中に MapResizedError が出た、2026-11-21）
+R=~/qm9nmr/external/NMRNet; D=${NMRNET_DATA:-./nmrnet_data}/$NUC;   # use data_c (LMDB compacted to its actual size) copied to local disk (home is NFS; with data as-is, MapResizedError occurred during validation, 2026-11-21)
  OUT=~/qm9nmr/nmrnet/runs/${NUC}_s${SEED}_ep${EPOCH}${TAG}
-mkdir -p $OUT; cd $OUT   # 2026-11-22：Uni-Core はチェックポイントを作業フォルダに checkpointN.pt.tmp として書いてから移すので、同じフォルダで並べると取り合いで落ちる。作業フォルダを学習ごとに分ける
+mkdir -p $OUT; cd $OUT   # 2026-11-22: Uni-Core writes checkpoints to the working directory as checkpointN.pt.tmp before moving them, so parallel runs in the same directory collide and crash. Use a separate working directory per run
 export CUDA_VISIBLE_DEVICES=$GPU OMP_NUM_THREADS=1
 PY=~/miniconda3/envs/nmrnet_env/bin
 $PY/python $PY/unicore-train $D --user-dir $R/uninmr --train-subset train --valid-subset valid \

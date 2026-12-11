@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""sets/*.npz を NMRNet（uninmr タスク）の LMDB に書き出す（2026-11-21）。nmrnet_env（numpy 1.x）で実行する（numpy 2 の pickle は numpy 1 で読めないため）。
-レコードは demo と同じ形：{"atoms": 元素記号のリスト, "coordinates": (n,3) float64, "atoms_target": (n,) float64, "atoms_target_mask": (n,) int64}、キーは "0", "1", …
-学習用：data/<核種>/train.lmdb（fold 0〜2）、valid.lmdb（fold 3）、dict.txt（Uni-Mol の分子用の辞書）。
-推論用：data/<核種>_<集合>/valid.lmdb（infer モードは valid.lmdb を読む）と names.txt（レコードの順の分子名）。
+"""Write sets/*.npz to LMDB for NMRNet (uninmr task) (2026-11-21). Run in nmrnet_env (numpy 1.x), since numpy 2 pickles cannot be read by numpy 1.
+Records have the same format as the demo: {"atoms": list of element symbols, "coordinates": (n,3) float64, "atoms_target": (n,) float64, "atoms_target_mask": (n,) int64}; keys are "0", "1", ...
+Training: data/<nucleus>/train.lmdb (folds 0-2), valid.lmdb (fold 3), dict.txt (Uni-Mol molecular dictionary).
+Inference: data/<nucleus>_<set>/valid.lmdb (infer mode reads valid.lmdb) and names.txt (molecule names in record order).
     python write_lmdb.py
 """
 import os, pickle, shutil
@@ -10,7 +10,7 @@ import lmdb, numpy as np
 H = os.path.expanduser("~"); S = f"{H}/qm9nmr/nmrnet/sets"; D = f"{H}/qm9nmr/nmrnet/data"
 DICT = f"{H}/qm9nmr/exp_large/ivk/Uni-Mol/unimol/example_data/molecule/dict.txt"
 def records(name):
-    z = dict(np.load(f"{S}/{name}.npz")); o = z["offsets"]   # NpzFile は添字のたびに読み直すので、先に配列を読み込む
+    z = dict(np.load(f"{S}/{name}.npz")); o = z["offsets"]   # NpzFile re-reads on every indexing, so load the arrays up front
     for i in range(len(o) - 1):
         a, b = o[i], o[i + 1]
         yield str(z["names"][i]), {"atoms": [str(x) for x in z["atoms"][a:b]], "coordinates": z["coords"][a:b], "atoms_target": z["target"][a:b], "atoms_target_mask": z["mask"][a:b]}

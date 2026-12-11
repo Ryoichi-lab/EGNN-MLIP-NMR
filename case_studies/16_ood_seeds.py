@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""外部テスト集合 5 つ（pyrimidinone, 40drugs, GDB, 12drugs, PAH）を、seed 42/43/44 の holdout モデルで評価する。
-構成: baseline, baseline_v2, esen, esen_nogeo（seed 3 本）と maceoff, maceoff_nogeo（seed 42 のみ）。
-グラフは全結合（学習と同じ）。QM9 と同一の分子（15_qm9_overlap.py）は集計から除く。
-    python 16_ood_seeds.py  ->  ../results/ood_seeds.json（分子ごとの MAE と、集合ごとの原子数重み付き MAE）
+"""Evaluate the 5 external test sets (pyrimidinone, 40drugs, GDB, 12drugs, PAH) with holdout models for seeds 42/43/44.
+Setup: baseline, baseline_v2, esen, esen_nogeo (3 seeds) and maceoff, maceoff_nogeo (seed 42 only).
+Graphs are fully connected (as in training). Molecules identical to QM9 (15_qm9_overlap.py) are excluded from aggregates.
+    python 16_ood_seeds.py  ->  ../results/ood_seeds.json(per-molecule MAE and per-set atom-weighted MAE)
 """
 import importlib.util, json, os
 import numpy as np, torch

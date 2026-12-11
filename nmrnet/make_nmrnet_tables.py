@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""NMRNet と本研究のモデル（EGNN、EGNN-eSEN、local5）を同じ表に並べる（2026-11-21）。数値はすべて結果ファイルから計算する。
-入力：results_nmrnet.json（collect_nmrnet.py）、~/qm9nmr/rmax/results_mol.json（本研究、r_max ルール）、~/qm9nmr/rmax/results_qm9stats_{13C,1H}.json（QM9 テスト）、
-      ~/organics_gas/eval/results_cut5.json（local5）、sets/*_large17.npz（最大原子間距離）。
-QM9 テスト：NMRNet は fold 4 から閾値で除いた分子で、本研究の共通テスト集合と同じ分子数（13C 26,156、1H 26,157）であることを確かめる。
-外部 5 集合：QM9 と同一の分子を除き、集合ごとに原子をまとめた MAE。40drugs と 12drugs は全分子版（Table 5 と同じ）も出す。
-17 分子：分子ごとの MAE と、2 本平均で比べた「NMRNet が小さかった分子の数」。
+"""Put NMRNet and our models (EGNN, EGNN-eSEN, local5) in the same tables (2026-11-21). All numbers are computed from result files.
+Inputs: results_nmrnet.json (collect_nmrnet.py), ~/qm9nmr/rmax/results_mol.json (this work, r_max rule), ~/qm9nmr/rmax/results_qm9stats_{13C,1H}.json (QM9 test),
+      ~/organics_gas/eval/results_cut5.json (local5), sets/*_large17.npz (maximum interatomic distance).
+QM9 test: NMRNet uses fold 4 minus threshold-excluded molecules; check that the molecule count matches our common test set (13C 26,156, 1H 26,157).
+5 external sets: MAE over pooled atoms per set, excluding molecules identical to QM9. For 40drugs and 12drugs, also report the all-molecule version (same as Table 5).
+17 molecules: per-molecule MAE and the number of molecules where NMRNet was lower, compared on the 2-seed mean.
     python make_nmrnet_tables.py  ->  ~/qm9nmr/rmax/results_nmrnet_1121/tables/nmrnet_*.csv
 """
 import csv, json, os, statistics as st, sys
 import numpy as np
 H = os.path.expanduser("~"); W = os.path.dirname(os.path.abspath(__file__)); T = sys.argv[2] if len(sys.argv) > 2 else f"{H}/qm9nmr/rmax/results_nmrnet_1121/tables"; os.makedirs(T, exist_ok=True)
-NR = json.load(open(f"{W}/" + (sys.argv[1] if len(sys.argv) > 1 else "results_nmrnet.json"))); MOL = json.load(open(f"{H}/qm9nmr/rmax/results_mol.json"))   # 2026-11-23：入力と出力先を引数で変えられるようにした
+NR = json.load(open(f"{W}/" + (sys.argv[1] if len(sys.argv) > 1 else "results_nmrnet.json"))); MOL = json.load(open(f"{H}/qm9nmr/rmax/results_mol.json"))   # 2026-11-23: input and output can now be changed via arguments
 C5 = json.load(open(f"{H}/organics_gas/eval/results_cut5.json"))["large"]
 SEEDS = ("s42", "s43"); CATS = ["pyrimidinone", "40drugs", "GDB", "12drugs", "PAH"]
 def wcsv(n, h, rows):
@@ -20,7 +20,7 @@ def stats(p, t):
     return {"mae": float(np.abs(e).mean()), "rmse": float(np.sqrt((e ** 2).mean())), "r2": float(1 - (e ** 2).sum() / ((t - t.mean()) ** 2).sum()), "max_ae": float(np.abs(e).max()), "n_atoms": int(len(t))}
 def ms(a): return (st.mean(a), st.stdev(a)) if len(a) == 2 else (a[0], float("nan"))
 def f6(x): return f"{x:.6f}"
-# ---------- QM9 テスト ----------
+# ---------- QM9 test ----------
 rows = []
 for nuc in ("13C", "1H"):
     Q = json.load(open(f"{H}/qm9nmr/rmax/results_qm9stats_{nuc}.json")); R = NR[nuc]["fold4"]
@@ -35,7 +35,7 @@ for nuc in ("13C", "1H"):
             a = [x[k] for x in d]; mu, sd = ms(a); r += [f6(a[0]), f6(a[1]) if len(a) > 1 else "", f6(mu), f6(sd) if len(a) > 1 else ""]
         rows.append(r)
 wcsv("nmrnet_qm9_test.csv", ["nucleus", "model", "n_seeds", "n_atoms"] + [f"{k}_{s}" for k in ("mae", "rmse", "r2", "max_ae") for s in ("s42", "s43", "mean", "sd")], rows)
-# ---------- 外部 5 集合 ----------
+# ---------- 5 external sets ----------
 rows = []
 for nuc in ("13C", "1H"):
     E = MOL["external"][nuc]
@@ -51,11 +51,11 @@ for nuc in ("13C", "1H"):
                           ("EGNN-eSEN", lambda s: np.concatenate([E[k]["pred"][f"esen_{s}_rmax"] for k in keys]))):
             a = [stats(get(s), t)["mae"] for s in SEEDS if get(s) is not None]
             line += [f6(a[0]) if a else "", f6(a[1]) if len(a) > 1 else "", f6(st.mean(a)) if a else "", f6(st.stdev(a)) if len(a) > 1 else ""]
-        r2 = [stats(np.concatenate([R[k]["pred"][s] for k in keys]), t)["r2"] for s in SEEDS if all(s in R[k]["pred"] for k in keys)]   # 2026-11-23：NMRNet の R²（集合ごとに原子をまとめて計算、平均は 2 本の R² の平均）
+        r2 = [stats(np.concatenate([R[k]["pred"][s] for k in keys]), t)["r2"] for s in SEEDS if all(s in R[k]["pred"] for k in keys)]   # 2026-11-23: NMRNet R² (computed over pooled atoms per set; mean is the mean of the 2 seeds' R²)
         line += [f6(r2[0]) if r2 else "", f6(r2[1]) if len(r2) > 1 else "", f6(st.mean(r2)) if r2 else ""]
         rows.append(line)
 wcsv("nmrnet_external.csv", ["nucleus", "set", "n_mol", "n_atoms"] + [f"{m}_mae_{s}" for m in ("NMRNet", "EGNN", "EGNN-eSEN") for s in ("s42", "s43", "mean", "sd")] + ["NMRNet_r2_s42", "NMRNet_r2_s43", "NMRNet_r2_mean"], rows)
-# ---------- 17 分子 ----------
+# ---------- 17 molecules ----------
 rows = []; cnt = {}
 for nuc in ("13C", "1H"):
     z = np.load(f"{W}/sets/{nuc}_large17.npz"); o = z["offsets"]; X = z["coords"]; names = [str(x) for x in z["names"]]

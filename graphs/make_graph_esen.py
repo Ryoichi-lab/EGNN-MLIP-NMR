@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-eSEN(OMol25) の L=0 スカラー特徴量 128次元をノード記述子に使ったグラフを作る。
+Build graphs using eSEN (OMol25) L=0 scalar features (128 dims) as node descriptors.
 
-make_graph_13C.py / make_graph_1H.py と設計を完全に揃え、
-**PFP記述子 256次元を eSEN 128次元に差し替えただけ**の対照系を作るのが目的。
+The design matches make_graph_13C.py / make_graph_1H.py exactly;
+The goal is a control that **only swaps the 256-dim PFP descriptor for the 128-dim eSEN one**.
 
-  ノード特徴: eSEN(128) + one-hot元素(5) + 幾何(4) = 137次元
-  エッジ特徴: [距離, cos類似度, L2距離, 距離×cos] = 4次元（記述子から作る点も同じ）
-  分割      : 同じ KFold(n_splits=5, shuffle=True, random_state=42)
+  Node features: eSEN(128) + one-hot element (5) + geometric (4) = 137 dims
+  Edge features: [distance, cosine similarity, L2 distance, distance×cos] = 4 dims (also built from the descriptor)
+  Split     : same KFold(n_splits=5, shuffle=True, random_state=42)
 
-eSEN 記述子は mol_XXXXXX.xyz 系の分子IDで保存されているため、
-esen_mol_mapping.npz（build_esen_mapping.py の出力）で dsgdb9 系に対応づける。
+Since eSEN descriptors are stored under mol_XXXXXX.xyz molecule IDs,
+they are mapped to dsgdb9 IDs via esen_mol_mapping.npz (output of build_esen_mapping.py).
 
-2026-11-15 追加（v2）: --mapping esen_mol_mapping_v2.npz（丸めで落ちた 2,103 分子を対応づけ直した表）と
---folds-from <核種>_baseline（その変種のグラフの fold ごとの分子 ID をそのまま使い、ほかの変種と分割を完全にそろえる）、--out <出力名>。
+Added 2026-11-15 (v2): --mapping esen_mol_mapping_v2.npz (table re-matching the 2,103 molecules lost to rounding) and
+--folds-from <nucleus>_baseline (reuses that variant's per-fold molecule IDs so the split matches the other variants exactly), --out <output name>.
     python3 make_graph_esen.py --nucleus 13C --mapping esen_mol_mapping_v2.npz --folds-from 13C_baseline --out 13C_esen_v2
 
-使用例:
+Usage:
     python3 make_graph_esen.py --nucleus 13C
     python3 make_graph_esen.py --nucleus 1H
 """
@@ -51,7 +51,7 @@ NUC = {
 
 
 def parse_nmr_file(filepath, target_element, solvent_col):
-    print(f"[1/5] NMRデータをパース: {filepath}", flush=True)
+    print(f"[1/5] Parsing NMR data: {filepath}", flush=True)
     mol_data = {}
     with open(filepath) as f:
         lines = f.readlines()
@@ -74,7 +74,7 @@ def parse_nmr_file(filepath, target_element, solvent_col):
             i += 2 + n_atoms
         else:
             i += 1
-    print(f"  {target_element} を含む分子: {len(mol_data):,}", flush=True)
+    print(f"  molecules containing {target_element}: {len(mol_data):,}", flush=True)
     return mol_data
 
 
@@ -135,28 +135,28 @@ def main():
 
     nmr = parse_nmr_file(NMR_FILE, cfg["element"], SOLVENT_COL)
 
-    print(f"[2/5] 対応表を読み込み: {mapping}", flush=True)
+    print(f"[2/5] Loading mapping: {mapping}", flush=True)
     m = np.load(mapping, allow_pickle=True)
     tag_of = dict(zip(m["dsgdb9"].tolist(), m["tag"].tolist()))
     perm_of = dict(zip(m["dsgdb9"].tolist(), list(m["perm"])))
-    print(f"  対応済み分子: {len(tag_of):,}", flush=True)
+    print(f"  Mapped molecules: {len(tag_of):,}", flush=True)
 
     keys = sorted(set(nmr) & set(tag_of))
-    print(f"[3/5] NMR ∩ eSEN 共通分子: {len(keys):,}", flush=True)
+    print(f"[3/5] NMR ∩ eSEN common molecules: {len(keys):,}", flush=True)
 
     all_keys = np.array(keys)
-    if args.folds_from:   # ほかの変種のグラフの fold 分けをそのまま使う
+    if args.folds_from:   # reuse the fold assignment of another variant's graphs
         ks = set(keys); fold_keys = {}
         for fi in range(N_FOLDS):
             ids = [g.mol_id for g in torch.load(os.path.join(BASE_DIR, "EGNN_PFP/graphs", args.folds_from, f"fold_{fi}_graphs.pt"), weights_only=False)]
             fold_keys[fi] = [k for k in ids if k in ks]
-            print(f"  fold {fi}: {args.folds_from} の {len(ids):,} 分子のうち eSEN あり {len(fold_keys[fi]):,}", flush=True)
+            print(f"  fold {fi}: {len(fold_keys[fi]):,} of {len(ids):,} molecules in {args.folds_from} have eSEN", flush=True)
     else:
         kf = KFold(n_splits=N_FOLDS, shuffle=True, random_state=RANDOM_SEED)
         fold_keys = {k: all_keys[idx].tolist()
                      for k, (_, idx) in enumerate(kf.split(all_keys))}
 
-    print("[4/5] グラフ生成", flush=True)
+    print("[4/5] Building graphs", flush=True)
     fold_graphs, n_fail = {}, 0
     for fi in range(N_FOLDS):
         graphs = []
@@ -175,7 +175,7 @@ def main():
             if l0.shape[0] != len(atoms) or perm.max() >= l0.shape[0]:
                 n_fail += 1
                 continue
-            desc = l0[perm].astype(np.float32)      # qm9nmr の原子順に並べ替え
+            desc = l0[perm].astype(np.float32)      # reorder to qm9nmr atom order
 
             tgt = [i for i, a in enumerate(atoms) if a == cfg["element"]]
             if not tgt or len(tgt) != len(nmr[key]):
@@ -201,14 +201,14 @@ def main():
             graphs.append(g)
         fold_graphs[fi] = graphs
         torch.save(graphs, os.path.join(out_dir, f"fold_{fi}_graphs.pt"))
-        print(f"  Fold {fi}: {len(graphs):,} グラフ 保存", flush=True)
+        print(f"  Fold {fi}: saved {len(graphs):,} graphs", flush=True)
 
-    print(f"[5/5] 統計 (失敗 {n_fail:,})", flush=True)
+    print(f"[5/5] Statistics (failed {n_fail:,})", flush=True)
     allg = [g for v in fold_graphs.values() for g in v]
     sh = np.concatenate([g.y[getattr(g, cfg["mask"])].numpy() for g in allg])
     stats = {
         "target": f"{args.nucleus}_NMR_shielding",
-        "descriptor": "eSEN(OMol25) esen_l0 128次元",
+        "descriptor": "eSEN(OMol25) esen_l0 128-dim",
         "element": cfg["element"],
         "graph_type": "fully_connected",
         "node_feature_dim": int(allg[0].x.shape[1]),
@@ -226,8 +226,8 @@ def main():
     }
     with open(os.path.join(out_dir, "dataset_stats.json"), "w") as f:
         json.dump(stats, f, indent=2, ensure_ascii=False)
-    print(f"完了 -> {out_dir}  ノード次元 {stats['node_feature_dim']}  "
-          f"対象原子 {stats['total_target_atoms']:,}", flush=True)
+    print(f"Done -> {out_dir}  node dim {stats['node_feature_dim']}  "
+          f"target atoms {stats['total_target_atoms']:,}", flush=True)
 
 
 if __name__ == "__main__":

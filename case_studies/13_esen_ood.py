@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""OOD ケーススタディを **eSEN(OMol25) 記述子** でも測る。
+"""Evaluate the OOD case studies with **eSEN(OMol25) descriptors** as well.
 
-eSEN は共通テスト集合で最良だった記述子（¹³C 0.4408 / ¹H 0.03605）。
-外挿でも同じ序列になるのかを確かめて、記述子比較を OOD 側でも閉じる。
+eSEN was the best descriptor on the common test set (¹³C 0.4408 / ¹H 0.03605).
+Check whether the same ranking holds under extrapolation, completing the descriptor comparison on the OOD side.
 
-11_maceoff_ood.py と同じ手口で、既存の PFP グラフの記述子部分だけを
-eSEN の L=0 スカラー 128 次元に差し替える:
-  x         = [eSEN(128), one-hot(5), 幾何(4)]  = 137 次元
-  edge_attr = [距離, cos類似度, L2距離, 距離×cos]
-y・マスク・原子順序・エッジ順序は元グラフのままなので、分子単位で突き合わせられる。
+As in 11_maceoff_ood.py, only the descriptor part of the existing PFP graphs
+is replaced with the 128-dim eSEN L=0 scalars:
+  x         = [eSEN(128), one-hot(5), geometry(4)]  = 137 dims
+  edge_attr = [distance, cos similarity, L2 distance, distance×cos]
+y, masks, atom order and edge order are unchanged from the original graphs, so results can be matched per molecule.
 
-⚠️ eSEN 版の QM9 fold 割り当ては PFP 版とずれている（対象分子数が違うため）。
-in-distribution の比較には `eval_common_test.py` が要るが、
-**OOD 分子はどの分割にも入っていないのでここでは問題にならない。**
+Warning: the eSEN QM9 fold assignment differs from the PFP one (different number of molecules).
+In-distribution comparisons need `eval_common_test.py`, but
+**OOD molecules are in no split, so this does not matter here.**
 
     python 13_esen_ood.py [--device cpu] [--chignolin]
 """
@@ -65,13 +65,13 @@ def esen_extractor(device):
             atoms_obj.get_potential_energy()
         finally:
             h.remove()
-        return box["x"][:, 0, :].numpy().astype(np.float32)   # L=0 スカラー
+        return box["x"][:, 0, :].numpy().astype(np.float32)   # L=0 scalars
     return run
 
 
 def build_descriptors(device):
     if os.path.exists(DESC_NPZ):
-        print(f"既存の記述子を使う: {DESC_NPZ}")
+        print(f"Using existing descriptors: {DESC_NPZ}")
         return dict(np.load(DESC_NPZ, allow_pickle=True))
     from ase.io import read
     run = esen_extractor(device)
@@ -82,9 +82,9 @@ def build_descriptors(device):
             if i % 50 == 0:
                 print(f"    {cat} {i}/{len(files)}", flush=True)
             out[f"{cat}/{f}"] = run(read(os.path.join(XYZ, cat, f)))
-        print(f"  {cat}: {len(files)} 分子", flush=True)
+        print(f"  {cat}: {len(files)} molecules", flush=True)
     np.savez_compressed(DESC_NPZ, **out)
-    print(f"保存: {DESC_NPZ}")
+    print(f"Saved: {DESC_NPZ}")
     return out
 
 
@@ -112,8 +112,8 @@ def main():
     desc_all = build_descriptors(args.device)
 
     res = {"generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-           "note": "eSEN(OMol25) L=0 スカラー 128次元での OOD 評価。"
-                   "グラフは PFP 版から記述子部分だけ差し替え。"}
+           "note": "eSEN(OMol25) OOD evaluation with 128-dim L=0 scalars. "
+                   "Graphs are the PFP ones with only the descriptor part replaced."}
     for nucleus, (mask_attr, thr) in NUC_CFG.items():
         model = ood.load_model(
             os.path.join(BASE, "EGNN_PFP", f"training_{nucleus}_esen_holdout/best_model.pth"),
@@ -137,11 +137,11 @@ def main():
             res[nucleus][cat] = rows
             w = np.array([r["n_atoms"] for r in rows], dtype=float)
             agg = float(np.average([r["mae_esen"] for r in rows], weights=w)) if len(rows) else float("nan")
-            print(f"{nucleus} {cat:14s} {len(rows):4d} 分子  原子数重み付き MAE = {agg:.4f}", flush=True)
+            print(f"{nucleus} {cat:14s} {len(rows):4d} molecules  atom-weighted MAE = {agg:.4f}", flush=True)
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w"), indent=2, ensure_ascii=False)
-    print(f"\n出力: {OUT}")
+    print(f"\nOutput: {OUT}")
 
 
 if __name__ == "__main__":

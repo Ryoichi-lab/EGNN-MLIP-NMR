@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Case Study 外挿データ用グラフ作成スクリプト
-- 5カテゴリ: 12drugs, 40drugs, GDB, PAH, pyrimidinone
-- ノード特徴: PFP記述子(256) + one-hot元素(5) + 距離特徴(4) = 265次元
-- エッジ: 完全グラフ（カットオフなし）
-- エッジ特徴: [距離, cos類似度, L2距離, 距離×cos類似度] = 4次元
-- c_mask (¹³C) と h_mask (¹H) を両方付与
-- 出力: graphs/case_studies/{category}_graphs.pt (PyG Data のリスト)
+Graph construction script for Case Study extrapolation data
+- 5 categories: 12drugs, 40drugs, GDB, PAH, pyrimidinone
+- Node features: PFP descriptor (256) + one-hot element (5) + distance features (4) = 265 dims
+- Edges: complete graph (no cutoff)
+- Edge features: [distance, cosine similarity, L2 distance, distance×cosine similarity] = 4 dims
+- Attach both c_mask (¹³C) and h_mask (¹H)
+- Output: graphs/case_studies/{category}_graphs.pt (list of PyG Data)
 """
 
 import os
@@ -17,7 +17,7 @@ from torch_geometric.data import Data
 from tqdm import tqdm
 
 # =============================================
-# パス設定
+# Paths
 # =============================================
 
 BASE_DIR   = os.path.expanduser("~/qm9nmr")
@@ -38,26 +38,26 @@ ELEM_TO_IDX = {'H': 0, 'C': 1, 'N': 2, 'O': 3, 'F': 4}
 N_ELEM      = 5
 
 print("=" * 60)
-print("Case Study グラフ作成（PFP版）")
-print(f"  ノード特徴次元: 265 (PFP256 + one-hot5 + dist4)")
-print(f"  エッジ特徴次元: 4")
-print(f"  カテゴリ: {list(CATEGORIES.keys())}")
+print("Case Study graph construction (PFP version)")
+print(f"  Node feature dim: 265 (PFP256 + one-hot5 + dist4)")
+print(f"  Edge feature dim: 4")
+print(f"  Categories: {list(CATEGORIES.keys())}")
 print("=" * 60)
 
 
 # =============================================
-# NMR ファイルパース
+# Parse NMR file
 # =============================================
 
 def parse_nmr_file(path):
     """
-    SI_*_DFT_NMR.txt をパース。
-    フォーマット:
+    Parse SI_*_DFT_NMR.txt.
+    Format:
         n_atoms
         mol_name
         ELEM  shielding
         ...
-    返り値: {mol_name: {'atoms': [...], 'shielding': [...]}}
+    Returns: {mol_name: {'atoms': [...], 'shielding': [...]}}
     """
     data = {}
     with open(path) as f:
@@ -83,11 +83,11 @@ def parse_nmr_file(path):
 
 
 # =============================================
-# XYZ パース
+# Parse XYZ
 # =============================================
 
 def parse_xyz(path):
-    """xyz ファイルを読んで (atoms, positions) を返す"""
+    """Read an xyz file and return (atoms, positions)"""
     with open(path) as f:
         lines = f.readlines()
     n = int(lines[0].strip())
@@ -100,13 +100,13 @@ def parse_xyz(path):
 
 
 # =============================================
-# ノード特徴量構築
+# Build node features
 # =============================================
 
 def build_node_features(positions, atoms, pfp_desc):
     """
-    PFP(256) + one-hot元素(5) + dist(4) = 265次元
-    dist(4): [重心距離, 最近接距離, 平均距離, 配位数(3Å以内)]
+    PFP(256) + one-hot element (5) + dist(4) = 265 dims
+    dist(4): [distance to centroid, nearest-neighbor distance, mean distance, coordination number (within 3 Å)]
     """
     center = positions.mean(axis=0)
     feats  = []
@@ -128,12 +128,12 @@ def build_node_features(positions, atoms, pfp_desc):
 
 
 # =============================================
-# エッジ特徴量構築（完全グラフ）
+# Build edge features (complete graph)
 # =============================================
 
 def build_edges_fully_connected(positions, pfp_desc):
     """
-    エッジ特徴: [距離, cos類似度(PFP), L2距離(PFP), 距離×cos類似度] = 4次元
+    Edge features: [distance, cosine similarity (PFP), L2 distance (PFP), distance×cosine similarity] = 4 dims
     """
     edge_index, edge_feats = [], []
     n = len(positions)
@@ -152,13 +152,13 @@ def build_edges_fully_connected(positions, pfp_desc):
 
 
 # =============================================
-# 1分子グラフ作成
+# Build a single-molecule graph
 # =============================================
 
 def build_graph(mol_name, category, pfp_data, nmr_data):
     """
-    1分子のグラフを PyG Data として作成。
-    c_mask (C原子), h_mask (H原子) を両方付与。
+    Build a single-molecule graph as a PyG Data object.
+    Attach both c_mask (C atoms) and h_mask (H atoms).
     """
     xyz_key  = mol_name + '.xyz'
     xyz_path = os.path.join(XYZ_DIR, category, xyz_key)
@@ -179,7 +179,7 @@ def build_graph(mol_name, category, pfp_data, nmr_data):
     if len(atoms) != len(nmr_info['atoms']):
         return None, f"atom count mismatch: xyz={len(atoms)}, nmr={len(nmr_info['atoms'])}"
 
-    # 未知元素チェック
+    # Check for unknown elements
     unknown = [a for a in atoms if a not in ELEM_TO_IDX]
     if unknown:
         return None, f"unknown elements: {set(unknown)}"
@@ -211,31 +211,31 @@ def build_graph(mol_name, category, pfp_data, nmr_data):
 
 
 # =============================================
-# メイン処理
+# Main
 # =============================================
 
 stats = {}
 
 for cat, nmr_fname in CATEGORIES.items():
-    print(f"\n[{cat}] 処理中...")
+    print(f"\n[{cat}] Processing...")
 
-    # --- PFP 記述子 ---
+    # --- PFP descriptors ---
     npz_path = os.path.join(CASE_DIR, f"{cat}_NMR_PFP_descriptor.npz")
     if not os.path.exists(npz_path):
         print(f"  ERROR: npz not found: {npz_path}")
         continue
     pfp_data = np.load(npz_path, allow_pickle=True)
-    print(f"  PFP: {len(pfp_data.files)} 分子  shape例: {pfp_data[pfp_data.files[0]].shape}")
+    print(f"  PFP: {len(pfp_data.files)} molecules  example shape: {pfp_data[pfp_data.files[0]].shape}")
 
-    # --- NMR 正解値 ---
+    # --- NMR ground truth ---
     nmr_path = os.path.join(CASE_DIR, cat, nmr_fname)
     if not os.path.exists(nmr_path):
         print(f"  ERROR: NMR file not found: {nmr_path}")
         continue
     nmr_data = parse_nmr_file(nmr_path)
-    print(f"  NMR: {len(nmr_data)} 分子")
+    print(f"  NMR: {len(nmr_data)} molecules")
 
-    # --- グラフ作成 ---
+    # --- Build graphs ---
     graphs     = []
     skip_count = 0
     skip_reasons = {}
@@ -250,7 +250,7 @@ for cat, nmr_fname in CATEGORIES.items():
             continue
         graphs.append(g)
 
-    # --- 保存 ---
+    # --- Save ---
     out_path = os.path.join(OUTPUT_DIR, f"{cat}_graphs.pt")
     torch.save(graphs, out_path)
 
@@ -264,28 +264,28 @@ for cat, nmr_fname in CATEGORIES.items():
         'n_H_atoms': n_h_atoms,
     }
 
-    print(f"  保存: {out_path}")
-    print(f"  成功: {len(graphs)} 分子  スキップ: {skip_count}")
-    print(f"  C原子数: {n_c_atoms}  H原子数: {n_h_atoms}")
+    print(f"  Saved: {out_path}")
+    print(f"  Succeeded: {len(graphs)} molecules  Skipped: {skip_count}")
+    print(f"  C atoms: {n_c_atoms}  H atoms: {n_h_atoms}")
     if skip_reasons:
         for r, cnt in skip_reasons.items():
             print(f"    skip ({r}): {cnt}")
     if graphs:
         g0 = graphs[0]
-        print(f"  サンプル [{g0.mol_name}]: {g0.n_atoms} atoms, "
+        print(f"  Sample [{g0.mol_name}]: {g0.n_atoms} atoms, "
               f"x={g0.x.shape}, edge_index={g0.edge_index.shape}, "
               f"edge_attr={g0.edge_attr.shape}")
 
 # =============================================
-# サマリー
+# Summary
 # =============================================
 
 print("\n" + "=" * 60)
-print("  サマリー")
+print("  Summary")
 print("=" * 60)
 print(f"{'Category':15s}  {'Mols':>5s}  {'C atoms':>8s}  {'H atoms':>8s}")
 print("-" * 45)
 for cat, s in stats.items():
     print(f"{cat:15s}  {s['n_mols']:5d}  {s['n_C_atoms']:8d}  {s['n_H_atoms']:8d}")
-print(f"\n出力先: {OUTPUT_DIR}")
+print(f"\nOutput: {OUTPUT_DIR}")
 print("=" * 60)

@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""OOD ケーススタディを **分子単位** で評価する。
+"""Evaluate the OOD case studies **per molecule**.
 
-既存の 2_/3_ スクリプトはカテゴリごとの集計値しか出さないので、
-「QM9 からの化学的距離 vs 改善率」を分子1点1点で描けない。
-このスクリプトは同じモデル・同じ前処理のまま batch_size=1 で回して
-分子ごとの MAE を JSON に落とす（Fig.2 の素材）。
+The existing 2_/3_ scripts only output per-category aggregates, so
+"chemical distance from QM9 vs improvement" cannot be plotted per molecule.
+This script runs the same models and preprocessing with batch_size=1
+and writes per-molecule MAE to JSON (material for Fig. 2).
 
-PFP グラフのノード特徴は x = [PFP(256), one-hot(5), 幾何(4)]、
-エッジ特徴は [距離, cos類似度, L2距離, 距離×cos] なので、4 variant すべての
-入力をこの1つのグラフから切り出せる（make_graph_*.py の並び順と一致）:
+PFP graph node features are x = [PFP(256), one-hot(5), geometry(4)],
+edge features are [distance, cos similarity, L2 distance, distance×cos], so inputs for all 4 variants
+can be sliced from this one graph (matching the order in make_graph_*.py):
 
-  baseline     x[:, 256:265] (one-hot+幾何)   edge[:, :1]
-  baseline_v2  x[:, 256:261] (one-hot のみ)   edge[:, :1]
+  baseline     x[:, 256:265] (one-hot+geom)   edge[:, :1]
+  baseline_v2  x[:, 256:261] (one-hot only)   edge[:, :1]
   pfp_nogeo    x[:, :261]    (PFP+one-hot)    edge[:, :1]
-  pfp          x             (全部)           edge (4次元)
+  pfp          x             (all)            edge (4 dims)
 
-この 2×2（幾何特徴の有無 × PFP の有無）で、OOD での差が
-「幾何特徴が外挿で壊れるせい」なのか「PFP 記述子が効くせい」なのかを分けられる。
-カテゴリ集計値が既存の ood_*_holdout.json と一致するかを最後に検証するので、
-切り出しが正しいかどうかは実行するだけで確かめられる。
+This 2x2 (geometry features yes/no x PFP yes/no) separates whether OOD differences come from
+"geometry features breaking under extrapolation" or "PFP descriptors helping".
+Category aggregates are checked against the existing ood_*_holdout.json at the end,
+so simply running it verifies the slicing.
 
     python 6_per_molecule_ood.py            # -> ../results/per_molecule_ood.json
 """
@@ -40,13 +40,13 @@ REF = os.path.normpath(os.path.join(HERE, "..", "results"))
 
 CATEGORIES = ["pyrimidinone", "40drugs", "GDB", "12drugs", "PAH"]
 
-# ホールドアウト(60/20/20)の train fold のみで学習したモデル。
-# 棒と in-distribution 基準線をモデル込みで揃えるため、単一分割版は使わない。
+# Models trained only on the train fold of the holdout (60/20/20).
+# Single-split models are not used, so bars and the in-distribution reference line share the same models.
 VARIANTS = ["baseline", "baseline_v2", "pfp_nogeo", "pfp"]
 MODELS = {(nuc, v): f"training_{nuc}_{v}_holdout/best_model.pth"
           for nuc in ("13C", "1H") for v in VARIANTS}
 NUC_CFG = {"13C": ("c_mask", -50.0), "1H": ("h_mask", 0.0)}
-# variant -> (in_node_nf, in_edge_nf, ノード特徴のスライス, エッジ特徴のスライス)
+# variant -> (in_node_nf, in_edge_nf, node feature slice, edge feature slice)
 VAR_CFG = {
     "baseline":    (9, 1, slice(256, 265), slice(0, 1)),
     "baseline_v2": (5, 1, slice(256, 261), slice(0, 1)),
@@ -55,7 +55,7 @@ VAR_CFG = {
 }
 
 
-# ===== EGNN（学習スクリプトと同一） =====================================
+# ===== EGNN (same as training script) =====================================
 def unsorted_segment_mean(data, segment_ids, num_segments):
     seg_exp = segment_ids.unsqueeze(-1).expand(-1, data.size(1))
     result = data.new_full((num_segments, data.size(1)), 0)
@@ -126,7 +126,7 @@ class EGNN_NMR(nn.Module):
         return self.nmr_head(self.node_dec(h) * node_mask).squeeze(-1)
 
 
-# ===== 評価 =============================================================
+# ===== Evaluation =======================================================
 def load_model(path, variant, device):
     in_node_nf, in_edge_nf, _, _ = VAR_CFG[variant]
     model = EGNN_NMR(in_node_nf=in_node_nf, in_edge_nf=in_edge_nf, hidden_nf=128,
@@ -139,7 +139,7 @@ def load_model(path, variant, device):
 
 @torch.no_grad()
 def predict_one(model, g, variant, device):
-    """1分子だけ流す。batch_size=1 なのでパディングも remap も要らない。"""
+    """Run a single molecule. With batch_size=1 no padding or remap is needed."""
     _, _, xs, es = VAR_CFG[variant]
     x, ea = g.x[:, xs], g.edge_attr[:, es]
     n = x.size(0)
@@ -173,7 +173,7 @@ def main():
                     continue
                 y = g.y[m].numpy()
                 rec = {"name": g.mol_name, "n_atoms": int(m.sum()),
-                       "n_heavy": int((g.x[:, 256 + 0] < 0.5).sum())}  # H の one-hot が 0 の原子
+                       "n_heavy": int((g.x[:, 256 + 0] < 0.5).sum())}  # atoms whose H one-hot is 0
                 for v, model in models.items():
                     p = predict_one(model, g, v, device)[m.numpy()]
                     rec[f"mae_{v}"] = float(np.mean(np.abs(p - y)))
@@ -188,14 +188,14 @@ def main():
 
     out["meta"] = {"timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                    "models": {f"{n}_{v}": p for (n, v), p in MODELS.items()},
-                   "note": "MAE は分子内のターゲット原子のみ。集計は原子数重み付き平均。"}
+                   "note": "MAE over target atoms in each molecule only. Aggregates are atom-weighted means."}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as fh:
         json.dump(out, fh, indent=1)
     print("wrote", OUT)
 
-    # --- 既存の集計値と一致するかを検証（baseline の特徴量切り出しの検算も兼ねる） ---
-    print("\n=== 既存 JSON との照合（原子数重み付き平均 vs 既報） ===")
+    # --- verify against existing aggregates (also checks the baseline feature slicing) ---
+    print("\n=== Check against existing JSON (atom-weighted mean vs reported) ===")
     for v, ref_name in (("baseline", "ood_baseline_holdout.json"), ("pfp", "ood_pfp_holdout.json")):
         ref = json.load(open(os.path.join(REF, ref_name)))
         for nucleus in ("13C", "1H"):

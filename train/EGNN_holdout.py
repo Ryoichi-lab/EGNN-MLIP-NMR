@@ -2,18 +2,18 @@
 # -*- coding: utf-8 -*-
 
 """
-QM9NMR NMR遮蔽定数予測 - 60/20/20 独立ホールドアウト評価
+QM9NMR NMR shielding constant prediction - 60/20/20 independent holdout evaluation
 
-dataset_stats.json に記載の設計通りの分割:
+Split as designed in dataset_stats.json:
     train = fold0 + fold1 + fold2   (60%)
-    val   = fold3                   (20%, 早期終了・モデル選択用)
-    test  = fold4                   (20%, 一度も学習に使わない)
+    val   = fold3                   (20%, for early stopping and model selection)
+    test  = fold4                   (20%, never used for training)
 
---train-atoms を指定すると、train プールから対象核の原子数が
-指定値に達するまで分子単位でサンプリングする（論文 Table 4 の
-100K 訓練サイズに合わせる用途）。
+With --train-atoms, molecules are sampled from the train pool until the number of target-nucleus atoms
+reaches the given value (paper Table 4,
+matching the 100K training size).
 
-使用例:
+Usage:
     python3 EGNN_holdout.py --nucleus 13C --variant pfp
     python3 EGNN_holdout.py --nucleus 13C --variant pfp --train-atoms 100000
 """
@@ -31,66 +31,66 @@ import torch.optim as optim
 from sklearn.metrics import r2_score
 try:                                   # PyG 2.x
     from torch_geometric.loader import DataLoader
-except ImportError:                    # PyG 1.x / 2.0 系
+except ImportError:                    # PyG 1.x / 2.0
     from torch_geometric.data import DataLoader
 from tqdm import tqdm
 
 BASE_DIR = os.path.expanduser("~/qm9nmr/EGNN_PFP")
 
-# 核種ごとの設定（既存 CV スクリプトと同一）
+# Per-nucleus settings (same as the existing CV script)
 NUCLEUS_CFG = {
     "13C": {"mask_attr": "c_mask", "outlier_thr": -50.0},
     "1H":  {"mask_attr": "h_mask", "outlier_thr": 0.0},
 }
 
-# モデル variant ごとの設定
+# Per-variant model settings
 VARIANT_CFG = {
     "pfp":         {"graph_suffix": "",             "in_node_nf": 265, "in_edge_nf": 4},
     "baseline":    {"graph_suffix": "_baseline",    "in_node_nf": 9,   "in_edge_nf": 1},
-    # baseline_v2 は元素one-hotのみ（幾何特徴なし）。in-distribution の 5-fold CV では
-    # ¹³C でこれが最良だったため、ホールドアウトでも比較対象に含める。
+    # baseline_v2 uses element one-hot only (no geometric features). In in-distribution 5-fold CV
+    # This was best for ¹³C, so it is included in the holdout comparison too.
     "baseline_v2": {"graph_suffix": "_baseline_v2", "in_node_nf": 5,   "in_edge_nf": 1},
-    # 完全グラフの影響を切り分ける版（2026-11-14、make_baseline_cut5_graphs.py）。cut5 はエッジだけ 5 Å 以内、local5 は幾何も局所の 2 つだけ。
+    # Versions isolating the effect of the complete graph (2026-11-14, make_baseline_cut5_graphs.py). cut5: edges within 5 Å only; local5: also only the 2 local geometric features.
     "baseline_cut5":   {"graph_suffix": "_baseline_cut5",   "in_node_nf": 9, "in_edge_nf": 1},
     "baseline_local5": {"graph_suffix": "_baseline_local5", "in_node_nf": 7, "in_edge_nf": 1},
-    # PFP記述子はそのままで幾何特徴だけ落とした系統（PFP 256 + one-hot 5 = 261次元）
+    # Variants keeping PFP descriptors but dropping geometric features (PFP 256 + one-hot 5 = 261 dims)
     "pfp_nogeo":   {"graph_suffix": "_pfp_nogeo",   "in_node_nf": 261, "in_edge_nf": 1},
-    # 記述子を eSEN(OMol25) の L=0 スカラー 128次元に差し替えた系統。
-    # PFP版と同じ設計（記述子 + one-hot 5 + 幾何 4、エッジ特徴も記述子から作る）。
+    # Variants with the descriptor swapped for eSEN (OMol25) L=0 scalars, 128 dims.
+    # Same design as the PFP version (descriptor + one-hot 5 + geometric 4; edge features also built from the descriptor).
     "esen":        {"graph_suffix": "_esen",        "in_node_nf": 137, "in_edge_nf": 4},
-    # 記述子を MACE-OFF23-small の不変量 192次元に差し替えた系統（+ one-hot 5 + 幾何 4）。
+    # Variants with the descriptor swapped for MACE-OFF23-small invariants, 192 dims (+ one-hot 5 + geometric 4).
     "maceoff":     {"graph_suffix": "_maceoff",     "in_node_nf": 201, "in_edge_nf": 4},
     "uma12":       {"graph_suffix": "_uma12",       "in_node_nf": 137, "in_edge_nf": 4},
-    # eSEN の分割をほかの変種とそろえた版（2026-11-15）。対応表 v2（丸めで落ちた 2,103 分子を戻した）と、baseline のグラフの fold 分けを使う（make_graph_esen.py --folds-from）。
+    # eSEN version with split aligned to the other variants (2026-11-15). Uses mapping v2 (restores the 2,103 molecules lost to rounding) and the fold assignment of the baseline graphs (make_graph_esen.py --folds-from).
     "esen_v2":       {"graph_suffix": "_esen_v2", "in_node_nf": 137, "in_edge_nf": 4},
     "esen_nogeo_v2": {"graph_suffix": "_esen_v2", "in_node_nf": 133, "in_edge_nf": 1, "node_keep": 133, "edge_keep": 1},
-    # 2026-11-21 追加：g_i のうち分子の大きさに依存する ①重心からの距離 と ③ほかの全原子までの平均距離 を除き、②最近接距離 と ④3 Å 以内の原子数 だけを残す。
-    # node_idx はノード特徴から残す列（g_i は記述子 + one-hot 5 列のあとの 4 列で、①②③④ の順）。エッジ特徴は元の版と同じ。
+    # Added 2026-11-21: from g_i, drop the molecule-size-dependent (1) distance to centroid and (3) mean distance to all other atoms; keep only (2) nearest-neighbor distance and (4) number of atoms within 3 Å.
+    # node_idx: columns kept from node features (g_i is the 4 columns after descriptor + one-hot 5, in order (1)(2)(3)(4)). Edge features are the same as the original version.
     "baseline_geo24": {"graph_suffix": "_baseline", "in_node_nf": 7, "in_edge_nf": 1, "node_idx": [0, 1, 2, 3, 4, 6, 8]},
     "esen_v2_geo24":  {"graph_suffix": "_esen_v2", "in_node_nf": 135, "in_edge_nf": 4, "node_idx": list(range(133)) + [134, 136]},
-    "uma12_nogeo":   {"graph_suffix": "_uma12",   "in_node_nf": 133, "in_edge_nf": 1, "node_keep": 133, "edge_keep": 1},   # 2026-11-15 追加（g_i なしを全 MLIP でそろえるため）   # UMA uma-s-1p2p1 omol l=0 128 次元（make_graph_uma12.py、2026-11-10）
-    # Ivković et al. (2024) と同じ実験 ¹³C データ（nmrshiftdb2、MMFF 構造）。元素 one-hot は 8 種（H C N O F P S Cl）。
-    # グラフは ~/qm9nmr/exp_ivkovic/build_graphs.py で作る（fold 0〜2 訓練、3 検証、4 が同論文のテスト集合）。
+    "uma12_nogeo":   {"graph_suffix": "_uma12",   "in_node_nf": 133, "in_edge_nf": 1, "node_keep": 133, "edge_keep": 1},   # added 2026-11-15 (to have a no-g_i variant for every MLIP)   # UMA uma-s-1p2p1 omol l=0, 128 dims (make_graph_uma12.py, 2026-11-10)
+    # Same experimental ¹³C data as Ivković et al. (2024) (nmrshiftdb2, MMFF structures). Element one-hot covers 8 elements (H C N O F P S Cl).
+    # Graphs are built by ~/qm9nmr/exp_ivkovic/build_graphs.py (folds 0-2 train, 3 validation, 4 is that paper's test set).
     "exp_baseline": {"graph_suffix": "_exp_baseline", "in_node_nf": 12,  "in_edge_nf": 1},
     "exp_esen":     {"graph_suffix": "_exp_esen",     "in_node_nf": 140, "in_edge_nf": 4},
     "exp_pfpv8":    {"graph_suffix": "_exp_pfpv8",    "in_node_nf": 268, "in_edge_nf": 4},   # exp_ivkovic/build_pfp_graphs.py
-    "exp_maceoff":  {"graph_suffix": "_exp_maceoff",  "in_node_nf": 204, "in_edge_nf": 4},   # 同上（MACE-OFF23-small 192 次元）
-    "exp_uma12":    {"graph_suffix": "_exp_uma12",    "in_node_nf": 140, "in_edge_nf": 4},   # UMA uma-s-1p2p1 128 次元（build_pfp_graphs.py <npz> uma12、2026-11-10）
-    # 外挿で分子の大きさに依存する入力の影響を調べる版（2026-10-31）
-    "exp_esen_nogeo": {"graph_suffix": "_exp_esen", "in_node_nf": 136, "in_edge_nf": 1, "node_keep": 136, "edge_keep": 1},   # 幾何特徴なし、エッジは距離だけ
-    "exp_esen_cut5":  {"graph_suffix": "_exp_esen_cut5", "in_node_nf": 138, "in_edge_nf": 4},   # 5 Å カットオフ、局所の幾何 2 つ（exp_large/make_cut_graphs.py）
-    # eSEN / MACE-OFF から幾何特徴とエッジの記述子特徴を落とした系統（pfp_nogeo と同じ切り出し）。
-    # 専用グラフは作らず、既存グラフを読み込み時に x[:, :node_keep]、edge_attr[:, :edge_keep] に切る。
+    "exp_maceoff":  {"graph_suffix": "_exp_maceoff",  "in_node_nf": 204, "in_edge_nf": 4},   # same as above (MACE-OFF23-small, 192 dims)
+    "exp_uma12":    {"graph_suffix": "_exp_uma12",    "in_node_nf": 140, "in_edge_nf": 4},   # UMA uma-s-1p2p1, 128 dims (build_pfp_graphs.py <npz> uma12, 2026-11-10)
+    # Version for studying the effect of molecule-size-dependent inputs on extrapolation (2026-10-31)
+    "exp_esen_nogeo": {"graph_suffix": "_exp_esen", "in_node_nf": 136, "in_edge_nf": 1, "node_keep": 136, "edge_keep": 1},   # no geometric features, edges use distance only
+    "exp_esen_cut5":  {"graph_suffix": "_exp_esen_cut5", "in_node_nf": 138, "in_edge_nf": 4},   # 5 Å cutoff, 2 local geometric features (exp_large/make_cut_graphs.py)
+    # eSEN / MACE-OFF variants without geometric features and descriptor-based edge features (same slicing as pfp_nogeo).
+    # No dedicated graphs; existing graphs are sliced to x[:, :node_keep], edge_attr[:, :edge_keep] on load.
     "esen_nogeo":    {"graph_suffix": "_esen",    "in_node_nf": 133, "in_edge_nf": 1,
                       "node_keep": 133, "edge_keep": 1},
     "maceoff_nogeo": {"graph_suffix": "_maceoff", "in_node_nf": 197, "in_edge_nf": 1,
                       "node_keep": 197, "edge_keep": 1},
-    # PFP v8 (wB97XD モード) の記述子で作り直した系統（2026-10-09）。旧 PFP（pfp / pfp_nogeo）とはバージョンが異なる。
+    # Variants rebuilt with PFP v8 (wB97XD mode) descriptors (2026-10-09). Different version from the old PFP (pfp / pfp_nogeo).
     "pfpv8":         {"graph_suffix": "_pfpv8",   "in_node_nf": 265, "in_edge_nf": 4},
     "pfpv8_nogeo":   {"graph_suffix": "_pfpv8",   "in_node_nf": 261, "in_edge_nf": 1,
                       "node_keep": 261, "edge_keep": 1},
-    # MLIP ではない局所記述子の対照（2026-10-11、~/qm9nmr/local_desc/compute_local_desc.py）。
-    # SOAP は 840 次元を標準化 → PCA 256 次元、ACSF は 165 次元を標準化（どちらも訓練 fold の原子で当てはめ）。
+    # Controls with non-MLIP local descriptors (2026-10-11, ~/qm9nmr/local_desc/compute_local_desc.py).
+    # SOAP: 840 dims standardized → PCA 256 dims; ACSF: 165 dims standardized (both fitted on training-fold atoms).
     "soap":        {"graph_suffix": "_soap", "in_node_nf": 265, "in_edge_nf": 4},
     "soap_nogeo":  {"graph_suffix": "_soap", "in_node_nf": 261, "in_edge_nf": 1,
                     "node_keep": 261, "edge_keep": 1},
@@ -99,8 +99,8 @@ VARIANT_CFG = {
                     "node_keep": 170, "edge_keep": 1},
 }
 
-# 溶媒別モデルと Δσ（溶媒シフト）モデル。特徴量設計は pfp と同一で、
-# 参照するグラフディレクトリとターゲットだけが違う。
+# Per-solvent models and Δσ (solvent shift) models. Feature design is identical to pfp;
+# Only the graph directory and target differ.
 for _s in ["CCl4", "THF", "Acetone", "Methanol", "DMSO"]:
     VARIANT_CFG[_s.lower()] = {
         "graph_suffix": f"_{_s}", "in_node_nf": 265, "in_edge_nf": 4}
@@ -185,7 +185,7 @@ class E_GCL_mask(nn.Module):
 
 
 # =============================================
-# EGNN モデル
+# EGNN model
 # =============================================
 
 class EGNN_NMR(nn.Module):
@@ -236,7 +236,7 @@ class EGNN_NMR(nn.Module):
 
 
 # =============================================
-# バッチ前処理（対象核のマスクを引数で切替）
+# Batch preprocessing (target-nucleus mask selected by argument)
 # =============================================
 
 def prepare_batch(batch, device, mask_attr):
@@ -314,7 +314,7 @@ class CosineAnnealingScheduler:
 
 
 # =============================================
-# 訓練・評価
+# Training and evaluation
 # =============================================
 
 def train_epoch(model, loader, optimizer, device, mask_attr, loss_fn=nn.MSELoss()):
@@ -368,13 +368,13 @@ def evaluate(model, loader, device, mask_attr):
 
 
 # =============================================
-# データ準備
+# Data preparation
 # =============================================
 
 def load_split(graph_dir, fold_ids, mask_attr, outlier_thr, node_keep=None, edge_keep=None, node_idx=None):
-    """指定 fold を読み込み、外れ値分子を除去して返す。
+    """Load the given fold, remove outlier molecules, and return it.
 
-    node_keep / edge_keep を渡すと、ノード特徴・エッジ特徴の先頭だけを残す（*_nogeo 系統用）。
+    If node_keep / edge_keep are given, only the leading node/edge feature columns are kept (for *_nogeo variants).
     """
     graphs = []
     for fi in fold_ids:
@@ -384,7 +384,7 @@ def load_split(graph_dir, fold_ids, mask_attr, outlier_thr, node_keep=None, edge
     for g in graphs:
         if node_keep is not None:
             g.x = g.x[:, :node_keep].contiguous()
-        if node_idx is not None:   # 列を選んで残す（*_geo24 系統用、2026-11-21）
+        if node_idx is not None:   # keep selected columns (for *_geo24 variants, 2026-11-21)
             g.x = g.x[:, node_idx].contiguous()
         if edge_keep is not None:
             g.edge_attr = g.edge_attr[:, :edge_keep].contiguous()
@@ -401,7 +401,7 @@ def count_target_atoms(graphs, mask_attr):
 
 
 def subsample_by_atoms(graphs, mask_attr, target_atoms, seed=42):
-    """対象核の原子数が target_atoms に達するまで分子単位でサンプリング。"""
+    """Sample per molecule until the number of target-nucleus atoms reaches target_atoms."""
     rng = np.random.default_rng(seed)
     order = rng.permutation(len(graphs))
     picked, total = [], 0
@@ -418,7 +418,7 @@ def subsample_by_atoms(graphs, mask_attr, target_atoms, seed=42):
 
 
 # =============================================
-# メイン
+# Main
 # =============================================
 
 def main():
@@ -429,19 +429,19 @@ def main():
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--train-atoms", type=int, default=None,
-                    help="訓練に使う対象核の原子数（論文比較用。未指定なら全 fold0-2）")
+                    help="number of target-nucleus atoms used for training (for paper comparison; default: all of fold0-2)")
     ap.add_argument("--val-mols", type=int, default=None,
-                    help="検証集合をこの分子数に間引く（小さな訓練集合で毎epochの検証コストを抑える）")
+                    help="subsample the validation set to this many molecules (reduces per-epoch validation cost with small training sets)")
     ap.add_argument("--no-val", action="store_true",
-                    help="検証を取らず fold0-3 をすべて訓練に使い、最終エポックのモデルでテストする（Ivković et al. 2024 と同じ手順）")
+                    help="skip validation, train on all of fold0-3, and test with the final-epoch model (same procedure as Ivković et al. 2024)")
     ap.add_argument("--loss", choices=["mse", "l1"], default="mse",
-                    help="l1 は Ivković et al. 2024 と同じ L1 損失")
+                    help="l1 is the same L1 loss as Ivković et al. 2024")
     ap.add_argument("--adamw-wd", type=float, default=None,
-                    help="指定すると Adam(weight_decay=1e-8) の代わりに AdamW をこの weight decay で使う（Ivković らは 0.01）")
+                    help="if set, use AdamW with this weight decay instead of Adam(weight_decay=1e-8) (Ivković et al. use 0.01)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--outdir", default=None)
     ap.add_argument("--resume", action="store_true",
-                    help="last_model.pth（無ければ best_model.pth）から学習を再開する")
+                    help="resume training from last_model.pth (or best_model.pth if absent)")
     args = ap.parse_args()
 
     ncfg = NUCLEUS_CFG[args.nucleus]
@@ -463,30 +463,30 @@ def main():
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
     print("=" * 70)
-    print(f"  {args.nucleus} / {args.variant}  60-20-20 独立ホールドアウト")
+    print(f"  {args.nucleus} / {args.variant}  60-20-20 independent holdout")
     print(f"  train=fold0,1,2   val=fold3   test=fold4")
     print("=" * 70)
     print(f"  graph_dir : {graph_dir}")
     print(f"  outdir    : {outdir}")
     print(f"  device    : {device}", flush=True)
 
-    # --- データ ---
+    # --- Data ---
     keep = dict(node_keep=vcfg.get("node_keep"), edge_keep=vcfg.get("edge_keep"), node_idx=vcfg.get("node_idx"))
     train_graphs, r_tr = load_split(graph_dir, [0, 1, 2, 3] if args.no_val else [0, 1, 2], mask_attr, outlier_thr, **keep)
     val_graphs,   r_va = load_split(graph_dir, [3],       mask_attr, outlier_thr, **keep)
     test_graphs,  r_te = load_split(graph_dir, [4],       mask_attr, outlier_thr, **keep)
-    print(f"  外れ値除去  train={r_tr}  val={r_va}  test={r_te}", flush=True)
+    print(f"  Outliers removed  train={r_tr}  val={r_va}  test={r_te}", flush=True)
 
     if args.train_atoms:
         train_graphs, n_at = subsample_by_atoms(
             train_graphs, mask_attr, args.train_atoms, seed=args.seed)
-        print(f"  訓練サブサンプル: {len(train_graphs):,} 分子 / {n_at:,} 原子", flush=True)
+        print(f"  Training subsample: {len(train_graphs):,} molecules / {n_at:,} atoms", flush=True)
 
     if args.val_mols and args.val_mols < len(val_graphs):
         rng = np.random.default_rng(args.seed)
         pick = rng.choice(len(val_graphs), size=args.val_mols, replace=False)
         val_graphs = [val_graphs[i] for i in pick]
-        print(f"  検証集合を {len(val_graphs):,} 分子に間引き（モデル選択用）", flush=True)
+        print(f"  Validation set subsampled to {len(val_graphs):,} molecules (for model selection)", flush=True)
 
     n_train_atoms = count_target_atoms(train_graphs, mask_attr)
     n_val_atoms   = count_target_atoms(val_graphs, mask_attr)
@@ -499,7 +499,7 @@ def main():
     val_loader   = DataLoader(val_graphs,   batch_size=args.batch_size, shuffle=False, num_workers=0)
     test_loader  = DataLoader(test_graphs,  batch_size=args.batch_size, shuffle=False, num_workers=0)
 
-    # --- モデル ---
+    # --- Model ---
     model = EGNN_NMR(
         in_node_nf   = vcfg["in_node_nf"],
         in_edge_nf   = vcfg["in_edge_nf"],
@@ -525,7 +525,7 @@ def main():
     last_path = os.path.join(outdir, 'last_model.pth')
     start_epoch = 0
 
-    # --- 再開処理 ---
+    # --- Resume ---
     if args.resume:
         src = last_path if os.path.exists(last_path) else ckpt_path
         if os.path.exists(src):
@@ -538,18 +538,18 @@ def main():
             finite = [v for v in history['val_mae'] if np.isfinite(v)]
             best_val_mae = min(finite) if finite else float('inf')
             best_epoch = (history['val_mae'].index(best_val_mae) + 1) if finite else -1
-            # LR スケジュールを再開位置まで進める
+            # advance the LR schedule to the resume point
             scheduler.epoch = start_epoch
-            print(f"  [resume] {os.path.basename(src)} から再開: "
-                  f"epoch {start_epoch} まで完了 / best_val_mae={best_val_mae:.4f} "
+            print(f"  [resume] resuming from {os.path.basename(src)}: "
+                  f"completed through epoch {start_epoch} / best_val_mae={best_val_mae:.4f} "
                   f"(epoch {best_epoch})", flush=True)
         else:
-            print("  [resume] チェックポイントが無いため最初から学習します", flush=True)
+            print("  [resume] No checkpoint found; training from scratch", flush=True)
 
     if start_epoch >= args.epochs:
-        print(f"  既に {start_epoch} epoch 完了済み。学習をスキップします。", flush=True)
+        print(f"  Already completed {start_epoch} epochs. Skipping training.", flush=True)
 
-    print("\n  学習開始...\n", flush=True)
+    print("\n  Starting training...\n", flush=True)
     for epoch in range(start_epoch, args.epochs):
         train_loss, train_mae = train_epoch(model, train_loader, optimizer, device, mask_attr, loss_fn)
         val_mae = float('nan') if args.no_val else evaluate(model, val_loader, device, mask_attr)[0]
@@ -574,16 +574,16 @@ def main():
             msg += "  ★"
         print(msg, flush=True)
 
-        # クラッシュしても再開できるよう、毎エポック最新状態も保存する
+        # also save the latest state every epoch so training can resume after a crash
         torch.save({'epoch': epoch + 1,
                     'model_state_dict': model.state_dict(),
                     'optimizer_state_dict': optimizer.state_dict(),
                     'val_mae': val_mae,
                     'history': history}, last_path)
 
-    # --- テスト評価（val で選んだ best を一度だけ適用）---
+    # --- Test evaluation (apply the best model selected on val, once) ---
     print("\n" + "=" * 70)
-    print("  独立テスト評価 (fold4)", flush=True)
+    print("  Independent test evaluation (fold4)", flush=True)
     ckpt = torch.load(last_path if args.no_val else ckpt_path, map_location=device, weights_only=False)
     model.load_state_dict(ckpt['model_state_dict'])
     test_mae, test_pred, test_true = evaluate(model, test_loader, device, mask_attr)
@@ -628,7 +628,7 @@ def main():
         json.dump(stats, f, indent=2)
     np.savez_compressed(os.path.join(outdir, 'test_predictions.npz'),
                         pred=test_pred, true=test_true)
-    print(f"出力: {outdir}/holdout_stats.json", flush=True)
+    print(f"Output: {outdir}/holdout_stats.json", flush=True)
 
 
 if __name__ == "__main__":

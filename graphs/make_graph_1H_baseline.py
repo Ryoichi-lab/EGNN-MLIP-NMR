@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-QM9NMR データセット用グラフ作成スクリプト（¹H NMR, Baseline）
-- ノード特徴: one-hot元素(5) + 距離特徴(4) = 9次元（PFPなし）
-- エッジ: 完全グラフ（カットオフなし）
-- エッジ特徴: [距離] = 1次元（PFPなし）
-- ターゲット: 水素原子の¹Hシールディング定数（気相, 1列目）
-- データ分割: 5-fold KFold（分子単位）各foldを独立保存
-  学習時に任意のfoldを結合して使用可能
-  例: 80/20 → train=fold0-3, val/test=fold4
+Graph construction script for the QM9NMR dataset (¹H NMR, Baseline)
+- Node features: one-hot element (5) + distance features (4) = 9 dims (no PFP)
+- Edges: complete graph (no cutoff)
+- Edge features: [distance] = 1 dim (no PFP)
+- Target: ¹H shielding constants of hydrogen atoms (gas phase, column 1)
+- Data split: 5-fold KFold (per molecule), each fold saved separately
+  Any folds can be combined at training time
+  Example: 80/20 → train=fold0-3, val/test=fold4
 """
 
 import os
@@ -19,7 +19,7 @@ from torch_geometric.data import Data
 from sklearn.model_selection import KFold
 from tqdm import tqdm
 
-# ===== パス設定 =====
+# ===== Paths =====
 BASE_DIR     = os.path.expanduser("~/qm9nmr")
 NMR_FILE     = os.path.join(BASE_DIR, "main/SI_DFT_NMR.txt")
 XYZ_DIR      = os.path.join(BASE_DIR, "split")
@@ -29,26 +29,26 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 TARGET_ELEMENT = 'H'
 TARGET_Z       = 1
 SOLVENT_COL    = 0   # 0=Gas, 1=CCl4, 2=THF, 3=Acetone, 4=Methanol, 5=DMSO
-N_FOLDS        = 5    # 各foldを独立保存、学習時に結合
+N_FOLDS        = 5    # each fold saved separately, combined at training time
 RANDOM_SEED    = 42
 
-ELEM_TO_IDX  = {'H': 0, 'C': 1, 'N': 2, 'O': 3, 'F': 4}  # one-hot用
+ELEM_TO_IDX  = {'H': 0, 'C': 1, 'N': 2, 'O': 3, 'F': 4}  # for one-hot
 N_ELEM       = 5
 
 print("=" * 60)
-print("QM9NMR ¹H NMR グラフ作成（Baseline: PFPなし）")
-print(f"  溶媒: Gas phase (col={SOLVENT_COL})")
-print(f"  完全グラフ × 全原子ノード (H, C, N, O, F)")
+print("QM9NMR ¹H NMR graph construction (Baseline: no PFP)")
+print(f"  Solvent: Gas phase (col={SOLVENT_COL})")
+print(f"  Complete graph × all-atom nodes (H, C, N, O, F)")
 print("=" * 60)
 
 
-# ===== NMRデータ読み込み =====
+# ===== Load NMR data =====
 def parse_nmr_file(filepath, target_element, solvent_col):
     """
-    SI_DFT_NMR.txt をパース。
-    返り値: {mol_key: {'shielding': np.array}}
+    Parse SI_DFT_NMR.txt.
+    Returns: {mol_key: {'shielding': np.array}}
     """
-    print(f"\n[1/3] NMRデータをパース中: {filepath}")
+    print(f"\n[1/3] Parsing NMR data: {filepath}")
     mol_data = {}
     with open(filepath) as f:
         lines = f.readlines()
@@ -80,12 +80,12 @@ def parse_nmr_file(filepath, target_element, solvent_col):
         else:
             i += 1
 
-    print(f"  総分子数: {mol_count}")
-    print(f"  {target_element}原子を含む分子数: {len(mol_data)}")
+    print(f"  Total molecules: {mol_count}")
+    print(f"  molecules containing {target_element} atoms: {len(mol_data)}")
     return mol_data
 
 
-# ===== ユーティリティ =====
+# ===== Utilities =====
 def read_xyz(xyz_path):
     with open(xyz_path) as f:
         lines = f.readlines()
@@ -99,7 +99,7 @@ def read_xyz(xyz_path):
 
 
 def build_node_features(positions, atoms):
-    """one-hot元素(5) + 距離特徴(4) = 9次元（PFPなし）"""
+    """one-hot element (5) + distance features (4) = 9 dims (no PFP)"""
     center = positions.mean(axis=0)
     feats  = []
     for i in range(len(positions)):
@@ -119,7 +119,7 @@ def build_node_features(positions, atoms):
 
 
 def build_edges_fully_connected(positions):
-    """完全グラフ（双方向エッジ）、エッジ特徴1次元（距離のみ）"""
+    """Complete graph (bidirectional edges), 1-dim edge features (distance only)"""
     edge_index, edge_feats = [], []
     n = len(positions)
     for i in range(n):
@@ -143,12 +143,12 @@ def create_graph(mol_key, xyz_dir, nmr_data):
     node_feats = build_node_features(positions, atoms)
     edge_index, edge_feats = build_edges_fully_connected(positions)
 
-    # ターゲット: H原子のみ値、それ以外は -1
+    # Target: values only for H atoms, -1 otherwise
     y = torch.full((len(atoms),), -1.0, dtype=torch.float32)
     for idx, atom_i in enumerate(target_indices):
         y[atom_i] = float(nmr_data[mol_key]['shielding'][idx])
 
-    # マスク
+    # Masks
     mask = torch.zeros(len(atoms), dtype=torch.bool)
     mask[target_indices] = True
 
@@ -163,23 +163,23 @@ def create_graph(mol_key, xyz_dir, nmr_data):
     )
 
 
-# ===== メイン処理 =====
+# ===== Main =====
 
-# 1. NMRデータ読み込み
+# 1. Load NMR data
 nmr_data = parse_nmr_file(NMR_FILE, TARGET_ELEMENT, SOLVENT_COL)
 
-# 2. 共通分子を抽出して5-fold分割（各fold独立保存）
-print(f"\n[2/3] データ分割 (5-fold KFold: 各fold独立保存)")
+# 2. Extract common molecules and make a 5-fold split (each fold saved separately)
+print(f"\n[2/3] Data split (5-fold KFold: each fold saved separately)")
 all_keys = np.array(sorted(nmr_data.keys()))
-print(f"  総分子数: {len(all_keys)}")
+print(f"  Total molecules: {len(all_keys)}")
 
 kf = KFold(n_splits=N_FOLDS, shuffle=True, random_state=RANDOM_SEED)
 fold_keys = {}
 for fold_idx, (_, held_idx) in enumerate(kf.split(all_keys)):
     fold_keys[fold_idx] = all_keys[held_idx].tolist()
-    print(f"  Fold {fold_idx}: {len(fold_keys[fold_idx])} 分子")
+    print(f"  Fold {fold_idx}: {len(fold_keys[fold_idx])} molecules")
 
-# 3. グラフ生成（fold別）
+# 3. Build graphs (per fold)
 def build_graphs(keys, split_name):
     graphs, failed = [], []
     for mol_key in tqdm(keys, desc=split_name):
@@ -188,20 +188,20 @@ def build_graphs(keys, split_name):
             graphs.append(g)
         else:
             failed.append(mol_key)
-    print(f"  {split_name}: {len(graphs)} 成功 / {len(failed)} 失敗")
+    print(f"  {split_name}: {len(graphs)} succeeded / {len(failed)} failed")
     return graphs
 
-print(f"\n[3/3] グラフ生成中...")
+print(f"\n[3/3] Building graphs...")
 fold_graphs = {}
 for fold_idx in range(N_FOLDS):
     fold_graphs[fold_idx] = build_graphs(fold_keys[fold_idx], f"Fold {fold_idx}")
 
-# 4. fold別に保存
+# 4. Save per fold
 for fold_idx in range(N_FOLDS):
     torch.save(fold_graphs[fold_idx],
                os.path.join(OUTPUT_DIR, f"fold_{fold_idx}_graphs.pt"))
 
-# 5. 統計情報
+# 5. Statistics
 all_graphs    = [g for fold in fold_graphs.values() for g in fold]
 total_target  = sum(g.h_mask.sum().item() for g in all_graphs)
 all_shielding = np.concatenate([g.y[g.h_mask].numpy() for g in all_graphs])
@@ -233,15 +233,15 @@ with open(os.path.join(OUTPUT_DIR, "dataset_stats.json"), 'w') as f:
     json.dump(stats, f, indent=2, ensure_ascii=False)
 
 print(f"\n{'='*60}")
-print(f"完了！ -> {OUTPUT_DIR}")
+print(f"Done! -> {OUTPUT_DIR}")
 for fold_idx in range(N_FOLDS):
-    print(f"  Fold {fold_idx}: {len(fold_graphs[fold_idx])} グラフ → fold_{fold_idx}_graphs.pt")
-print(f"\n  [使用例]")
-print(f"  80/20 (原著準拠): train=fold0+1+2+3, val/test=fold4")
+    print(f"  Fold {fold_idx}: {len(fold_graphs[fold_idx])} graphs → fold_{fold_idx}_graphs.pt")
+print(f"\n  [Usage example]")
+print(f"  80/20 (as in the original paper): train=fold0+1+2+3, val/test=fold4")
 print(f"  60/20/20:         train=fold0+1+2, val=fold3, test=fold4")
-print(f"\n  ノード特徴次元: {stats['node_feature_dim']} (PFPなし baseline)")
-print(f"  エッジ特徴次元: {stats['edge_feature_dim']} (距離のみ)")
-print(f"  総 {TARGET_ELEMENT} 原子数（ターゲット）: {total_target}")
-print(f"  シールディング統計: {all_shielding.mean():.2f} ± {all_shielding.std():.2f} ppm")
-print(f"  範囲: {all_shielding.min():.2f} ~ {all_shielding.max():.2f} ppm")
+print(f"\n  Node feature dim: {stats['node_feature_dim']} (baseline without PFP)")
+print(f"  Edge feature dim: {stats['edge_feature_dim']} (distance only)")
+print(f"  Total {TARGET_ELEMENT} atoms (targets): {total_target}")
+print(f"  Shielding stats: {all_shielding.mean():.2f} ± {all_shielding.std():.2f} ppm")
+print(f"  Range: {all_shielding.min():.2f} ~ {all_shielding.max():.2f} ppm")
 print(f"{'='*60}")

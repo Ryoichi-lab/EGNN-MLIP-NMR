@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""step11_eval_100k.py と同じ評価（r_max ルールのみ）で原子ごとの予測を残し、40drugs と 12drugs の全分子の R² を出す（2026-11-23）。
-R² は集合ごとに原子をまとめて計算する。MAE が results_100k.json と一致することを確かめる。出力は results_100k_r2.json。
-以下は元の説明：10 万原子版（13C、baseline と eSEN v2、seed 42・43）を 40drugs と 12drugs の全分子で評価する（2026-11-18、4.2 節と Table 5）。
-QM9 と同一の分子も含める（Shiota らと同じ集合）。グラフ・記述子は 17_shiota_drugs.py と同じ。ルールは完全グラフと r_max
-（r_max は seed ごとの 10 万原子の訓練集合の値、rmax_100k.json）。確認のため、全データ版の eSEN v2 も同じ手順で評価する。
+"""Same evaluation as step11_eval_100k.py (r_max rule only), keeping per-atom predictions, to compute R² over all molecules of 40drugs and 12drugs (2026-11-23).
+R² is computed over pooled atoms per set. MAE is checked against results_100k.json. Output: results_100k_r2.json.
+Original description: evaluate the 100k-atom models (13C, baseline and eSEN v2, seeds 42/43) on all molecules of 40drugs and 12drugs (2026-11-18, Section 4.2 and Table 5).
+Molecules identical to QM9 are included (same sets as Shiota et al.). Graphs and descriptors as in 17_shiota_drugs.py. Rules: complete graph and r_max
+(r_max from each seed's 100k-atom training set, rmax_100k.json). As a check, the full-data eSEN v2 is evaluated the same way.
     python step11b_r2_100k.py  ->  results_100k_r2.json
 """
 import json, os

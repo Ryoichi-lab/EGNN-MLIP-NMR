@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""OOD ケーススタディを **MACE-OFF23-small 記述子** でも測る。
+"""Evaluate the OOD case studies with **MACE-OFF23-small descriptors** as well.
 
-「事前学習記述子は外挿を買う」という主張が PFP 固有の話でないことを確かめる。
-MACE-OFF23-small は共通テスト集合で PFP を上回った記述子で、
-ローカルで記述子を計算できる（PFP は Matlantis 側でしか計算できない）。
+Check that the claim "pretrained descriptors buy extrapolation" is not specific to PFP.
+MACE-OFF23-small outperformed PFP on the common test set,
+and its descriptors can be computed locally (PFP only on Matlantis).
 
-既存の case_studies グラフ（PFP版）を土台にして、記述子部分だけ差し替える:
-  x         = [MACEOFF(192), one-hot(5), 幾何(4)]   ← one-hot と幾何は元グラフから複製
-  edge_attr = [距離, cos類似度, L2距離, 距離×cos]   ← 距離は元グラフ、残りは MACE-OFF から再計算
-こうすると y / c_mask / h_mask / 原子順序 / エッジ順序が元グラフと完全に一致するので、
-PFP 版・baseline 版の分子単位の値とそのまま突き合わせられる。
+Based on the existing case_studies graphs (PFP version), only the descriptor part is replaced:
+  x         = [MACEOFF(192), one-hot(5), geometry(4)]   <- one-hot and geometry copied from the original graph
+  edge_attr = [distance, cos similarity, L2 distance, distance×cos]   <- distance from the original graph, the rest recomputed from MACE-OFF
+This keeps y / c_mask / h_mask / atom order / edge order identical to the original graphs,
+so per-molecule values can be matched directly with the PFP and baseline versions.
 
     python 11_maceoff_ood.py --device cpu     # -> ../results/per_molecule_ood_maceoff.json
 """
@@ -53,9 +53,9 @@ def read_xyz(path):
 
 
 def build_descriptors(device):
-    """MACE-OFF23-small の不変量記述子を全ケーススタディ分子について計算する。"""
+    """Compute MACE-OFF23-small invariant descriptors for all case-study molecules."""
     if os.path.exists(DESC_NPZ):
-        print(f"既存の記述子を使う: {DESC_NPZ}")
+        print(f"Using existing descriptors: {DESC_NPZ}")
         return dict(np.load(DESC_NPZ, allow_pickle=True))
     from ase import Atoms
     from mace.calculators import mace_off
@@ -68,14 +68,14 @@ def build_descriptors(device):
             d = calc.get_descriptors(Atoms(symbols=sym, positions=pos),
                                      invariants_only=True)
             out[f"{cat}/{f}"] = np.asarray(d, dtype=np.float32)
-        print(f"  {cat}: {len(files)} 分子", flush=True)
+        print(f"  {cat}: {len(files)} molecules", flush=True)
     np.savez_compressed(DESC_NPZ, **out)
-    print(f"保存: {DESC_NPZ}")
+    print(f"Saved: {DESC_NPZ}")
     return out
 
 
 def swap_descriptor(g, desc):
-    """PFP グラフの記述子部分だけ MACE-OFF に差し替える。"""
+    """Replace only the descriptor part of the PFP graph with MACE-OFF."""
     from torch_geometric.data import Data
     n = g.x.shape[0]
     assert desc.shape == (n, MACEOFF_DIM), (desc.shape, n)
@@ -101,13 +101,13 @@ def main():
 
     desc_all = build_descriptors(args.device)
 
-    # maceoff は in_node_nf=201 / in_edge_nf=4。6_ の VAR_CFG に無いので足す。
+    # maceoff has in_node_nf=201 / in_edge_nf=4. Not in 6_'s VAR_CFG, so add it.
     ood.VAR_CFG["maceoff"] = (201, 4, slice(0, 201), slice(0, 4))
 
     res = {"generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-           "note": "MACE-OFF23-small(192次元) 記述子での OOD 評価。"
-                   "グラフは PFP 版から記述子部分だけ差し替えたもので、"
-                   "y・マスク・原子順序は 6_per_molecule_ood.py と完全に同一。"}
+           "note": "OOD evaluation with MACE-OFF23-small (192-dim) descriptors. "
+                   "Graphs are the PFP ones with only the descriptor part replaced; "
+                   "y, masks and atom order are identical to 6_per_molecule_ood.py."}
     for nucleus, (mask_attr, thr) in NUC_CFG.items():
         model = ood.load_model(
             os.path.join(BASE, "EGNN_PFP", f"training_{nucleus}_maceoff_holdout/best_model.pth"),
@@ -135,12 +135,12 @@ def main():
             res[nucleus][cat] = rows
             w = np.array([r["n_atoms"] for r in rows], dtype=float)
             agg = float(np.average([r["mae_maceoff"] for r in rows], weights=w)) if len(rows) else float("nan")
-            print(f"{nucleus} {cat:14s} {len(rows):4d} 分子  原子数重み付き MAE = {agg:.4f}"
-                  + (f"  (記述子なしでスキップ {n_skip})" if n_skip else ""), flush=True)
+            print(f"{nucleus} {cat:14s} {len(rows):4d} molecules  atom-weighted MAE = {agg:.4f}"
+                  + (f"  (skipped, no descriptor: {n_skip})" if n_skip else ""), flush=True)
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w"), indent=2, ensure_ascii=False)
-    print(f"\n出力: {OUT}")
+    print(f"\nOutput: {OUT}")
 
 
 if __name__ == "__main__":

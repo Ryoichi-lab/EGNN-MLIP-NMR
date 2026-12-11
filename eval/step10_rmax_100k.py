@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""10 万原子版（13C）の訓練集合ごとの r_max を計算する（2026-11-18）。
-EGNN_holdout.py と同じ手順（fold 0〜2 を読み、外れ値を除き、subsample_by_atoms(seed)）で訓練分子を選び直し、
-分子内の最大原子間距離の最大値を r_max とする。baseline と esen_v2 で選ばれる分子が同じかも確かめる。
+"""Compute r_max for each training set of the 100k-atom version (13C) (2026-11-18).
+Training molecules are reselected as in EGNN_holdout.py (read folds 0-2, remove outliers, subsample_by_atoms(seed)),
+and r_max is the maximum of the intramolecular max interatomic distances. Also checks that baseline and esen_v2 select the same molecules.
     python step10_rmax_100k.py  ->  rmax_100k.json
 """
 import json, os, sys

@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-UMA uma-s-1p2p1（omol、全電荷 0・スピン 1）の backbone 出力 l=0 128 次元（~/qm9nmr/uma12/extract_uma_qm9nmr.py、2026-11-10。make_graph_maceoff.py の記述子だけ差し替え）をノード記述子に使ったグラフを作る。
+Build graphs using the UMA uma-s-1p2p1 (omol, total charge 0, spin 1) backbone l=0 output, 128 dims (~/qm9nmr/uma12/extract_uma_qm9nmr.py, 2026-11-10; only the descriptor differs from make_graph_maceoff.py), as node descriptors.
 
-make_graph_13C.py / make_graph_esen.py と設計を完全に揃え、
-**記述子だけを差し替えた**対照系を作るのが目的。
+The design matches make_graph_13C.py / make_graph_esen.py exactly;
+the goal is a control that **only swaps the descriptor**.
 
-  ノード特徴: UMA(128) + one-hot元素(5) + 幾何(4) = 137次元
-  エッジ特徴: [距離, cos類似度, L2距離, 距離×cos] = 4次元
-  分割      : 同じ KFold(n_splits=5, shuffle=True, random_state=42)
+  Node features: UMA(128) + one-hot element (5) + geometric (4) = 137 dims
+  Edge features: [distance, cosine similarity, L2 distance, distance×cos] = 4 dims
+  Split     : same KFold(n_splits=5, shuffle=True, random_state=42)
 
-記述子は QM9NMR_UMA12_descriptor.npz に 'dsgdb9_XXXXXX.xyz' キーで
-qm9nmr と同じ原子順で入っているため、eSEN と違い対応表は不要。
+Descriptors are stored in QM9NMR_UMA12_descriptor.npz under 'dsgdb9_XXXXXX.xyz' keys
+in the same atom order as qm9nmr, so unlike eSEN no mapping table is needed.
 
-使用例:
+Usage:
     python3 make_graph_maceoff.py --nucleus 13C
     python3 make_graph_maceoff.py --nucleus 1H
 """
@@ -46,7 +46,7 @@ NUC = {
 
 
 def parse_nmr_file(filepath, target_element, solvent_col):
-    print(f"[1/5] NMRデータをパース: {filepath}", flush=True)
+    print(f"[1/5] Parsing NMR data: {filepath}", flush=True)
     mol_data = {}
     with open(filepath) as f:
         lines = f.readlines()
@@ -69,7 +69,7 @@ def parse_nmr_file(filepath, target_element, solvent_col):
             i += 2 + n_atoms
         else:
             i += 1
-    print(f"  {target_element} を含む分子: {len(mol_data):,}", flush=True)
+    print(f"  molecules containing {target_element}: {len(mol_data):,}", flush=True)
     return mol_data
 
 
@@ -128,20 +128,20 @@ def main():
 
     nmr = parse_nmr_file(NMR_FILE, cfg["element"], SOLVENT_COL)
 
-    print(f"[2/5] 記述子を読み込み: {DESC_NPZ}", flush=True)
+    print(f"[2/5] Loading descriptors: {DESC_NPZ}", flush=True)
     dz = np.load(DESC_NPZ)
     desc_keys = set(dz.files)
-    print(f"  記述子のある分子: {len(desc_keys):,}", flush=True)
+    print(f"  Molecules with descriptors: {len(desc_keys):,}", flush=True)
 
     keys = sorted(set(nmr) & desc_keys)
-    print(f"[3/5] NMR ∩ MACE-OFF 共通分子: {len(keys):,}", flush=True)
+    print(f"[3/5] NMR ∩ MACE-OFF common molecules: {len(keys):,}", flush=True)
 
     all_keys = np.array(keys)
     kf = KFold(n_splits=N_FOLDS, shuffle=True, random_state=RANDOM_SEED)
     fold_keys = {k: all_keys[idx].tolist()
                  for k, (_, idx) in enumerate(kf.split(all_keys))}
 
-    print("[4/5] グラフ生成", flush=True)
+    print("[4/5] Building graphs", flush=True)
     fold_graphs, n_fail = {}, 0
     for fi in range(N_FOLDS):
         graphs = []
@@ -180,14 +180,14 @@ def main():
             graphs.append(g)
         fold_graphs[fi] = graphs
         torch.save(graphs, os.path.join(out_dir, f"fold_{fi}_graphs.pt"))
-        print(f"  Fold {fi}: {len(graphs):,} グラフ 保存", flush=True)
+        print(f"  Fold {fi}: saved {len(graphs):,} graphs", flush=True)
 
-    print(f"[5/5] 統計 (失敗 {n_fail:,})", flush=True)
+    print(f"[5/5] Statistics (failed {n_fail:,})", flush=True)
     allg = [g for v in fold_graphs.values() for g in v]
     sh = np.concatenate([g.y[getattr(g, cfg["mask"])].numpy() for g in allg])
     stats = {
         "target": f"{args.nucleus}_NMR_shielding",
-        "descriptor": "UMA uma-s-1p2p1 omol l=0 128次元",
+        "descriptor": "UMA uma-s-1p2p1 omol l=0 128-dim",
         "element": cfg["element"],
         "graph_type": "fully_connected",
         "node_feature_dim": int(allg[0].x.shape[1]),
@@ -204,8 +204,8 @@ def main():
     }
     with open(os.path.join(out_dir, "dataset_stats.json"), "w") as f:
         json.dump(stats, f, indent=2, ensure_ascii=False)
-    print(f"完了 -> {out_dir}  ノード次元 {stats['node_feature_dim']}  "
-          f"対象原子 {stats['total_target_atoms']:,}", flush=True)
+    print(f"Done -> {out_dir}  node dim {stats['node_feature_dim']}  "
+          f"target atoms {stats['total_target_atoms']:,}", flush=True)
 
 
 if __name__ == "__main__":

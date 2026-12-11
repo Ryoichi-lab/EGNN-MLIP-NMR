@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""eSEN 記述子の分子（~/QM9_dipole/qm9_xyz_fixed/mol_XXXXXX.xyz）と QM9NMR の分子（~/qm9nmr/split/dsgdb9_XXXXXX.xyz）の対応表を作り直す（2026-11-15）。
-v1（build_esen_mapping.py）は座標を小数第 4 位に丸めたキーの完全一致で対応づけていたため、丸めの境目をまたいだ 2,103 分子が対応しなかった
-（同じ分子で座標の差は 0.0001 Å 未満）。v2 は v1 の対応をそのまま使い、残りを「組成が同じで、全原子の座標の差の最大が 1e-3 Å 未満」で対応づける。
-原子順が違う場合は、v1 と同じく分子内の最近接（元素も一致）で置換を作る。
-出力: esen_mol_mapping_v2.npz（dsgdb9、tag、perm の形は v1 と同じ）
+"""Rebuild the mapping between eSEN descriptor molecules (~/QM9_dipole/qm9_xyz_fixed/mol_XXXXXX.xyz) and QM9NMR molecules (~/qm9nmr/split/dsgdb9_XXXXXX.xyz) (2026-11-15).
+v1 (build_esen_mapping.py) matched on exact keys of coordinates rounded to 4 decimal places, so 2,103 molecules straddling a rounding boundary went unmatched
+(coordinate differences for the same molecule are below 0.0001 Å). v2 keeps the v1 matches and matches the rest by "same composition and max coordinate difference over all atoms below 1e-3 Å".
+If atom order differs, build the permutation by nearest neighbor within the molecule (element must match), as in v1.
+Output: esen_mol_mapping_v2.npz (dsgdb9, tag, perm in the same format as v1)
 """
 import glob, os
 from collections import Counter, defaultdict
@@ -34,4 +34,4 @@ for k in miss:
     else: failed.append(k)
 P = np.empty(len(perm), dtype=object); P[:] = perm
 np.savez(f"{H}/qm9nmr/EGNN_PFP/esen_mol_mapping_v2.npz", dsgdb9=np.array(dsg), tag=np.array(tag), perm=P)
-print(f"v1 {len(v1['dsgdb9']):,} 分子 + 追加 {added:,} 分子 = {len(dsg):,} 分子（対応できなかった {len(failed)}: {failed[:5]}）")
+print(f"v1 {len(v1['dsgdb9']):,} molecules + added {added:,} molecules = {len(dsg):,} molecules (unmatched {len(failed)}: {failed[:5]})")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""タスク 2（2026-11-14）：QM9 共通テスト集合を、全 9 変種 × seed 42・43 で「完全グラフ」と「r_max」の 2 ルールで評価する（推論のみ）。
-共通テスト集合と評価の手順は eval_common_test_seeds.py と同じ（13 変種のテスト fold の共通部分、*_nogeo は列を切る）。r_max ルールでは edge_attr[:,0]（距離）> r_max のエッジを除く。
+"""Task 2 (2026-11-14): evaluate the QM9 common test set for all 9 variants x seeds 42/43 under two rules, "complete graph" and "r_max" (inference only).
+The common test set and procedure follow eval_common_test_seeds.py (intersection of the test folds of 13 variants; *_nogeo drops columns). The r_max rule removes edges with edge_attr[:,0] (distance) > r_max.
     python step2_eval_qm9.py --nucleus 13C  ->  results_qm9_13C.json
 """
 import argparse, json, os, sys
@@ -13,7 +13,7 @@ from EGNN_holdout import BASE_DIR, NUCLEUS_CFG, VARIANT_CFG, EGNN_NMR, evaluate
 from eval_common_test import load_test_fold
 ap = argparse.ArgumentParser(); ap.add_argument("--nucleus", required=True); a = ap.parse_args(); nuc = a.nucleus
 RM = json.load(open(f"{OUT}/rmax.json")); r = RM[f"rmax_{nuc}"]
-# 2026-11-17：eSEN 系は分割をそろえた v2（esen_v2、esen_nogeo_v2）を使う。共通集合は 9 変種のテスト fold の共通部分を作り直す
+# 2026-11-17: eSEN variants use v2 with aligned splits (esen_v2, esen_nogeo_v2). The common set is rebuilt as the intersection of the 9 variants' test folds
 VDIR = {"esen": "esen_v2", "esen_nogeo": "esen_nogeo_v2"}
 mattr, thr = NUCLEUS_CFG[nuc]["mask_attr"], NUCLEUS_CFG[nuc]["outlier_thr"]
 VARS = ["baseline", "baseline_v2", "esen", "esen_nogeo", "uma12", "maceoff", "pfpv8", "soap", "acsf"]
@@ -21,7 +21,7 @@ dev = torch.device("cpu"); res = {"nucleus": nuc, "rmax": r, "results": {}, "ese
 common = None
 for v in VARS:
     ids = {g.mol_id for g in load_test_fold(nuc, VDIR.get(v, v), mattr, thr)}; common = ids if common is None else common & ids
-res["n_common_mol"] = len(common); print("共通テスト分子", len(common), flush=True)
+res["n_common_mol"] = len(common); print("common test molecules", len(common), flush=True)
 for v in VARS:
     vd = VDIR.get(v, v); vc = VARIANT_CFG[vd]; gs = sorted((g for g in load_test_fold(nuc, vd, mattr, thr) if g.mol_id in common), key=lambda g: g.mol_id)
     assert len(gs) == len(common), (v, len(gs))
@@ -39,5 +39,5 @@ for v in VARS:
         for rule, data in (("full", gs), ("rmax", gr)):
             mae, p, t = evaluate(m, DataLoader(data, batch_size=64, shuffle=False, num_workers=0), dev, mattr)
             res["results"][f"{v}_{sk}_{rule}"] = {"mae": float(mae), "r2": float(r2_score(t, p)), "n_atoms_eval": int(len(t)), "n_atoms": n_atoms, "n_edges_cut": n_cut}
-            print(f"{nuc} {v}_{sk}_{rule}: MAE={mae:.6f}  評価原子 {len(t)}/{n_atoms}  除いたエッジ {n_cut}", flush=True)
+            print(f"{nuc} {v}_{sk}_{rule}: MAE={mae:.6f}  evaluated atoms {len(t)}/{n_atoms}  removed edges {n_cut}", flush=True)
     json.dump(res, open(f"{OUT}/results_qm9_{nuc}.json", "w"), indent=1)

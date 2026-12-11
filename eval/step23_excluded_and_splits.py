@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""QM9NMR の閾値による除外分子と、fold ごとの分子 ID を書き出す（CPU、グラフを読むだけ）。
-除外の条件は EGNN_holdout.py の load_split と同じ：対象原子がない、または対象原子の遮蔽定数が閾値未満（13C −50 ppm、1H 0 ppm）の原子を 1 つでも含む分子。
-グラフは graphs/<核種>_baseline/fold_<k>_graphs.pt（分割はどの変種も同じ。esen_v2 は fold ごとに mol_id の集合が一致するかを確かめる）。
-出力: tables/excluded_qm9nmr_{13C,1H}.csv、tables/split_qm9nmr_mol_ids.csv（mol_id, nucleus, fold, role, excluded）、notes 用の集計 tables/excluded_qm9nmr_summary.json
+"""Write QM9NMR molecules excluded by thresholds and per-fold molecule IDs (CPU, only reads graphs).
+Exclusion follows load_split in EGNN_holdout.py: molecules with no target atoms, or with at least one target atom whose shielding constant is below the threshold (13C −50 ppm, 1H 0 ppm).
+Graphs: graphs/<nucleus>_baseline/fold_<k>_graphs.pt (splits are the same for all variants; for esen_v2, per-fold mol_id sets are checked for agreement).
+Output: tables/excluded_qm9nmr_{13C,1H}.csv, tables/split_qm9nmr_mol_ids.csv (mol_id, nucleus, fold, role, excluded), and summary for notes tables/excluded_qm9nmr_summary.json
     ~/miniconda3/envs/fairchem_env/bin/python step23_excluded_and_splits.py
 """
 import csv, json, os, sys

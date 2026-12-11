@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""IMPG2 の外部分子集合（IMPRESSION Dataset3 / ChEMBL Holdout / CASCADE DFT8K）で検証する。
+"""Validate on the IMPG2 external molecule sets (IMPRESSION Dataset3 / ChEMBL Holdout / CASCADE DFT8K).
 
-これまでの外部データセットは Shiota et al. の SI 5 セット（465 分子）だけで、
-しかも 12drugs は n=12、PAH は n=5 と小さかった。ここでは **数千分子規模の
-別出典**で同じ主張が立つかを確かめる。
+Previous external data were only the 5 SI sets of Shiota et al. (465 molecules),
+and 12drugs (n=12) and PAH (n=5) were small. Here we check whether the same claim holds on
+**independent sources with thousands of molecules**.
 
-⚠️ 前提が2つ違うので、そのまま MAE を並べてはいけない:
-  1. 値が **化学シフト δ**（遮蔽定数 σ ではない）
-  2. DFT 汎関数が **wB97XD** で、QM9NMR の mPW1PW91/6-311+G(2d,p) と違う
-どちらも σ と δ の間の線形関係に吸収されるので、**変種ごとに同じ形の
-1次式 δ ≈ a·σ_pred + b をそのデータ集合上で当てはめてから**残差を測る。
-全変種に同一の手続きを掛けるので、**変種間の比較は妥当**である。
-絶対値は QM9NMR 側の MAE とは比較できない。
+Warning: two assumptions differ, so MAEs must not be compared directly:
+  1. values are **chemical shifts δ** (not shielding constants σ)
+  2. the DFT functional is **wB97XD**, unlike QM9NMR's mPW1PW91/6-311+G(2d,p)
+Both are absorbed by a linear relation between σ and δ, so **for each variant the same
+linear fit δ ≈ a·σ_pred + b is made on that dataset before** measuring residuals.
+The same procedure is applied to all variants, so **comparisons between variants are valid**.
+Absolute values are not comparable with QM9NMR MAEs.
 
-⚠️ PFP 記述子はこのマシンでは計算できない（Matlantis 側でしか出せない）ため、
-ここで測れるのは baseline / baseline_v2 / MACE-OFF23-small の3つ。
-「事前学習記述子 vs なし」の対比は MACE-OFF が担う。
+Warning: PFP descriptors cannot be computed on this machine (Matlantis only), so
+only baseline / baseline_v2 / MACE-OFF23-small are evaluated here.
+MACE-OFF provides the "pretrained descriptor vs none" contrast.
 
     python 12_impg2_external.py --sets Dataset3 Holdout [--device cpu]
 """
@@ -44,7 +44,7 @@ _spec = importlib.util.spec_from_file_location(
     "ood_eval", os.path.join(HERE, "6_per_molecule_ood.py"))
 ood = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ood)
-# このグラフは x = [MACEOFF(192), one-hot(5), 幾何(4)] なので切り出し位置がずれる
+# This graph is x = [MACEOFF(192), one-hot(5), geometry(4)], so slice positions shift
 VAR_CFG = {
     "maceoff":     (201, 4, slice(0, 201), slice(0, 4)),
     "baseline":    (9, 1, slice(192, 201), slice(0, 1)),
@@ -54,7 +54,7 @@ ood.VAR_CFG.update(VAR_CFG)
 
 
 def parse_nmredata(path):
-    """V2000 SDF + NMREDATA_ASSIGNMENT を読む。返り値 (symbols, pos, shift_by_index)。"""
+    """Read V2000 SDF + NMREDATA_ASSIGNMENT. Returns (symbols, pos, shift_by_index)."""
     L = open(path).read().split("\n")
     n_atom = int(L[3][:3])
     sym, pos = [], []
@@ -82,29 +82,29 @@ def parse_nmredata(path):
 
 
 def load_set(name, max_atoms):
-    """CHNOF のみ・全 C/H に割り当てがある分子だけを返す。"""
-    mols, stat = [], {"total": 0, "元素で除外": 0, "割り当て欠損": 0, "大きすぎ": 0}
+    """Return only CHNOF molecules with assignments for all C/H."""
+    mols, stat = [], {"total": 0, "excluded_element": 0, "missing_assignment": 0, "too_large": 0}
     for p in sorted(glob.glob(os.path.join(IMPG2, name, "*.sdf"))):
         stat["total"] += 1
         try:
             sym, pos, shift = parse_nmredata(p)
         except Exception:
-            stat["割り当て欠損"] += 1
+            stat["missing_assignment"] += 1
             continue
         if shift is None:
-            stat["割り当て欠損"] += 1
+            stat["missing_assignment"] += 1
             continue
         if not set(sym) <= set(ELEM_TO_IDX):
-            stat["元素で除外"] += 1
+            stat["excluded_element"] += 1
             continue
         if len(sym) > max_atoms:
-            stat["大きすぎ"] += 1
+            stat["too_large"] += 1
             continue
-        # 割り当ての原子番号が構造と一致するかを検証する
+        # verify that assigned atom numbers match the structure
         ok = all(i in shift and Z_TO_SYM.get(shift[i][1]) == sym[i]
                  for i in range(len(sym)) if sym[i] in ("C", "H"))
         if not ok:
-            stat["割り当て欠損"] += 1
+            stat["missing_assignment"] += 1
             continue
         y = np.array([shift[i][0] if i in shift else np.nan for i in range(len(sym))],
                      dtype=np.float32)
@@ -118,7 +118,7 @@ def descriptors(mols, name, device):
     if os.path.exists(cache):
         z = np.load(cache, allow_pickle=True)
         if len(z.files) == len(mols):
-            print(f"  記述子キャッシュを使用: {cache}")
+            print(f"  Using descriptor cache: {cache}")
             return {k: z[k] for k in z.files}
     os.makedirs(CACHE, exist_ok=True)
     from ase import Atoms
@@ -127,7 +127,7 @@ def descriptors(mols, name, device):
     out = {}
     for i, m in enumerate(mols):
         if i % 200 == 0:
-            print(f"    記述子 {i}/{len(mols)}", flush=True)
+            print(f"    descriptors {i}/{len(mols)}", flush=True)
         out[m["name"]] = np.asarray(
             calc.get_descriptors(Atoms(symbols=m["sym"], positions=m["pos"]),
                                  invariants_only=True), dtype=np.float32)
@@ -165,7 +165,7 @@ def build_graph(sym, pos, desc, y):
 
 
 def scaled_mae(sigma_pred, delta_true):
-    """δ ≈ a·σ + b を最小二乗で当ててから残差を測る（全変種に同一手続き）。"""
+    """Fit δ ≈ a·σ + b by least squares, then measure residuals (same procedure for all variants)."""
     A = np.stack([sigma_pred, np.ones_like(sigma_pred)], axis=1)
     coef, *_ = np.linalg.lstsq(A, delta_true, rcond=None)
     resid = A @ coef - delta_true
@@ -185,16 +185,16 @@ def main():
         for nuc in ("13C", "1H") for v in VAR_CFG}
 
     res = {"generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-           "protocol": "値は化学シフト δ、汎関数は wB97XD。変種ごとに δ ≈ a·σ_pred + b を"
-                       "そのデータ集合上で当てはめてから残差 MAE を出す。"
-                       "全変種に同一手続きなので変種間比較は妥当だが、"
-                       "絶対値は QM9NMR の MAE とは比較できない。",
+           "protocol": "Values are chemical shifts δ, functional wB97XD. For each variant δ ≈ a·σ_pred + b is "
+                       "fitted on the dataset before computing the residual MAE. "
+                       "The procedure is identical for all variants, so comparisons between variants are valid, but "
+                       "absolute values are not comparable with QM9NMR MAEs.",
            "sets": {}}
 
     for name in args.sets:
         print(f"\n=== {name} ===", flush=True)
         mols, stat = load_set(name, args.max_atoms)
-        print(f"  {stat}  -> 採用 {len(mols)} 分子", flush=True)
+        print(f"  {stat}  -> kept {len(mols)} molecules", flush=True)
         if not mols:
             continue
         desc = descriptors(mols, name, args.device)
@@ -203,7 +203,7 @@ def main():
         per_mol = []
         for k, m in enumerate(mols):
             if k % 200 == 0:
-                print(f"    推論 {k}/{len(mols)}", flush=True)
+                print(f"    inference {k}/{len(mols)}", flush=True)
             g = build_graph(m["sym"], m["pos"], desc[m["name"]], m["y"])
             n_heavy = int(sum(s != "H" for s in m["sym"]))
             rec = {"name": m["name"], "n_heavy": n_heavy, "idx": k}
@@ -236,30 +236,30 @@ def main():
                 dt = np.concatenate(acc[nuc][v]["delta"])
                 mae, a, b = scaled_mae(sp, dt)
                 out["results"][nuc][v] = {"scaled_mae": mae, "slope": a, "intercept": b}
-                # 分子ごとの scaled MAE（全体で当てはめた1次式を使う）
+                # per-molecule scaled MAE (using the linear fit over the whole set)
                 resid = np.abs(a * sp + b - dt)
                 per = np.bincount(mol_of, weights=resid, minlength=len(mols)) / \
                     np.maximum(np.bincount(mol_of, minlength=len(mols)), 1)
                 for r in per_mol:
                     if np.any(mol_of == r["idx"]):
                         r[f"{nuc}_{v}_mae"] = float(per[r["idx"]])
-            # 情報ゼロの基準線: δ の平均を全原子に当てる
+            # zero-information baseline: predict the mean δ for all atoms
             out["results"][nuc]["null_constant_mae"] = float(np.abs(dt0 - dt0.mean()).mean())
             out["results"][nuc]["delta_std"] = float(dt0.std())
             out["results"][nuc]["n_atoms"] = n_at
             b_, m_ = (out["results"][nuc]["baseline"]["scaled_mae"],
                       out["results"][nuc]["maceoff"]["scaled_mae"])
             out["results"][nuc]["reduction_baseline_over_maceoff"] = b_ / m_
-            print(f"  {nuc} ({n_at:,} 原子): " +
+            print(f"  {nuc} ({n_at:,} atoms): " +
                   "  ".join(f"{v}={out['results'][nuc][v]['scaled_mae']:.4f}" for v in VAR_CFG) +
-                  f"   baseline/MACE-OFF = {b_ / m_:.2f}倍"
-                  f"   [情報ゼロ基準 {out['results'][nuc]['null_constant_mae']:.4f}]", flush=True)
+                  f"   baseline/MACE-OFF = {b_ / m_:.2f}x"
+                  f"   [zero-information baseline {out['results'][nuc]['null_constant_mae']:.4f}]", flush=True)
         out["per_molecule"] = per_mol
         res["sets"][name] = out
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w"), indent=2, ensure_ascii=False)
-    print(f"\n出力: {OUT}")
+    print(f"\nOutput: {OUT}")
 
 
 if __name__ == "__main__":

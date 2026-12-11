@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""外部テスト集合 5 つ（pyrimidinone, 40drugs, GDB, 12drugs, PAH）の分子のうち、QM9 と同じ分子を探す。
-同一かどうかは、xyz から原子のつながり（結合次数は使わない）を決め、水素を明示した正準 SMILES で比べる。
-立体と配座は区別しない（QM9 の別配座も同一とみなす）。
+"""Find molecules in the 5 external test sets (pyrimidinone, 40drugs, GDB, 12drugs, PAH) that also appear in QM9.
+Identity is judged by deriving connectivity from the xyz (bond orders not used) and comparing canonical SMILES with explicit hydrogens.
+Stereochemistry and conformation are ignored (a different QM9 conformer counts as identical).
     python -I 15_qm9_overlap.py  ->  ../results/qm9_overlap.json
 """
 import json, os, sys
@@ -37,7 +37,7 @@ if __name__ == "__main__":
     for f, k in zip(files, ks):
         if k:
             qm9.setdefault(k, []).append(f[:-4])
-    print(f"QM9: {len(files)} 分子, 鍵を作れなかったもの {sum(k is None for k in ks)}", flush=True)
+    print(f"QM9: {len(files)} molecules, failed to build key: {sum(k is None for k in ks)}", flush=True)
     res = {}
     for c in CATS:
         fs = sorted(f for f in os.listdir(os.path.join(OOD, c)) if f.endswith(".xyz"))
@@ -47,5 +47,5 @@ if __name__ == "__main__":
             if k in qm9:
                 hit[f[:-4]] = qm9[k]
         res[c] = {"n": len(fs), "n_in_qm9": len(hit), "in_qm9": hit}
-        print(f"{c:13s} {len(hit):4d} / {len(fs)} が QM9 と同一", flush=True)
+        print(f"{c:13s} {len(hit):4d} / {len(fs)} identical to QM9", flush=True)
     json.dump(res, open(OUT, "w"), indent=1)

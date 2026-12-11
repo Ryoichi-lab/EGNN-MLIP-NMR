@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Gaussian で最適化・NMR を計算した分子を、QM9NMR で学習した EGNN 群で予測して比べる。
-参照値は mPW1PW91/6-311+G(2d,p) GIAO（QM9NMR と同一レベル）なので補正なしで MAE を出す。
+"""Predict molecules optimized and NMR-computed with Gaussian using the EGNN models trained on QM9NMR, and compare.
+References are mPW1PW91/6-311+G(2d,p) GIAO (same level as QM9NMR), so MAE is computed without correction.
     python eval_molecule.py <name> <dir> [--charge 0]   -> <dir>/<name>_eval.json
 """
 import argparse, os, json, importlib.util, numpy as np, torch
@@ -9,7 +9,7 @@ def load(n,f):
     s=importlib.util.spec_from_file_location(n,os.path.join(SC,f)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 imp=load("impg2","12_impg2_external.py"); es=load("esen","13_esen_ood.py"); ood=imp.ood
 ap=argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("dir"); ap.add_argument("--charge",type=int,default=0)
-ap.add_argument("--pfp-npz",default=None,help="PFP 記述子 (n_atoms,256) を含む npz（キーは任意の1つ）")
+ap.add_argument("--pfp-npz",default=None,help="npz containing PFP descriptors (n_atoms,256) (any single key)")
 a=ap.parse_args(); D=a.dir; N=a.name
 L=open(f"{D}/{N}_opt_final.xyz").read().split("\n"); n=int(L[0])
 sym=[l.split()[0] for l in L[2:2+n]]; pos=np.array([[float(v) for v in l.split()[1:4]] for l in L[2:2+n]],dtype=np.float32)
@@ -48,7 +48,7 @@ for nuc,s in (("13C","C"),("1H","H")):
         with torch.no_grad(): p=ood.predict_one(mod,G[gk],v,dev).ravel()[m]
         e=p-t; res[nuc][v]={"mae":float(np.abs(e).mean()),"r2":float(1-(e**2).sum()/((t-t.mean())**2).sum()),
                             "max_ae":float(np.abs(e).max()),"pred":p.tolist(),"true":t.tolist()}
-    print(f"== {N} {nuc} ({m.sum()} 原子, 重原子 {res['n_heavy']})   MAE / R² / 最大誤差")
+    print(f"== {N} {nuc} ({m.sum()} atoms, heavy atoms {res['n_heavy']})   MAE / R² / max error")
     for v in res[nuc]:
         if v=="n": continue
         r=res[nuc][v]; print(f"  {v:14s} {r['mae']:8.3f} {r['r2']:8.4f} {r['max_ae']:8.2f}")
